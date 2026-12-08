@@ -13,7 +13,8 @@
 | 헬스체크 | `GET /api/health` → `200` |
 | 서버 폴더 | `/srv/users/hyojin/localseat` |
 | 컨테이너 이름 | `hyojin-localseat` |
-| 이미지 | `ghcr.io/wingcraft-co/localseat:sha-<커밋>` (비공개) |
+| 이미지 | `ghcr.io/wingcraft-co/localseat:sha-<커밋>` (공개) |
+| 저장소 | **공개(public)** — 코드·이슈·CI 로그를 누구나 볼 수 있음 |
 | 공개 도메인 | 아직 연결 안 함 |
 
 ## 배포 흐름
@@ -46,7 +47,8 @@
    서버의 `./data`가 여기에 마운트되고, 배포 전마다 백업됩니다(SQLite는 `data/*.db` 자동 백업).
    PostgreSQL 같은 별도 DB 컨테이너가 필요하면 먼저 말해 주세요. 배포기 설정을 바꿔야 합니다.
 
-비밀 값(API 키 등)은 코드나 이미지에 넣지 말고 환경 변수로 받아 주세요.
+**이 저장소와 이미지는 공개입니다.** 비밀 값(API 키, 비밀번호, 토큰, 개인 정보)은 코드·커밋·이미지·CI 로그에
+절대 넣지 말고 환경 변수로 받아 주세요. 실수로 올렸다면 커밋을 지우는 것으로는 부족하니, 그 키를 바로 폐기하고 새로 발급해야 합니다.
 새 환경 변수를 쓰면 `.env.example`에 이름과 설명을 추가하고, 실제 값은 서버 관리자에게 전달해 주세요.
 
 ## 스택별 테스트를 CI에 붙이기
@@ -94,9 +96,7 @@ home-deployer status                    # 자동 배포 상태
   ```text
   localseat	wingcraft-co/localseat	/srv/users/hyojin/localseat	hyojin-localseat	sqlite	-
   ```
-- 비공개 저장소라서 서버 배포기에 두 토큰이 필요합니다.
-  - `github-token`(fine-grained): Repository access에 `wingcraft-co/localseat` 포함
-  - `ghcr-token`(classic, `read:packages`): 비공개 이미지를 받기 위해 필요
+- 공개 저장소·공개 이미지라 배포기에 추가 토큰이 필요 없습니다(tripwiki·mealwiki와 같음).
 - 비상 수동 배포: `sudo systemctl stop home-deployer@hyojin.timer`로 자동 배포를 멈춘 뒤,
   머지된 커밋을 서버 폴더에 받아 `docker compose up -d --build`, 끝나면 타이머를 다시 켭니다.
 
