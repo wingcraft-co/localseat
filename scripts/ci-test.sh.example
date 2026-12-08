@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# CI의 "Project tests" 단계에서 실행할 스택별 테스트.
+# 쓰려면 이 파일을 scripts/ci-test.sh 로 이름을 바꾸고 아래 예시 중 맞는 것을 남기세요.
+set -euo pipefail
+
+# Node:
+#   (cd frontend && npm ci && npm run build && npm test)
+# Python:
+#   pip install -r backend/requirements.txt pytest && pytest -q backend/tests
+# Rust:
+#   (cd backend && cargo test --locked)
