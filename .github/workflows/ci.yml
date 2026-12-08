@@ -1,0 +1,127 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+# PR과 main push마다 이미지를 빌드하고, 운영과 같은 조건으로 띄워 /api/health를 확인합니다.
+# main에서는 이미지를 GHCR에 올리고, 홈서버 home-deployer
+# (wingcraft-co/linux-server-setting/deployer)가 5분 안에 받아 교체합니다.
+concurrency:
+  group: localseat-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build & Smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 스택별 테스트(npm test, pytest, cargo test 등)는 scripts/ci-test.sh 에 넣으면 여기서 실행됩니다.
+      - name: Project tests (scripts/ci-test.sh, optional)
+        run: |
+          if [ -f scripts/ci-test.sh ]; then
+            bash scripts/ci-test.sh
+          else
+            echo "scripts/ci-test.sh 없음 — 건너뜀"
+          fi
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          load: true
+          tags: localseat:ci
+          build-args: GIT_SHA=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # 운영(docker-compose.yml)과 같은 제약으로 띄웁니다: UID 1000, 읽기 전용 루트, /tmp·/app/data만 쓰기.
+      - name: Run like production and wait for healthy
+        run: |
+          mkdir -p "$RUNNER_TEMP/data" && sudo chown 1000:1000 "$RUNNER_TEMP/data"
+          docker run -d --name localseat-ci \
+            --user 1000:1000 --read-only --cap-drop ALL --security-opt no-new-privileges:true \
+            --tmpfs /tmp:noexec,nosuid,size=64m \
+            -v "$RUNNER_TEMP/data:/app/data" \
+            -e TZ=Asia/Seoul -e APP_PORT=8000 \
+            -p 127.0.0.1:8000:8000 \
+            localseat:ci
+          for i in $(seq 1 36); do
+            status="$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}no-healthcheck{{end}}' localseat-ci)"
+            echo "health: $status"
+            case "$status" in
+              healthy) break ;;
+              unhealthy) docker logs localseat-ci; exit 1 ;;
+              no-healthcheck) echo "Dockerfile에 HEALTHCHECK가 필요합니다 (README 배포 계약 참고)"; exit 1 ;;
+            esac
+            if [ "$(docker inspect --format '{{.State.Running}}' localseat-ci)" != "true" ]; then
+              docker logs localseat-ci; exit 1
+            fi
+            sleep 5
+          done
+          [ "$status" = healthy ] || { echo "3분 안에 healthy가 되지 않음"; docker logs localseat-ci; exit 1; }
+          curl -fsS http://127.0.0.1:8000/api/health
+          echo
+
+      - name: Container logs
+        if: always()
+        run: docker logs localseat-ci 2>&1 | tail -n 100 || true
+
+  publish:
+    name: Publish image to GHCR
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          provenance: false
+          build-args: GIT_SHA=${{ github.sha }}
+          tags: |
+            ghcr.io/wingcraft-co/localseat:sha-${{ github.sha }}
+            ghcr.io/wingcraft-co/localseat:main
+          labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Keep only the newest 10 image versions
+        uses: actions/delete-package-versions@v5
+        with:
+          package-name: localseat
+          package-type: container
+          min-versions-to-keep: 10
