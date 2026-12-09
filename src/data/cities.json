@@ -1,0 +1,181 @@
+[
+  {
+    "id": "chiangmai",
+    "countryCode": "TH",
+    "currency": "THB",
+    "currencySymbol": "฿",
+    "timezone": "Asia/Bangkok",
+    "center": {
+      "lat": 18.7883,
+      "lng": 98.9853
+    },
+    "inCityRadiusKm": 50,
+    "remoteThresholdKm": 300,
+    "defaultAreaId": "nimman",
+    "walkModel": {
+      "detourFactor": 1.3,
+      "metersPerMin": 75
+    },
+    "name": {
+      "ko": "치앙마이",
+      "en": "Chiang Mai",
+      "th": "เชียงใหม่"
+    },
+    "areas": [
+      {
+        "id": "old-city",
+        "center": {
+          "lat": 18.7883,
+          "lng": 98.9853
+        },
+        "name": {
+          "ko": "올드타운",
+          "en": "Old City",
+          "th": "คูเมือง"
+        },
+        "summary": {
+          "ko": "성벽 안쪽 골목 아침 식사, 전통 국수 노포 권역",
+          "en": "Walled city alleys known for morning noodles and classic family kitchens"
+        }
+      },
+      {
+        "id": "nimman",
+        "center": {
+          "lat": 18.7981,
+          "lng": 98.9676
+        },
+        "name": {
+          "ko": "님만해민",
+          "en": "Nimmanhaemin",
+          "th": "นิมมาน"
+        },
+        "summary": {
+          "ko": "여행자 숙소 밀집권 중 현지 직장인 점심 식당을 선별한 권역",
+          "en": "Curated local worker lunch spots hidden between Nimman's cafe streets"
+        }
+      },
+      {
+        "id": "santitham",
+        "center": {
+          "lat": 18.8048,
+          "lng": 98.9765
+        },
+        "name": {
+          "ko": "산티탐",
+          "en": "Santitham",
+          "th": "สันติธรรม"
+        },
+        "summary": {
+          "ko": "님만 북쪽 도보 10분, 현지 대학생, 장기거주자 단골 가성비 밀집권",
+          "en": "10-min walk north of Nimman; high-density local neighborhood eats"
+        }
+      },
+      {
+        "id": "chang-phuak",
+        "center": {
+          "lat": 18.7962,
+          "lng": 98.9849
+        },
+        "name": {
+          "ko": "창푸악 (북문)",
+          "en": "Chang Phuak",
+          "th": "ช้างเผือก"
+        },
+        "summary": {
+          "ko": "북문 야시장 화덕 요리와 심야 노포의 중심",
+          "en": "North Gate night stalls, wok-fried suki, and late-night street staples"
+        }
+      },
+      {
+        "id": "chang-moi-warorot",
+        "center": {
+          "lat": 18.7901,
+          "lng": 99.0005
+        },
+        "name": {
+          "ko": "창모이 ,  와로롯",
+          "en": "Chang Moi & Warorot",
+          "th": "ช้างม่อย / กาดหลวง"
+        },
+        "summary": {
+          "ko": "재래시장 상인들과 구도심 주민들이 찾는 오래된 중국계, 태국식 식당권",
+          "en": "Heritage Teochew-Thai shophouses serving market vendors and locals"
+        }
+      },
+      {
+        "id": "suthep-cmu",
+        "center": {
+          "lat": 18.7939,
+          "lng": 98.9515
+        },
+        "name": {
+          "ko": "수텝 ,  치앙마이대",
+          "en": "Suthep & CMU",
+          "th": "สุเทพ / หลัง มช."
+        },
+        "summary": {
+          "ko": "치앙마이대 후문 학생 식당가와 왓우몽 숲길 로컬 밥집권",
+          "en": "CMU back-gate student night stalls and Wat Umong neighborhood kitchens"
+        }
+      }
+    ],
+    "dishes": [
+      {
+        "id": "khao-soi",
+        "name": {
+          "ko": "카오소이",
+          "en": "Khao Soi",
+          "th": "ข้าวซอย"
+        }
+      },
+      {
+        "id": "northern-lanna",
+        "name": {
+          "ko": "북부 란나 요리",
+          "en": "Northern Thai (Lanna)",
+          "th": "อาหารเหนือ"
+        }
+      },
+      {
+        "id": "noodle-soup",
+        "name": {
+          "ko": "태국 국수 ,  카놈진",
+          "en": "Noodle Soup & Khanom Jeen",
+          "th": "ก๋วยเตี๋ยว / ขนมจีน"
+        }
+      },
+      {
+        "id": "rice-one-plate",
+        "name": {
+          "ko": "덮밥 ,  원플레이트",
+          "en": "One-Plate Rice",
+          "th": "อาหารจานเดียว"
+        }
+      },
+      {
+        "id": "night-street-suki",
+        "name": {
+          "ko": "야시장 ,  화덕 수끼",
+          "en": "Night Street Food & Suki",
+          "th": "สตรีทฟู้ด / สุกี้"
+        }
+      },
+      {
+        "id": "isaan-grilled",
+        "name": {
+          "ko": "쏨땀 ,  숯불 그릴",
+          "en": "Isaan & Grill",
+          "th": "ส้มตำ / ย่าง"
+        }
+      },
+      {
+        "id": "local-coffee-sweets",
+        "name": {
+          "ko": "로컬 커피 ,  디저트",
+          "en": "Local Coffee & Sweets",
+          "th": "กาแฟ / ขนมหวาน"
+        }
+      }
+    ]
+  }
+]

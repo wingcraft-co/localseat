@@ -1,0 +1,62 @@
+[
+  {
+    "id": "no_cilantro",
+    "ko": "고수 빼 주세요",
+    "en": "No cilantro, please",
+    "th": "ไม่ใส่ผักชี"
+  },
+  {
+    "id": "less_spicy",
+    "ko": "덜 맵게 해 주세요",
+    "en": "Less spicy, please",
+    "th": "เผ็ดน้อย"
+  },
+  {
+    "id": "no_msg",
+    "ko": "MSG 빼 주세요",
+    "en": "No MSG, please",
+    "th": "ไม่ใส่ผงชูรส"
+  },
+  {
+    "id": "for_here",
+    "ko": "여기서 먹을게요",
+    "en": "For here",
+    "th": "กินที่นี่"
+  },
+  {
+    "id": "to_go",
+    "ko": "포장해 주세요",
+    "en": "To go, please",
+    "th": "ใส่ห่อกลับบ้าน"
+  },
+  {
+    "id": "check_bill",
+    "ko": "계산해 주세요",
+    "en": "The bill, please",
+    "th": "คิดเงินด้วย"
+  },
+  {
+    "id": "no_ice",
+    "ko": "얼음 빼 주세요",
+    "en": "No ice, please",
+    "th": "ไม่ใส่น้ำแข็ง"
+  },
+  {
+    "id": "water",
+    "ko": "물 주세요",
+    "en": "Water, please",
+    "th": "ขอน้ำเปล่า"
+  },
+  {
+    "id": "one_serving",
+    "ko": "하나 주세요",
+    "en": "One serving, please",
+    "th": "ขอหนึ่งที่"
+  },
+  {
+    "id": "how_much",
+    "ko": "얼마예요?",
+    "en": "How much?",
+    "th": "ราคาเท่าไหร่"
+  }
+]

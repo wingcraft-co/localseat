@@ -1,0 +1,182 @@
+[
+  {
+    "id": "nimman-mai",
+    "name": {
+      "ko": "님만 마이 디자인 호텔",
+      "en": "Nimman Mai Design Hotel"
+    },
+    "areaId": "nimman",
+    "lat": 18.799318,
+    "lng": 98.965236,
+    "coordSource": "osm",
+    "referenceUrl": "https://www.openstreetmap.org/way/428555422"
+  },
+  {
+    "id": "melia-chiang-mai",
+    "name": {
+      "ko": "멜리아 치앙마이",
+      "en": "Meliá Chiang Mai"
+    },
+    "areaId": "night-bazaar",
+    "lat": 18.785288,
+    "lng": 99.002364,
+    "coordSource": "osm",
+    "referenceUrl": "https://www.openstreetmap.org/way/176696125"
+  },
+  {
+    "id": "u-chiang-mai",
+    "name": {
+      "ko": "유 치앙마이",
+      "en": "U Chiang Mai"
+    },
+    "areaId": "old-city",
+    "lat": 18.788407,
+    "lng": 98.987029,
+    "coordSource": "osm",
+    "referenceUrl": "https://www.openstreetmap.org/way/256829410"
+  },
+  {
+    "id": "shangri-la",
+    "name": {
+      "ko": "샹그릴라 치앙마이",
+      "en": "Shangri-La Chiang Mai"
+    },
+    "areaId": "chang-khlan",
+    "lat": 18.778421,
+    "lng": 99.000912,
+    "coordSource": "osm",
+    "referenceUrl": "https://www.openstreetmap.org/way/440038015"
+  },
+  {
+    "id": "u-nimman",
+    "name": {
+      "ko": "유 님만 치앙마이",
+      "en": "U Nimman Chiang Mai"
+    },
+    "areaId": "nimman",
+    "lat": 18.80073,
+    "lng": 98.96807,
+    "coordSource": "osm",
+    "referenceUrl": "https://www.openstreetmap.org/way/266121332"
+  },
+  {
+    "id": "eastin-tan",
+    "name": {
+      "ko": "이스틴 탄 호텔",
+      "en": "Eastin Tan Hotel Chiang Mai"
+    },
+    "areaId": "nimman",
+    "lat": 18.801162,
+    "lng": 98.967004,
+    "coordSource": "osm",
+    "referenceUrl": "https://www.openstreetmap.org/way/254597955"
+  },
+  {
+    "id": "anantara",
+    "name": {
+      "ko": "아난타라 치앙마이 리조트",
+      "en": "Anantara Chiang Mai Resort"
+    },
+    "areaId": "ping-river",
+    "lat": 18.781953,
+    "lng": 99.003897,
+    "coordSource": "osm",
+    "referenceUrl": "https://www.openstreetmap.org/node/1030346574"
+  },
+  {
+    "id": "rachamankha",
+    "name": {
+      "ko": "라차만카",
+      "en": "Rachamankha"
+    },
+    "areaId": "old-city",
+    "lat": 18.786941,
+    "lng": 98.979874,
+    "coordSource": "osm",
+    "referenceUrl": "https://www.openstreetmap.org/way/238830183"
+  },
+  {
+    "id": "thapae-loft",
+    "name": {
+      "ko": "타패 로프트",
+      "en": "Thapae Loft"
+    },
+    "areaId": "old-city",
+    "lat": 18.786737,
+    "lng": 98.99057,
+    "coordSource": "osm",
+    "referenceUrl": "https://www.openstreetmap.org/node/3419811903"
+  },
+  {
+    "id": "chiang-mai-marriott",
+    "name": {
+      "ko": "치앙마이 메리어트 호텔",
+      "en": "Chiang Mai Marriott Hotel"
+    },
+    "areaId": "night-bazaar",
+    "lat": 18.784667,
+    "lng": 98.99984,
+    "coordSource": "osm",
+    "referenceUrl": "https://www.openstreetmap.org/way/475897562"
+  },
+  {
+    "id": "santitham-guest-house",
+    "name": {
+      "ko": "산티탐 게스트하우스",
+      "en": "Santitham Guest House"
+    },
+    "areaId": "santitham",
+    "lat": 18.804769,
+    "lng": 98.978343,
+    "coordSource": "osm",
+    "referenceUrl": "https://www.openstreetmap.org/node/3134799182"
+  },
+  {
+    "id": "b2-santitham",
+    "name": {
+      "ko": "비투 산티탐 호텔",
+      "en": "B2 Santitham Hotel"
+    },
+    "areaId": "santitham",
+    "lat": 18.804233,
+    "lng": 98.97348,
+    "coordSource": "osm",
+    "referenceUrl": "https://www.openstreetmap.org/way/324396141"
+  },
+  {
+    "id": "ping-nakara",
+    "name": {
+      "ko": "핑 나카라 호텔",
+      "en": "Ping Nakara Boutique Hotel"
+    },
+    "areaId": "ping-river",
+    "lat": 18.77967,
+    "lng": 99.004598,
+    "coordSource": "osm",
+    "referenceUrl": "https://www.openstreetmap.org/way/387494489"
+  },
+  {
+    "id": "lilu-chiang-mai",
+    "name": {
+      "ko": "릴루 치앙마이 호텔",
+      "en": "Lilu Chiang Mai Hotel"
+    },
+    "areaId": "chang-khlan",
+    "lat": 18.781517,
+    "lng": 99.002403,
+    "coordSource": "osm",
+    "referenceUrl": "https://www.openstreetmap.org/way/495915600"
+  },
+  {
+    "id": "duangtawan",
+    "name": {
+      "ko": "두앙따완 호텔",
+      "en": "Duangtawan Hotel"
+    },
+    "areaId": "night-bazaar",
+    "lat": 18.783626,
+    "lng": 98.999037,
+    "coordSource": "osm",
+    "referenceUrl": "https://www.openstreetmap.org/node/3619455600"
+  }
+]
