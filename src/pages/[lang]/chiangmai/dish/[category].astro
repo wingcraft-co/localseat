@@ -1,0 +1,20 @@
+---
+import GuidePage from "../../../../lib/GuidePage.astro";
+import { langs, places, city } from "../../../../lib/catalog";
+export function getStaticPaths() {
+  return langs.flatMap((lang) =>
+    city.dishes.map((entity) => ({
+      params: { lang, category: entity.id },
+      props: { lang, entity },
+    })),
+  );
+}
+const { lang, entity } = Astro.props;
+---
+
+<GuidePage
+  lang={lang}
+  kind="dish"
+  title={entity.name[lang]}
+  items={places.filter((p) => p.dishIds.includes(entity.id))}
+/>

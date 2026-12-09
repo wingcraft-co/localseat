@@ -1,0 +1,15 @@
+---
+import raw from '../data/phrases.th.json';
+import {localizedCopy} from '../lib/display-text';
+import Sheet from './Sheet.astro';
+import type {Lang} from '../schemas/types';
+interface Props{lang:Lang; general?:boolean}
+const {lang,general=false}=Astro.props, ko=lang==='ko',phrases=localizedCopy(raw);
+const choices=general?phrases.map(p=>p.id==='no_msg'?{id:'payment',th:'จ่ายเงินสดหรือบัตรได้ไหม',ko:'현금이나 카드로 결제되나요?',en:'Can I pay by cash or card?'}:p):phrases;
+---
+<Sheet id={general?'order-general':'order'} title={general?(ko?'주문카드':'Order card'):(ko?'직원에게 보여주세요':'Show to staff')} close={ko?'닫기':'Close'} full>
+  {general?<p class="meta">{ko?'문구를 고르고 직원에게 보여주세요.':'Choose a phrase to show the staff.'}</p>:<p id="order-name" lang="th" class="meta"></p>}
+  <div class="reading" aria-live="polite"><strong lang="th" id={general?'general-thai':'thai'}>{general?choices[0].th:''}</strong><p id={general?'general-translation':'translation'}>{general?choices[0][lang]:''}</p>{!general&&<div id="added" lang="th"></div>}</div>
+  <h3>{general?(ko?'회화 문구':'Useful phrases'):(ko?'주문 요청 추가':'Add a request')}</h3><div class="options">{choices.map((p,i)=><button data-general={general?p.id:undefined} data-phrase={general?undefined:p.id} data-th={p.th} aria-pressed={general&&i===0}>{p[lang]}</button>)}</div>
+  <button slot="actions" class="primary" data-close>{general?(ko?'완료':'Done'):(ko?'식당 상세로 돌아가기':'Back to restaurant')}</button>
+</Sheet>

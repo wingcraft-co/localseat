@@ -1,0 +1,16 @@
+---
+import type {Place,Lang} from '../schemas/types';
+import {getPlaceArtUrl} from '../lib/place-art';
+import {badge,tagsFor,labels,venueFor} from '../lib/curation';
+import Icon from './Icon.astro';
+interface Props{p:Place;lang:Lang}
+const {p,lang}=Astro.props,ko=lang==='ko';
+---
+<article class="scan" data-id={p.id} data-venue-type={venueFor(p)} data-tags={tagsFor(p).join(" ")}>
+  <a class="card-link" href={`/${lang}/chiangmai/place/${p.id}/`} data-detail={p.id}>
+    <div class="media"><img src={getPlaceArtUrl(p)} alt="" width="600" height="450"/><span class="source">{p.typicalSpend?badge(p,lang).text: labels[tagsFor(p)[0]]?.[lang] ?? (ko?'출처 ':'Sources ')+p.localEvidence.distinctSourceCount}</span></div>
+    <h2>{p.name[lang]}</h2><p class="native" lang="th">{p.name.th}</p>
+    <div class="facts"><span data-eta={p.id}></span><span class="state" data-hours={p.id} hidden></span></div>
+  </a>
+  <button class="save" data-save={p.id} aria-label={`${ko?'담기':'Save'}, ${p.name[lang]}`} aria-pressed="false"><Icon name="save"/></button>
+</article>

@@ -1,0 +1,32 @@
+---
+import {brand,pageMeta,jsonLD} from './seo';
+interface Props { title:string; description?:string; graph?:object[]; noindex?:boolean; allowMapTiles?:boolean }
+const {title,description,graph=[],noindex,allowMapTiles}=Astro.props;
+const {canonical,alternates}=pageMeta(Astro.url.pathname,Astro.site!);
+function optional(name:string,format:RegExp){const value=process.env[name];if(value&&!format.test(value)) throw Error('Invalid public setting: '+name);return value||undefined;}
+const ga=noindex?undefined:optional('GA4_MEASUREMENT_ID',/^G-[A-Z0-9]+$/);
+const clarity=noindex?undefined:optional('CLARITY_PROJECT_ID',/^[a-z0-9]+$/i);
+const naver=optional('NAVER_SITE_VERIFICATION',/^[a-zA-Z0-9_-]+$/);
+// Runtime backstop for dynamically created requests as well as audited static URLs.
+const fontRoot='https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/';
+const gaCollect=ga?' https://*.google-analytics.com https://analytics.google.com':'';
+const replay=clarity?' https://*.clarity.ms':'';
+const mapTiles=allowMapTiles?' https://a.basemaps.cartocdn.com/rastertiles/voyager/ https://b.basemaps.cartocdn.com/rastertiles/voyager/ https://c.basemaps.cartocdn.com/rastertiles/voyager/ https://d.basemaps.cartocdn.com/rastertiles/voyager/':'';
+const csp=["default-src 'self'", "base-uri 'none'", "object-src 'none'", "frame-src 'none'", "form-action 'self'",
+  `style-src 'self' 'unsafe-inline' ${fontRoot}pretendardvariable-dynamic-subset.min.css`,
+  `font-src 'self' ${new URL('../../../packages/pretendard/dist/web/variable/woff2-dynamic-subset/',fontRoot).href}`, `img-src 'self' data:${mapTiles}${gaCollect}${replay}`,
+  `connect-src 'self' https://cdn.jsdelivr.net${gaCollect}${replay}`,
+  `script-src 'self' 'unsafe-inline'${ga?' https://www.googletagmanager.com/gtag/js':''}${clarity?' https://www.clarity.ms/tag/ https://scripts.clarity.ms/':''}`].join('; ');
+
+---
+<meta charset="utf-8"/><meta http-equiv="Content-Security-Policy" content={csp}/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{title} - {brand.name}</title><meta name="description" content={description??brand.description[Astro.url.pathname.startsWith('/en/')?'en':'ko']}/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin/>
+<link rel="canonical" href={canonical}/>
+{Object.entries(alternates).map(([l,href])=><link rel="alternate" hreflang={l} href={href}/>)}
+{noindex&&<meta name="robots" content="noindex, follow"/>}
+{naver&&<meta name="naver-site-verification" content={naver}/>}
+{graph.map(g=><script type="application/ld+json" is:inline set:html={jsonLD(g)} />)}
+{ga&&<script async is:inline src={`https://www.googletagmanager.com/gtag/js?id=${ga}`}/>}
+{ga&&<script is:inline define:vars={{ga}}>window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config',ga,{page_location:location.origin+location.pathname,page_referrer:''});</script>}
+{clarity&&<script is:inline define:vars={{clarity}}>window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};const script=document.createElement('script');script.async=true;script.src='https://www.clarity.ms/tag/'+clarity;document.head.append(script);</script>}

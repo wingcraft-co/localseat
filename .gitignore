@@ -1,20 +1,19 @@
-# 비밀 값·운영 데이터는 올리지 않습니다
+# 비밀 값 및 운영 데이터는 올리지 않습니다
 .env
+.env.local
 .env.*
 !.env.example
 data/
 *.db
 *.db-*
 
-# 로컬 개발 산출물
+# 로컬 개발 및 빌드 산출물
 node_modules/
 dist/
+.astro/
 build/
-target/
-.venv/
-__pycache__/
-*.pyc
-.pytest_cache/
 .DS_Store
 .idea/
 .vscode/
+.pi/
+AGENTS.md

@@ -1,0 +1,7 @@
+---
+import Icon from './Icon.astro';
+import type {Lang} from '../schemas/types';
+interface Props{lang?:Lang}
+const {lang}=Astro.props;
+---
+<div class="mast"><a class="brand" href={lang?`/${lang}/chiangmai/`:'/'} aria-label="LocalsEat"><span class="mark"><Icon name="pin"/></span><span>Locals<b>Eat</b></span></a>{lang?<nav class="langs" aria-label="Language">{(['ko','en'] as const).map(l=><a lang={l} data-lang={l} aria-current={lang===l?'page':undefined} href={Astro.url.pathname.replace(/^\/(ko|en)\//,`/${l}/`)}>{l.toUpperCase()}</a>)}</nav>:<span class="meta">CHIANG MAI</span>}</div>
