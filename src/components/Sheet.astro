@@ -1,0 +1,5 @@
+---
+interface Props{id:string;title:string;close:string;full?:boolean}
+const {id,title,close,full}=Astro.props;
+---
+<dialog id={id} aria-labelledby={`${id}-title`} class:list={[{full}]}><header class="sheet-head"><h2 id={`${id}-title`}>{title}</h2><button data-close aria-label={close}>×</button></header><div class="sheet-body"><slot/></div>{Astro.slots.has('actions')&&<div class="sheet-foot"><slot name="actions"/></div>}</dialog>

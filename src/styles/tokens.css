@@ -1,0 +1,138 @@
+/* LocalsEat (paldo) — Complete Locked Design Tokens v3.1 (Airbnb rrv1 Geometry + TripWiki/MealWiki Family)
+ * Allowed font-weight steps: 400 | 500 | 600 | 700 ONLY (no 550/650/750/800/820).
+ * Every top-bar spacing, button size, chip, map pin, card overlay, and sheet grip is explicitly tokenized.
+ */
+:root {
+  /* 1. Brand — Vivid Flame (Hue ~9deg, user-approved Option A) */
+  --le-brand: #FF4B2B;
+  --le-brand-hover: #E63B1D;
+  --le-brand-ink: #C83214;
+  --le-brand-soft: #FFF1ED;
+
+  /* 2. Family Neutrals (1:1 parity with TripWiki & MealWiki) */
+  --le-paper: #FFFFFF;
+  --le-wash: #F2F4F6;
+  --le-wash-soft: #F8F9FB;
+  --le-ink: #191F28;
+  --le-body: #333D4B;
+  --le-muted: #6B7684;
+  --le-line: rgba(0, 27, 55, 0.10);
+  --le-line-strong: rgba(0, 27, 55, 0.18);
+  --le-rule: 1px solid var(--le-line);
+
+  /* 3. Status & Map Signals (non-colliding with #FF4B2B) */
+  --le-open-soft: #ECFDF3;
+  --le-open-text: #065F46;
+  --le-break-soft: #FEF9C3;
+  --le-break-text: #854D0E;
+  --le-unknown-soft: #ECEDF0;
+  --le-unknown-text: #4B5563;
+  --le-gps-blue: #2563EB;
+  --le-gps-halo: rgba(37, 99, 235, 0.22);
+  --le-warn-soft: #FFF7ED;
+  --le-warn-text: #9A3412;
+  --le-warn-border: rgba(154, 52, 18, 0.16);
+
+  /* 4. Explicit Spacing Scale (4px grid) */
+  --le-space-1: 4px;
+  --le-space-2: 8px;
+  --le-space-3: 12px;   /* Airbnb rrv1 image-to-h2 gap (12px) & 2-col column-gap */
+  --le-space-4: 16px;   /* app outer horizontal gutter & sheet body padding */
+  --le-space-5: 20px;   /* 2-col card vertical row-gap */
+  --le-space-6: 24px;   /* section breathing gap & sheet top radius */
+  --le-detail-pad: 20px;            /* TripWiki mobile inner edge padding */
+  --le-detail-section-gap: 24px;    /* TripWiki .tb-block section rhythm */
+  --le-detail-section-pad: 20px;    /* TripWiki .tb-block top breathing after rule */
+  --le-detail-card-pad-y: 18px;     /* TripWiki .tb-soft vertical padding */
+  --le-detail-card-pad-x: 20px;     /* TripWiki .tb-soft horizontal padding */
+  --le-detail-card-radius: 20px;    /* TripWiki --tb-card: 20px exact parity */
+
+  /* 5. Airbnb rrv1 Top-Chrome & Sheet Spacing Tokens */
+  --le-header: 48px;             /* slim top brand row */
+  --le-top-pad-x: 16px;          /* horizontal padding of top header/search/rail */
+  --le-bar-pad-top: 6px;         /* breathing space between brand row and search pill */
+  --le-bar-pad-bottom: 4px;      /* space below search pill before category rail */
+  --le-bar-gap: 10px;            /* search pill <-> filter icon button gap (rrv1: 12px) */
+  --le-rail-pad-top: 8px;        /* rrv1: 8px */
+  --le-rail-pad-bottom: 12px;    /* rrv1: 10px + subtle breathing */
+  --le-rail-gap: 9px;            /* rrv1 exact: 9px */
+  --le-grip-pad-top: 10px;       /* rrv1 sheet handle top offset */
+  --le-grip-pad-bottom: 8px;
+  --le-grip-width: 40px;         /* rrv1 exact: 40px */
+  --le-grip-height: 4px;         /* rrv1 exact: 4px */
+  --le-summary-pad-bottom: 14px; /* breathing between count heading and 2-col grid */
+
+  /* 6. Explicit Button & Interactive Component Size Tokens (Airbnb rrv1 extracted) */
+  --le-search-h: 56px;           /* rrv1: 58px search pill */
+  --le-search-pad-x: 16px;       /* rrv1: 19px */
+  --le-btn-icon: 40px;           /* rrv1 exact: 40x40 filter/close/recenter icon button */
+  --le-btn-card-save: 32px;      /* rrv1 exact: 32x32 card top-right save button */
+  --le-chip-h: 36px;             /* rrv1: 34px sleek category pill (+2px for Korean legibility) */
+  --le-chip-min-w: 54px;         /* rrv1 exact: 54px */
+  --le-chip-pad-x: 14px;         /* rrv1: 12px */
+  --le-btn-primary-h: 48px;      /* primary thumb CTA (Show to staff / Done / Open map) */
+  --le-btn-secondary-h: 44px;    /* secondary inline action button */
+  --le-btn-float-h: 40px;        /* rrv1 floating Map pill button */
+  --le-btn-float-pad-x: 18px;    /* rrv1 exact: 18px */
+  --le-btn-float-bottom: 84px;   /* rrv1: 65px tabbar + 19~24px breathing */
+  --le-pin-h: 30px;              /* rrv1: 28px map marker pill */
+  --le-pin-min-w: 44px;          /* Option 2 pill: icon + typical spend */
+  --le-pin-pad-x: 9px;           /* rrv1 exact: 8-9px */
+  --le-pin-dot: 10px;            /* Airbnb 2-tier collision-demoted dot */
+  --le-pin-dot-border: 2px;
+  --le-seg-h: 36px;              /* Restaurant / Cafe segmented switcher */
+  --le-seg-pad: 3px;
+  --le-home-pin-size: 32px;
+  --le-badge-pad-y: 4px;         /* rrv1: 5px */
+  --le-badge-pad-x: 10px;        /* rrv1: 11px */
+  --le-icon-size: 18px;          /* default UI stroke icon */
+  --le-tab-icon: 22px;           /* rrv1: 24px bottom tab icon */
+
+  /* 7. Typography Families & Locked Integer Weights */
+  --le-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --le-thai: "Leelawadee UI", Thonburi, "Noto Sans Thai", system-ui, sans-serif;
+  --le-weight-regular: 400;
+  --le-weight-medium: 500;
+  --le-weight-semibold: 600;
+  --le-weight-bold: 700;
+  --le-tracking-normal: normal;
+  --le-tracking-tight: -0.02em;
+
+  /* 8. Typography Scale (size / line-height / weight) */
+  --le-font-brand: 700 18px/1.25 var(--le-sans);
+  --le-font-h1: 700 20px/1.35 var(--le-sans);
+  --le-font-detail-title: 700 22px/1.32 var(--le-sans);
+  --le-font-detail-section: 700 16px/1.4 var(--le-sans);
+  --le-font-detail-reading: 400 15.5px/1.65 var(--le-sans);
+  --le-font-kicker: 700 12.5px/1.3 var(--le-sans);
+  --le-font-card-title: 700 15.5px/1.35 var(--le-sans);
+  --le-font-sheet-title: 700 17px/1.35 var(--le-sans);
+  --le-font-sub: 700 15.5px/1.35 var(--le-sans);
+  --le-font-reading: 400 15px/1.55 var(--le-sans);
+  --le-font-body-sm: 400 13.5px/1.45 var(--le-sans);
+  --le-font-search-title: 600 14px/1.3 var(--le-sans);
+  --le-font-search-sub: 400 12px/1.35 var(--le-sans);
+  --le-font-chip: 500 13px/1.25 var(--le-sans);
+  --le-font-cta: 600 15.5px/1.2 var(--le-sans);
+  --le-font-btn: 600 14px/1.2 var(--le-sans);
+  --le-font-meta: 400 12.5px/1.4 var(--le-sans);
+  --le-font-badge: 600 11.5px/1.25 var(--le-sans);
+  --le-font-pin: 600 12px/1 var(--le-sans);
+  --le-font-tab: 500 11px/1.2 var(--le-sans);
+
+  /* 9. Shape, Elevation & Mobile App Shell Geometry */
+  --le-radius-card: 16px;
+  --le-radius-card-lg: 20px;
+  --le-radius-btn: 12px;
+  --le-radius-pill: 999px;
+  --le-radius-sheet: 24px;
+  --le-icon-box: 28px;
+  --le-icon-radius: 8px;
+  --le-frame: 460px;
+  --le-tab: 65px;                /* rrv1 exact: 65px */
+  --le-map-height: 296px;        /* rrv1: ~305px (36% viewport) */
+  --le-shadow-header: 0 2px 6px rgba(25, 31, 40, 0.06);
+  --le-shadow-search: 0 6px 20px rgba(25, 31, 40, 0.10);
+  --le-shadow-pill: 0 2px 5px rgba(25, 31, 40, 0.16), 0 0 0 1px rgba(25, 31, 40, 0.08);
+  --le-shadow-float: 0 6px 18px rgba(25, 31, 40, 0.18);
+}

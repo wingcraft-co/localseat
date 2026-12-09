@@ -1,0 +1,5 @@
+---
+const paths={pin:'M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z',filter:'M3 6h7m5 0h6M3 18h11m5 0h2M10 4v4m5 8v4M3 12h3m5 0h10m-15-2v4',home:'m3 11 9-8 9 8M5 10v10h14V10m-9 10v-6h4v6',gps:'M12 2v4m0 12v4M2 12h4m12 0h4M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z',food:'M5 3v6c0 2 4 2 4 0V3M7 3v18m10 0V3c-3 1-4 5-4 9h4',save:'M6 4h12v16l-6-4-6 4Z',search:'M17 10a7 7 0 1 0-14 0 7 7 0 0 0 14 0Zm-2 5 6 6',map:'m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Zm6-2v16m6-14v16'};
+interface Props{name:keyof typeof paths}
+---
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[Astro.props.name]}/></svg>

@@ -1,0 +1,20 @@
+---
+import GuidePage from "../../../../lib/GuidePage.astro";
+import { langs, places } from "../../../../lib/catalog";
+export function getStaticPaths() {
+  return langs.flatMap((lang) =>
+    places.map((entity) => ({
+      params: { lang, slug: entity.id },
+      props: { lang, entity },
+    })),
+  );
+}
+const { lang, entity } = Astro.props;
+---
+
+<GuidePage
+  lang={lang}
+  kind="place"
+  title={entity.name[lang]}
+  items={[entity]}
+/>

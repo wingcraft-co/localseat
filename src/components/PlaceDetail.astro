@@ -1,0 +1,66 @@
+---
+import {getPlaceArtUrl} from '../lib/place-art';
+import {city} from '../lib/catalog';
+import {formatSpend} from '../lib/curation';
+import {buildMapsUrl,buildGoogleReviewsUrl,buildNaverVerifyUrl} from '../lib/deeplink';
+import type {Place,Lang} from '../schemas/types';
+import Icon from './Icon.astro';
+interface Props{p:Place;lang:Lang;standalone?:boolean}
+const {p,lang,standalone}=Astro.props,t=(ko:string,en:string)=>lang==='ko'?ko:en;
+const requests:Record<string,[string,string,string]>={
+ 'kiat-o-cha':['ข้าวมันไก่','카오만까이','Chicken rice'],blackitch:['ขอสอบถามเรื่องคอร์สอาหาร','코스 요리를 문의하고 싶어요','I’d like to ask about the tasting menu'],
+ 'khao-soi-mae-sai':['ข้าวซอย','카오소이','Khao soi'],'suki-koka-chang-phuak':['สุกี้แห้ง','볶음 수끼','Dry stir-fried suki'],
+ 'kiti-panit':['ช่วยแนะนำอาหารเหนือหน่อย','북부 요리를 추천해 주세요','Please recommend a northern dish'],'han-teung-chiangmai':['ข้าวเหนียวกับอาหารเหนือ','찹쌀밥과 북부 요리','Sticky rice with northern dishes']};
+const pay=(s:string)=>s==='yes'?t('가능','Yes'):s==='no'?t('불가','No'):t('미확인','Unknown');const req=requests[p.id] ?? ["ช่วยแนะนำเมนูหน่อย", "메뉴를 추천해 주세요", "Please recommend a dish"],Title=standalone?'h1':'h2';
+const attrs=p.attributes;
+const amenities=attrs ? ([['ac',t('에어컨','AC')],['wifi','Wi-Fi'],['outlets',t('콘센트','Outlets')]] as const).flatMap(([key,label])=>attrs[key]==='unknown'?[]:[attrs[key]==='yes'?label:t(label+' 없음','No '+label)]) : [];
+if(attrs && attrs.waiting!=='unknown') amenities.push(t('웨이팅 ','Wait: ')+{low:t('짧음','short'),moderate:t('보통','moderate'),high:t('김','long')}[attrs.waiting]);
+const category=city.dishes.find(d=>d.id===p.primaryDishId)?.name[lang];
+const other=lang==='ko'?'en':'ko';
+---
+<article class="record" data-record={p.id}>
+  <div class="record-body">
+    <header class="detail-hero">
+      <div class="media"><img src={getPlaceArtUrl(p)} width="600" height="450" alt=""/><span class="photo-note">{t('사진 준비 중, 일러스트','Illustration, photo pending')}</span></div>
+      <div class="identity">
+        <div><Title class="detail-title">{p.name[lang]}</Title><p class="meta" lang={other}>{p.name[other]}</p><p lang="th">{p.name.th}</p></div>
+        <button data-save={p.id} aria-label={`${t('저장','Save')} ${p.name[lang]}`} aria-pressed="false"><Icon name="save"/></button>
+      </div>
+      <div class="facts"><span data-eta={p.id}></span><span class="state" data-hours={p.id} hidden></span></div>
+    </header>
+    <section class="recommend">
+      <span class="detail-kicker">{t('추천 이유','WHY GO')}</span>
+      <h3>{category??t('이곳의 특징','What stands out')}</h3>
+      <p>{(p.whyRecommended??p.headline)[lang]}</p>
+      {(p.typicalSpend||amenities.length>0)&&<div class="amenities">
+        {p.typicalSpend&&<strong>{formatSpend(p.typicalSpend)} ({p.typicalSpend.unit==='drink'?t('음료 한 잔 예상','estimated per drink'):t('1인 예상','estimated per person')})</strong>}
+        {amenities.map(a=><span>{a}</span>)}
+      </div>}
+    </section>
+    <section class="watch-outs">
+      <h3>{t('방문 전 주의점','Before you go')}</h3>
+      {p.watchOuts.length?<ul>{p.watchOuts.map(w=><li>{w[lang]}</li>)}</ul>:<p>{t('방문 전 메뉴와 가격을 확인하세요.','Check the menu and prices before visiting.')}</p>}
+      {p.venueType!=='cafe'&&<p class="meta">{t('재료가 소진되면 일찍 마감할 수 있습니다.','Some kitchens close early when they sell out.')}</p>}
+    </section>
+    <section class="detail-verify">
+      <h3>{t('방문 전 최신 후기 확인','Check recent reviews')}</h3>
+      {!p.ops.hoursConfirmed&&<p class="meta hours-note">{t('영업시간은 방문 전 구글맵에서 확인하세요.','Check current hours on Google Maps before visiting.')}</p>}
+      <nav class="verify-links" aria-label={t('외부 후기 확인','Check recent feedback')}>
+        <a class="secondary" href={buildGoogleReviewsUrl(p)} rel="noreferrer" target="_blank">{t('구글맵 최신 리뷰 보기','Check Google Maps reviews')} ↗</a>
+        <a class="secondary" href={buildNaverVerifyUrl(p,lang)} rel="noreferrer" target="_blank">{t('네이버 실후기 검색','Search r/chiangmai')} ↗</a>
+      </nav>
+    </section>
+    <section class="detail-info">
+      <h3>{t('결제 및 검증 정보','Payment and sources')}</h3>
+      <dl class="detail-data">
+        <div><dt>{t('결제','Payment')}</dt><dd class="payment"><details class="detail-accordion payment-accordion"><summary><span>{t('현금','Cash')} {pay(p.ops.payment.cash)}, {t('카드','Card')} {pay(p.ops.payment.card)}, PromptPay {pay(p.ops.payment.promptPay)}</span></summary><p class="meta accordion-note">{p.ops.payment.paymentNote[lang]}</p></details></dd></div>
+        <div><dt>{t('검증 출처','Sources')}</dt><dd><details class="detail-accordion evidence"><summary><span>{t(`독립 출처 ${p.localEvidence.distinctSourceCount}곳`,`Independent sources: ${p.localEvidence.distinctSourceCount}`)}, {t('검수','checked')} <time datetime={p.ops.verifiedAt}>{p.ops.verifiedAt}</time></span></summary><div class="evidence-links">{p.localEvidence.signals.map(s=><a href={s.referenceUrl} rel="noreferrer" target="_blank">{new URL(s.referenceUrl).hostname} ↗</a>)}</div></details></dd></div>
+      </dl>
+      <a class="sub-link" href={standalone?`/${lang}/chiangmai/`:`/${lang}/chiangmai/place/${p.id}/`}>{standalone?t('← 목록으로 돌아가기','← Back to results'):t('식당 개별 페이지 ↗','Restaurant page ↗')}</a>
+    </section>
+  </div>
+  <div class="record-actions">
+    <button class="primary" data-order={p.id} data-thai={req[0]} data-translation={t(req[1],req[2])}><Icon name="food"/>{t('메뉴 보여주기','Show to staff')}</button>
+    <a class="secondary" href={buildMapsUrl(p,true)} rel="noreferrer" target="_blank" data-map-link>{t('길찾기','Directions')} ↗</a>
+  </div>
+</article>

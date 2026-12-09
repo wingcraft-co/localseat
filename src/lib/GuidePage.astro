@@ -1,0 +1,58 @@
+---
+import {tabs,groups,labels,venueFor} from './curation';
+import type {VenueType} from '../schemas/types';
+import { city } from "./catalog";
+import FieldCard from "../components/FieldCard.astro";
+import OrderSheet from "../components/OrderSheet.astro";
+import "../styles/app.css";
+import AppHeader from '../components/AppHeader.astro';import Icon from '../components/Icon.astro';import TerrainMap from '../components/TerrainMap.astro';import PlaceDetail from '../components/PlaceDetail.astro';import Sheet from '../components/Sheet.astro';
+import { brand, restaurant, itemList, breadcrumb, faq } from "./seo";
+
+import type { Lang, Place } from "../schemas/types";
+import SeoHead from "./SeoHead.astro";
+interface Props {
+  lang: Lang;
+  title: string;
+  items: Place[];
+  kind: "city" | "area" | "dish" | "place" | "picks";
+}
+const { lang: l, title, items, kind } = Astro.props,
+  ko = l === "ko";
+const base = `/${l}/chiangmai/`,
+  url = (path: string) => new URL(path, Astro.site!).href;
+const detail = (id: string) => `${base}place/${id}/`;
+const graph: object[] = [
+  breadcrumb([
+    { name: city.name[l], url: url(base) },
+    ...(kind === "city" ? [] : [{ name: title, url: url(Astro.url.pathname) }]),
+  ]),
+];
+const question = ko
+  ? "해외 여행자도 PromptPay를 쓸 수 있나요?"
+  : "Can visitors use PromptPay?";
+if (kind === "place")
+  graph.push(
+    restaurant(items[0], l, url(detail(items[0].id))),
+    faq(question, items[0].ops.payment.paymentNote[l]),
+  );
+else if (kind !== "picks")
+  graph.push(
+    itemList(items.map((p) => ({ name: p.name[l], url: url(detail(p.id)) }))),
+  );
+const t=(k:string,e:string)=>ko?k:e;
+const listing=['city','area','dish'].includes(kind), close=t('닫기','Close');
+const categories=[['',t('전체','All')],...city.dishes.map(d=>[d.id,d.name[l]])];
+const initial:VenueType=items.length&&items.every(p=>venueFor(p)==='cafe')?'cafe':'restaurant';
+---
+<!doctype html><html lang={l}><head><SeoHead title={title} description={kind==='place'?items[0].headline[l]:brand.description[l]} graph={graph} noindex={kind==='picks'} allowMapTiles={listing}/><link rel="icon" href="data:,"/></head><body><div class="app" data-kind={kind}><header class="top"><AppHeader lang={l}/>{listing&&<><div class="origin-row"><button class="origin" data-sheet="stay"><Icon name="pin"/><span><strong id="origin-title">{t('어디에 머무시나요?','Where are you staying?')}</strong><small id="origin-sub">{t('내 숙소 입력 또는 현재 위치 사용','Choose a stay or use your location')}</small></span>⌄</button><button data-sheet="filters" class="circle" aria-label={t('필터','Filters')}><Icon name="filter"/></button></div><div class="curation-bar"><div class="segment" role="group" aria-label={t('장소 종류','Venue type')}>{(Object.keys(tabs) as VenueType[]).map(v=><button data-venue={v} aria-pressed={v===initial}>{tabs[v][l]}</button>)}</div><nav class="rail" aria-label={t('큐레이션','Curated picks')}>{[initial,initial==='cafe'?'restaurant' as const:'cafe' as const].map(v=>['',...groups[v]].map(k=><button data-group={v} data-tag={k} hidden={v!==initial} aria-pressed={!k}>{k?labels[k as keyof typeof labels][l]:t('전체','All')}</button>))}</nav></div></>}</header>
+<main>
+{listing&&<><TerrainMap lang={l}/><section class="results"><button id="grip" aria-expanded="false" aria-label={t('결과 시트 전환','Toggle result sheet')}><i></i></button><div class="summary"><h1>{kind==='city'?t('치앙마이 추천 장소','Chiang Mai picks'):title} <span id="count">{items.length}</span></h1><small id="sort"></small></div><div class="radius-bar" role="group" aria-label={t('출발지 기준 반경','Distance from origin')} hidden>{[['walk',t('도보','Walk'),t('도보 15분 이내','Within a 15-minute walk')],['grab',t('그랩','Grab'),t('그랩 10분 이내','Within a 10-minute Grab ride')],['all',t('전체','All')]].map(([id,label,hint])=><button data-radius={id} title={hint} aria-pressed={id==='all'}>{label} <span></span></button>)}</div><button id="mini" hidden></button><div class="grid">{items.map(p=><FieldCard p={p} lang={l}/>)}</div><div id="empty" hidden={items.length>0}>{t('조건에 맞는 장소가 없습니다.','No matching places.')} <a href={base}>{t('전체 탐색','Explore all')}</a></div><details class="directory"><summary>{t('권역 및 음식별 가이드','Area & dish guides')}</summary><nav>{city.areas.map(a=><a href={`${base}area/${a.id}/`}>{a.name[l]}</a>)}{city.dishes.map(d=><a href={`${base}dish/${d.id}/`}>{d.name[l]}</a>)}</nav></details></section><button id="map-toggle" hidden><Icon name="map"/>{t('지도 보기','Map')}</button></>}
+{kind==='place'&&<PlaceDetail p={items[0]} lang={l} standalone/>}
+{kind==='picks'&&<section class="inbox"><h1>{title}</h1><div id="incoming" hidden><h2>{t('공유받은 식당','Shared restaurants')}</h2><div id="received"></div><button class="secondary" id="merge">{t('내 목록에 담기','Add to my picks')}</button></div><h2>{t('이 기기에 담은 곳','Saved on this device')}</h2><div class="saved-list"></div><button class="primary" data-share>{t('동행에게 링크 복사','Copy link for a friend')}</button><a href={base}>{t('← 탐색으로','← Explore Chiang Mai')}</a></section>}
+</main><p id="notice" role="status" aria-live="polite"></p><nav class="tabs" aria-label={t('앱 메뉴','App navigation')}><a href={base} aria-current={listing?'page':undefined}><Icon name="search"/>{t('검색','Explore')}</a><button data-sheet="picks" aria-current={kind==='picks'?'page':undefined}><Icon name="save"/><span data-picks-label>{t('저장','Saved')}</span></button><button data-sheet="order-general"><Icon name="food"/>{t('주문카드','Order')}</button></nav>
+<Sheet id="stay" title={t('내 숙소 / 출발지 설정','Set your stay or origin')} close={close} full><label for="stay-query">{t('숙소 이름 또는 Google Maps 링크','Stay name or Google Maps link')}</label><input id="stay-query" type="search" autocomplete="off" data-clarity-mask="true" placeholder={t('호텔 이름(영문 추천) 또는 Google Maps 링크','Hotel name or Google Maps link')}/><div class="stay-tools">{listing&&<button class="secondary" id="pick-on-map" disabled><Icon name="pin"/>{t('지도에서 숙소 직접 선택','Pin a stay on the map')}</button>}<button class="secondary" data-gps="toggle"><Icon name="gps"/><span id="near-label">{t('현재 위치 사용','Use my location')}</span></button></div><p class="meta" id="stay-help" role="status"></p><div id="live-stays"></div><div id="stay-list"></div><Fragment slot="actions"><button class="secondary" id="clear-stay">{t('출발지 지우기','Clear origin')}</button><button class="primary" data-close>{t('완료','Done')}</button></Fragment></Sheet>
+<Sheet id="filters" title={t('필터','Filters')} close={close} full><h3>{t('음식 종류','Food category')}</h3><div class="options">{categories.map(([id,label])=><button data-draft={id} aria-pressed="false">{label}</button>)}</div><h3>{t('방문 조건','Visit conditions')}</h3><div class="options"><button id="open-only" aria-pressed="false">{t('영업 중만','Open now only')}</button></div><p class="meta">{t('치앙마이 현지 시각 기준, 미확인 영업시간 제외','Chiang Mai time, excludes unconfirmed hours')}</p><Fragment slot="actions"><button class="secondary" id="reset">{t('초기화','Reset')}</button><button id="apply" class="primary">{t('결과 보기','Show results')}</button></Fragment></Sheet>
+<Sheet id="picks" title={t('담은 곳','My picks')} close={close}><div class="saved-list"></div><button slot="actions" class="primary" data-share>{t('동행에게 링크 복사','Copy link for a friend')}</button></Sheet>
+<Sheet id="detail" title={t('식당 상세','Restaurant details')} close={close}><div id="detail-content"></div></Sheet>
+{listing&&items.map(p=><template data-template={p.id}><PlaceDetail p={p} lang={l}/></template>)}<OrderSheet lang={l}/><OrderSheet lang={l} general/><footer><a href="https://www.openstreetmap.org/copyright" rel="noreferrer">© OpenStreetMap contributors (ODbL)</a></footer></div>
+<script>import {mount} from './guide-client';mount();</script></body></html>

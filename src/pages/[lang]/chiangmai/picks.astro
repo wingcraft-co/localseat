@@ -1,0 +1,15 @@
+---
+import GuidePage from "../../../lib/GuidePage.astro";
+import { langs, places } from "../../../lib/catalog";
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props;
+---
+
+<GuidePage
+  lang={lang}
+  kind="picks"
+  title={lang === "ko" ? "먹킷리스트" : "My picks"}
+  items={places}
+/>

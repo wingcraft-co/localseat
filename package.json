@@ -1,0 +1,31 @@
+{
+  "name": "paldo",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "validate": "node scripts/validate-places.mjs",
+    "test": "node --test scripts/core.test.mjs",
+    "build": "astro build",
+    "verify:dist": "node scripts/verify-dist.mjs",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^5.16.0",
+    "leaflet": "^1.9.4",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^22",
+    "parse5": "^8.1.1",
+    "postcss": "^8.5.34",
+    "postcss-value-parser": "^4.2.0",
+    "typescript": "~5.9.3"
+  }
+}
