@@ -46,7 +46,13 @@ jobs:
           platforms: linux/amd64
           load: true
           tags: localseat:ci
-          build-args: GIT_SHA=${{ github.sha }}
+          # 공개 빌드 설정(비밀 아님): 저장소 Settings → Variables → Actions 값을 HTML에 넣습니다. 비어 있으면 해당 태그를 넣지 않습니다.
+          build-args: |
+            GIT_SHA=${{ github.sha }}
+            PUBLIC_BASE_URL=${{ vars.PUBLIC_BASE_URL }}
+            GA4_MEASUREMENT_ID=${{ vars.GA4_MEASUREMENT_ID }}
+            CLARITY_PROJECT_ID=${{ vars.CLARITY_PROJECT_ID }}
+            NAVER_SITE_VERIFICATION=${{ vars.NAVER_SITE_VERIFICATION }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -111,7 +117,13 @@ jobs:
           platforms: linux/amd64
           push: true
           provenance: false
-          build-args: GIT_SHA=${{ github.sha }}
+          # 공개 빌드 설정(비밀 아님): 저장소 Settings → Variables → Actions 값을 HTML에 넣습니다. 비어 있으면 해당 태그를 넣지 않습니다.
+          build-args: |
+            GIT_SHA=${{ github.sha }}
+            PUBLIC_BASE_URL=${{ vars.PUBLIC_BASE_URL }}
+            GA4_MEASUREMENT_ID=${{ vars.GA4_MEASUREMENT_ID }}
+            CLARITY_PROJECT_ID=${{ vars.CLARITY_PROJECT_ID }}
+            NAVER_SITE_VERIFICATION=${{ vars.NAVER_SITE_VERIFICATION }}
           tags: |
             ghcr.io/wingcraft-co/localseat:sha-${{ github.sha }}
             ghcr.io/wingcraft-co/localseat:main

@@ -2,7 +2,7 @@
 
 홈서버에서 돌아가는 localseat 서비스 저장소입니다.
 **인프라(CI/CD·서버·포트)는 준비돼 있고, 앱 코드를 채우면 됩니다.**
-지금 들어 있는 `app/main.py`는 배포 파이프라인 확인용 임시 서버입니다. 통째로 바꿔도 됩니다.
+앱은 Astro 정적 빌드 + Node 22 서버(`server/app.mjs`)입니다.
 
 ## 한눈에
 
@@ -15,7 +15,7 @@
 | 컨테이너 이름 | `hyojin-localseat` |
 | 이미지 | `ghcr.io/wingcraft-co/localseat:sha-<커밋>` (공개) |
 | 저장소 | **공개(public)** — 코드·이슈·CI 로그를 누구나 볼 수 있음 |
-| 공개 도메인 | 아직 연결 안 함 |
+| 공개 도메인 | `https://localseat.wingcraft.co` (Cloudflare Tunnel → `127.0.0.1:9006`) |
 
 ## 배포 흐름
 
@@ -51,6 +51,16 @@
 절대 넣지 말고 환경 변수로 받아 주세요. 실수로 올렸다면 커밋을 지우는 것으로는 부족하니, 그 키를 바로 폐기하고 새로 발급해야 합니다.
 새 환경 변수를 쓰면 `.env.example`에 이름과 설명을 추가하고, 실제 값은 서버 관리자에게 전달해 주세요.
 
+### 비밀 값과 공개 빌드 설정은 넣는 곳이 다릅니다
+
+| 종류 | 예 | 넣는 곳 | 반영 시점 |
+|---|---|---|---|
+| 런타임 비밀 값 | `GOOGLE_MAPS_API_KEY`, `STAY_SEARCH_MONTHLY_CAP` | 서버 `/srv/users/hyojin/localseat/.env` | 컨테이너 재시작 |
+| 공개 빌드 설정 | `PUBLIC_BASE_URL`, `GA4_MEASUREMENT_ID`, `CLARITY_PROJECT_ID`, `NAVER_SITE_VERIFICATION` | GitHub 저장소 Settings → Secrets and variables → Actions → **Variables** | 다음 main 머지(이미지 재빌드) |
+
+공개 빌드 설정은 HTML에 그대로 박히는 값이라 비밀이 아닙니다. 서버 `.env`에 넣어도 적용되지 않습니다.
+값이 비어 있으면 해당 태그·스크립트를 넣지 않습니다.
+
 ## 스택별 테스트를 CI에 붙이기
 
 `scripts/ci-test.sh`가 있으면 CI가 이미지 빌드 전에 실행합니다.
@@ -61,11 +71,12 @@
 ```
 .
 ├── .github/workflows/ci.yml   # PR·main: 빌드 + 스모크 테스트, main: GHCR 업로드
-├── Dockerfile                 # 앱 이미지 (지금은 임시 서버, 바꿔도 됨)
+├── Dockerfile                 # 멀티 스테이지: Astro 빌드·검증 → Node 22 런타임
 ├── docker-compose.yml         # 서버 실행 설정 (포트 9006, 보안 옵션) — 바꾸기 전에 상의
-├── app/main.py                # 임시 서버: / 와 /api/health 만 응답
-├── scripts/ci-test.sh.example # CI 테스트 훅 예시
-└── .env.example               # 서버 환경 변수 목록 (값은 비움)
+├── src/                       # Astro 페이지·컴포넌트·데이터(src/data)
+├── server/                    # 런타임 서버(app.mjs: 정적 파일 + /api/*, stay-proxy.mjs: 숙소 검색)
+├── scripts/                   # 데이터 검증·테스트·빌드 결과 검사, ci-test.sh(CI 테스트 훅)
+└── .env.example               # 환경 변수 목록 (값은 비움)
 ```
 
 `docker-compose.yml`, `.github/workflows/ci.yml`은 서버 배포와 맞물려 있어서, 바꿔야 하면 PR에 이유를 적어 주세요.
@@ -78,7 +89,6 @@ curl -s http://127.0.0.1:9006/api/health
 ```
 
 운영과 같은 제약(읽기 전용, UID 1000)으로 띄워지므로, 로컬에서 뜨면 서버에서도 뜹니다.
-Docker 없이 임시 서버만 볼 때는 `python3 app/main.py` → `http://127.0.0.1:8000`.
 
 ## 서버 운영 (서버 관리자용)
 
@@ -91,7 +101,12 @@ curl -s http://127.0.0.1:9006/api/health
 home-deployer status                    # 자동 배포 상태
 ```
 
-- `.env`: `cp .env.example .env && chmod 600 .env` 후 값 입력, 바꾼 뒤에는 `docker compose up -d`.
+- `.env`: `cp .env.example .env && chmod 600 .env` 후 값 입력. 바꾼 뒤에는 **지금 돌고 있는 이미지 그대로** 다시 띄웁니다
+  (그냥 `docker compose up -d`를 하면 `IMAGE_TAG`가 비어 `:main`으로 바뀌거나 서버에서 빌드를 시도합니다).
+  ```bash
+  IMAGE_TAG="$(docker inspect -f '{{.Config.Image}}' hyojin-localseat | cut -d: -f2)" \
+    docker compose up -d --no-build --pull never
+  ```
 - home-deployer 등록 줄(`/etc/home-deployer/hyojin.conf`, 탭 구분):
   ```text
   localseat	wingcraft-co/localseat	/srv/users/hyojin/localseat	hyojin-localseat	sqlite	-
@@ -100,7 +115,8 @@ home-deployer status                    # 자동 배포 상태
 - 비상 수동 배포: `sudo systemctl stop home-deployer@hyojin.timer`로 자동 배포를 멈춘 뒤,
   머지된 커밋을 서버 폴더에 받아 `docker compose up -d --build`, 끝나면 타이머를 다시 켭니다.
 
-### 공개 도메인 연결 (필요할 때)
+### 공개 도메인
 
-Cloudflare Tunnel(`home-server`) → Public Hostname 추가 → Service `HTTP` → `127.0.0.1:9006`.
-공개 전에는 Zero Trust Access로 막아 두는 것을 권장합니다.
+Cloudflare Tunnel(`home-server`) → Public Hostname `localseat.wingcraft.co` → Service `HTTP` → `127.0.0.1:9006`.
+Cloudflare Web Analytics 비콘(`static.cloudflareinsights.com/beacon.min.js`)이 HTML에 자동 주입되므로
+`src/lib/SeoHead.astro`의 CSP `script-src`에서 허용합니다(수집은 같은 도메인 `/cdn-cgi/rum`).
