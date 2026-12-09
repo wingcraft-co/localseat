@@ -310,6 +310,40 @@ try {
           };
         });
       }
+      const overlayMetrics = await l(".scan:visible").evaluateAll((cards) =>
+        cards.map((c) => {
+          const frame = c.getBoundingClientRect(),
+            source = c.querySelector(".source").getBoundingClientRect(),
+            save = c.querySelector(".save").getBoundingClientRect();
+          const relative = (r) => ({
+            top: r.top - frame.top,
+            height: r.height,
+            centerY: r.top - frame.top + r.height / 2,
+          });
+          return {
+            source: relative(source),
+            save: relative(save),
+            gap: save.left - source.right,
+          };
+        }),
+      );
+      for (const { source, save, gap } of overlayMetrics) {
+        assert(Math.abs(source.centerY - save.centerY) <= 1);
+        assert(gap >= 0);
+        assert.equal(source.height, 26);
+        assert.equal(save.height, 32);
+      }
+      const symbol = lang === "ko" ? "₩" : "฿";
+      assert(
+        (await l(".scan:visible .source").allTextContents()).some((x) =>
+          x.includes(symbol),
+        ),
+      );
+      assert(
+        (await l(".pin--pill:visible").allTextContents()).some((x) =>
+          x.includes(symbol),
+        ),
+      );
       const density = await checkPins();
       assert(density.pills > 0);
       assert.equal(density.overlaps, 0);
@@ -680,13 +714,20 @@ try {
         stored,
       );
       const pinUnderTest = await l(".pin").evaluateAll(
-        (nodes) =>
+        (nodes, symbol) =>
           nodes.find((e) => {
             const r = e.getBoundingClientRect();
-            return e.contains(
-              document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2),
+            return (
+              e.textContent.includes(symbol) &&
+              e.contains(
+                document.elementFromPoint(
+                  r.x + r.width / 2,
+                  r.y + r.height / 2,
+                ),
+              )
             );
           })?.dataset.pin,
+        symbol,
       );
       assert(pinUnderTest, "at least one touch-accessible map pin");
       await tap(`[data-pin="${pinUnderTest}"]`);
@@ -772,6 +813,29 @@ try {
       };
       assert.deepEqual(await appearance(save), { ...outline, ...active });
       assert.deepEqual(await appearance(cardSave), { ...card, ...active });
+      const spend = catalog.find((x) => x.id === pinUnderTest).typicalSpend;
+      const local = "฿" + spend.amount.toLocaleString("en-US");
+      const won = Math.max(
+        100,
+        Math.round((spend.amount * 40) / 100) * 100,
+      ).toLocaleString("ko-KR");
+      const drink = spend.unit === "drink";
+      const badgeSample = await text(
+          `.scan[data-id="${pinUnderTest}"] .source`,
+        ),
+        detailSample = await text("#detail .amenities strong");
+      assert(badgeSample.endsWith(lang === "ko" ? "₩" + won : local));
+      assert(
+        (
+          await l(`[data-pin="${pinUnderTest}"]`).getAttribute("aria-label")
+        ).includes(lang === "ko" ? `약 ${won}원 (${local})` : local),
+      );
+      assert.equal(
+        detailSample,
+        lang === "ko"
+          ? `약 ${won}원 (${local}, ${drink ? "음료 한 잔 예상" : "1인 예상"})`
+          : `${local} (${drink ? "estimated per drink" : "estimated per person"})`,
+      );
       await audit("place-detail", true);
       await save.tap();
       assert.deepEqual(await appearance(save), outline);
@@ -1016,6 +1080,9 @@ try {
         width,
         height,
         ...geom,
+        overlay: overlayMetrics[0],
+        badgeSample,
+        detailSample,
         density,
         mode: blockedPolicy ? "blocked-policy" : "mock-tiles",
         tileRequests,

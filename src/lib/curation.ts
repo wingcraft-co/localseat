@@ -65,8 +65,37 @@ const symbols = {
   KRW: "₩",
   USD: "$",
 };
-export const formatSpend = (s: NonNullable<Place["typicalSpend"]>) =>
+type Spend = NonNullable<Place["typicalSpend"]>;
+// Fixed planning estimates (KRW per local currency unit), not live FX quotes.
+const KRW_PER_UNIT: Record<Spend["currency"], number> = {
+  THB: 40,
+  SGD: 1050,
+  GBP: 1800,
+  AUD: 930,
+  JPY: 9,
+  KRW: 1,
+  USD: 1400,
+};
+export const roundTo100Krw = (won: number) =>
+  Math.max(100, Math.round(won / 100) * 100);
+const wonAmount = (s: Spend) =>
+  (s.currency === "KRW"
+    ? s.amount
+    : roundTo100Krw(s.amount * KRW_PER_UNIT[s.currency])
+  ).toLocaleString("ko-KR");
+export const formatSpend = (s: Spend) =>
   symbols[s.currency] + s.amount.toLocaleString("en-US");
+function wonDescription(s: Spend, unit?: string) {
+  const native = s.currency === "KRW";
+  const info = [native ? "" : formatSpend(s), unit].filter(Boolean).join(", ");
+  return `${native ? "" : "약 "}${wonAmount(s)}원${info ? ` (${info})` : ""}`;
+}
+export function formatDetailSpend(s: Spend, l: Lang) {
+  const drink = s.unit === "drink";
+  return l === "ko"
+    ? wonDescription(s, drink ? "음료 한 잔 예상" : "1인 예상")
+    : `${formatSpend(s)} (${drink ? "estimated per drink" : "estimated per person"})`;
+}
 const signals: Record<PrimarySignal, [string, string, string]> = {
   michelin: ["★", "미쉐린 가이드 수록", "Michelin-listed"],
   local: ["♥", "현지인 단골", "Local favorite"],
@@ -80,14 +109,25 @@ const signals: Record<PrimarySignal, [string, string, string]> = {
 export function badge(p: Place, l: Lang) {
   const sig = p.primarySignal ?? (michelin(p) ? "michelin" : undefined),
     [icon, ko, en] = sig ? signals[sig] : ["", "", ""];
-  const price = p.typicalSpend ? formatSpend(p.typicalSpend) : "",
+  const spend = p.typicalSpend,
+    price = spend
+      ? l === "ko"
+        ? `₩${wonAmount(spend)}`
+        : formatSpend(spend)
+      : "",
     fallback = venueFor(p) === "cafe" ? "☕" : "🍴";
   return {
     text: price ? [icon, price].filter(Boolean).join(" ") : icon || fallback,
     label: [
       p.name[l],
       l === "ko" ? ko : en,
-      price || (l === "ko" ? "가격 미확인" : "Price unconfirmed"),
+      spend
+        ? l === "ko"
+          ? wonDescription(spend)
+          : price
+        : l === "ko"
+          ? "가격 미확인"
+          : "Price unconfirmed",
     ]
       .filter(Boolean)
       .join(", "),

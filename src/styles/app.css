@@ -539,13 +539,21 @@ footer,
   box-shadow: var(--le-shadow-pill);
 }
 .source {
-  max-width: calc(100% - var(--le-btn-primary-h));
+  display: inline-flex;
+  align-items: center;
+  height: var(--le-badge-h);
+  top: calc(var(--le-space-2) + (var(--le-btn-card-save) - var(--le-badge-h)) / 2);
+  max-width: calc(100% - var(--le-btn-card-save) - var(--le-space-2) * 3);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   left: var(--le-space-2);
-  padding: var(--le-badge-pad-y) var(--le-badge-pad-x);
+  padding: 0 var(--le-badge-pad-x);
   font: var(--le-font-badge);
+}
+.source > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .save {
   width: var(--le-btn-card-save);

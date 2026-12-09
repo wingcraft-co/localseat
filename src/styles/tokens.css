@@ -83,6 +83,7 @@
   --le-seg-h: 36px;              /* Restaurant / Cafe segmented switcher */
   --le-seg-pad: 3px;
   --le-home-pin-size: 32px;
+  --le-badge-h: 26px;
   --le-badge-pad-y: 4px;         /* rrv1: 5px */
   --le-badge-pad-x: 10px;        /* rrv1: 11px */
   --le-icon-size: 18px;          /* default UI stroke icon */

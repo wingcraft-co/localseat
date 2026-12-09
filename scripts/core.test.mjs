@@ -1,3 +1,8 @@
+import {
+  badge,
+  roundTo100Krw,
+  formatDetailSpend,
+} from "../src/lib/curation.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -30,6 +35,37 @@ const places = JSON.parse(
   p = places[0],
   known = new Set(places.map((p) => p.id)),
   ids = [...known];
+test("fixed KRW estimates round to the nearest hundred, minimum one hundred", () => {
+  assert.deepEqual(
+    [10, 149, 150, 251].map(roundTo100Krw),
+    [100, 100, 200, 300],
+  );
+  const s = { amount: 65, currency: "THB", unit: "per_person" };
+  assert.equal(formatDetailSpend(s, "ko"), "약 2,600원 (฿65, 1인 예상)");
+  assert.equal(formatDetailSpend(s, "en"), "฿65 (estimated per person)");
+  const drink = { ...s, amount: 90, unit: "drink" };
+  assert.equal(
+    formatDetailSpend(drink, "ko"),
+    "약 3,600원 (฿90, 음료 한 잔 예상)",
+  );
+  assert.equal(formatDetailSpend(drink, "en"), "฿90 (estimated per drink)");
+  assert.equal(
+    formatDetailSpend({ ...s, amount: 2650, currency: "KRW" }, "ko"),
+    "2,650원 (1인 예상)",
+  );
+});
+test("badge shows localized prices and preserves source currency in its label", () => {
+  const place = {
+    ...p,
+    primarySignal: "michelin",
+    typicalSpend: { amount: 65, currency: "THB", unit: "per_person" },
+  };
+  assert.equal(badge(place, "ko").text, "★ ₩2,600");
+  assert(badge(place, "ko").label.endsWith("약 2,600원 (฿65)"));
+  assert.equal(badge(place, "en").text, "★ ฿65");
+  assert(badge(place, "en").label.endsWith("฿65"));
+  assert.equal(badge({ ...place, typicalSpend: undefined }, "ko").text, "★");
+});
 const center = { lat: 18.7883, lng: 98.9853 };
 test("distance estimates and immutable evidence bands", () => {
   assert.equal(haversineKm(center, center), 0);

@@ -1,7 +1,7 @@
 ---
 import {getPlaceArtUrl} from '../lib/place-art';
 import {city} from '../lib/catalog';
-import {formatSpend} from '../lib/curation';
+import {formatDetailSpend} from '../lib/curation';
 import {buildMapsUrl,buildGoogleReviewsUrl,buildNaverVerifyUrl} from '../lib/deeplink';
 import type {Place,Lang} from '../schemas/types';
 import Icon from './Icon.astro';
@@ -33,7 +33,7 @@ const other=lang==='ko'?'en':'ko';
       <h3>{category??t('이곳의 특징','What stands out')}</h3>
       <p>{(p.whyRecommended??p.headline)[lang]}</p>
       {(p.typicalSpend||amenities.length>0)&&<div class="amenities">
-        {p.typicalSpend&&<strong>{formatSpend(p.typicalSpend)} ({p.typicalSpend.unit==='drink'?t('음료 한 잔 예상','estimated per drink'):t('1인 예상','estimated per person')})</strong>}
+        {p.typicalSpend&&<strong>{formatDetailSpend(p.typicalSpend,lang)}</strong>}
         {amenities.map(a=><span>{a}</span>)}
       </div>}
     </section>
