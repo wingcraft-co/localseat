@@ -7,7 +7,7 @@ const ko=Astro.props.lang==='ko';
 <section class="map" aria-label={ko?'치앙마이 지도':'Chiang Mai map'}>
   <div class="camera" aria-label={ko?'방향키로 이동, +와 −로 확대/축소':'Pan with arrows; zoom with + and −'}></div>
   <button class="circle recenter" data-gps="center" aria-label={ko?'내 위치로 지도 맞추기':'Center on my location'}><Icon name="gps"/></button>
-  <span class="credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a> / <a href="https://carto.com/attributions" target="_blank" rel="noreferrer">© CARTO</a></span>
+  <span class="credit" hidden>Google Maps <span data-copyright></span></span>
   <div class="map-pick-bar" hidden><span role="status">{ko?'지도에서 숙소 위치를 탭하세요':'Tap the map to pin your stay'}</span><button class="secondary" id="cancel-map-pick">{ko?'취소':'Cancel'}</button></div>
   <small class="tile-notice" role="status" hidden>{ko?'배경 지도 없음, 핀으로 탐색':'Tiles unavailable, explore the pins'}</small>
   <template id="home-symbol"><span class="home-pin"><Icon name="home"/><small>{ko?'내 숙소':'My stay'}</small></span></template>

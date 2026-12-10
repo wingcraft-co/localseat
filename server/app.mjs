@@ -6,6 +6,7 @@ import { extname, join, resolve } from "node:path";
 import { pipeline } from "node:stream/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createLookup, makeBudget } from "./stay-proxy.mjs";
+import { createTileSessions } from "./map-tiles.mjs";
 
 const types = {
   ".html": "text/html; charset=utf-8",
@@ -34,7 +35,12 @@ function clientIP(req) {
   return isIP(ip) === 4 ? ip : undefined;
 }
 
-export function createAppHandler({ distDir, gitSha = "", lookup }) {
+export function createAppHandler({
+  distDir,
+  gitSha = "",
+  lookup,
+  tiles = async () => ({ ok: false }),
+}) {
   const root = realpathSync(distDir);
   return async function handle(req, res) {
     res.setHeader("X-Content-Type-Options", "nosniff");
@@ -88,6 +94,19 @@ export function createAppHandler({ distDir, gitSha = "", lookup }) {
           });
         } catch {
           result = fallback;
+        }
+        return json(result);
+      }
+      if (path === "/api/map-tiles") {
+        const q = new URLSearchParams(req.url.slice(raw.length + 1));
+        let result;
+        try {
+          result =
+            q.size === 1 && ["ko", "en"].includes(q.get("lang"))
+              ? await tiles(q.get("lang"))
+              : { ok: false };
+        } catch {
+          result = { ok: false };
         }
         return json(result);
       }
@@ -167,6 +186,7 @@ if (
       key: process.env.GOOGLE_MAPS_API_KEY,
       reserve: runtimeBudget(),
     }),
+    tiles: createTileSessions({ key: process.env.GOOGLE_MAP_TILES_KEY }),
   });
   const server = http.createServer(
     { maxHeaderSize: 8192, headersTimeout: 10000, requestTimeout: 15000 },

@@ -21,6 +21,16 @@ export async function mountMap(
   pick: (point: Point) => void,
 ) {
   const modulePath = "/leaflet-map.js";
+  // Google Map Tiles session from our server (key stays out of the build).
+  const TOKEN = /^[\w-]{10,400}$/;
+  const tiles = fetch(`/api/map-tiles?lang=${lang}`, { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((t) =>
+      t?.ok && TOKEN.test(t.session) && TOKEN.test(t.key)
+        ? (t as { session: string; key: string })
+        : null,
+    )
+    .catch(() => null);
   const L: typeof Leaflet = await import(/* @vite-ignore */ modulePath);
   const map = L.map(host, {
     center: [18.792, 98.978],
@@ -42,19 +52,64 @@ export async function mountMap(
   );
   const tileNotice =
     host.parentElement!.querySelector<HTMLElement>(".tile-notice")!;
-  L.tileLayer(
-    "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-    { subdomains: "abcd", maxZoom: 19, referrerPolicy: "no-referrer" },
-  )
-    .on("tileerror", () => {
+  const credit = host.parentElement!.querySelector<HTMLElement>(".credit")!,
+    copyright = credit.querySelector<HTMLElement>("[data-copyright]")!;
+  void tiles.then((t) => {
+    if (!t) {
       tileNotice.hidden = false;
       layout();
+      return;
+    }
+    const auth = new URLSearchParams({ session: t.session, key: t.key });
+    // 2x tiles cover the same area as 256px tiles: one billed tile per slot.
+    L.tileLayer(`https://tile.googleapis.com/v1/2dtiles/{z}/{x}/{y}?${auth}`, {
+      maxZoom: 19,
+      referrerPolicy: "no-referrer",
     })
-    .on("tileload", () => {
-      tileNotice.hidden = true;
-      layout();
-    })
-    .addTo(map);
+      .on("tileerror", () => {
+        tileNotice.hidden = false;
+        layout();
+      })
+      .on("tileload", () => {
+        tileNotice.hidden = true;
+        layout();
+      })
+      .addTo(map);
+    credit.hidden = false;
+    // Google requires the data attribution for the visible viewport (not billed).
+    let timer = 0,
+      asked = "";
+    const attribute = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(async () => {
+        const b = map.getBounds(),
+          q = new URLSearchParams({
+            session: t.session,
+            key: t.key,
+            zoom: String(map.getZoom()),
+            north: b.getNorth().toFixed(5),
+            south: b.getSouth().toFixed(5),
+            east: b.getEast().toFixed(5),
+            west: b.getWest().toFixed(5),
+          }).toString();
+        if (q === asked) return;
+        asked = q;
+        try {
+          const r = await fetch(
+            "https://tile.googleapis.com/tile/v1/viewport?" + q,
+            { referrerPolicy: "no-referrer", credentials: "omit" },
+          );
+          const v = r.ok ? await r.json() : null;
+          if (typeof v?.copyright === "string")
+            copyright.textContent = v.copyright.slice(0, 160);
+        } catch {}
+        layout();
+      }, 300);
+    };
+    map.on("moveend zoomend", attribute);
+    attribute();
+    layout();
+  });
   function marker(node: HTMLElement, geo: Point) {
     return L.marker(geo, {
       interactive: false,

@@ -55,7 +55,7 @@
 
 | 종류 | 예 | 넣는 곳 | 반영 시점 |
 |---|---|---|---|
-| 런타임 비밀 값 | `GOOGLE_MAPS_API_KEY`, `STAY_SEARCH_MONTHLY_CAP` | 서버 `/srv/users/hyojin/localseat/.env` | 컨테이너 재시작 |
+| 런타임 비밀 값 | `GOOGLE_MAPS_API_KEY`, `STAY_SEARCH_MONTHLY_CAP`, `GOOGLE_MAP_TILES_KEY` | 서버 `/srv/users/hyojin/localseat/.env` | 컨테이너 재시작 |
 | 공개 빌드 설정 | `PUBLIC_BASE_URL`, `GA4_MEASUREMENT_ID`, `CLARITY_PROJECT_ID`, `NAVER_SITE_VERIFICATION` | GitHub 저장소 Settings → Secrets and variables → Actions → **Variables** | 다음 main 머지(이미지 재빌드) |
 
 공개 빌드 설정은 HTML에 그대로 박히는 값이라 비밀이 아닙니다. 서버 `.env`에 넣어도 적용되지 않습니다.
@@ -118,5 +118,10 @@ home-deployer status                    # 자동 배포 상태
 ### 공개 도메인
 
 Cloudflare Tunnel(`home-server`) → Public Hostname `localseat.wingcraft.co` → Service `HTTP` → `127.0.0.1:9006`.
+배경 지도는 Google Map Tiles API(2D roadmap)입니다. 서버가 `GOOGLE_MAP_TILES_KEY`로 세션을 만들어
+`/api/map-tiles`로 내려 주고, 브라우저가 타일을 받습니다. 이 키는 브라우저에 보이므로 Places 키와 **따로** 만들고
+API 제한을 Map Tiles API 하나로, Google Cloud 할당량 `2D tile requests per day`를 3,000으로 걸어 둡니다(월 무료 10만 장 이내).
+한도를 넘거나 키가 없으면 배경만 비고 핀은 그대로 동작합니다.
+
 Cloudflare Web Analytics 비콘(`static.cloudflareinsights.com/beacon.min.js`)이 HTML에 자동 주입되므로
 `src/lib/SeoHead.astro`의 CSP `script-src`에서 허용합니다(수집은 같은 도메인 `/cdn-cgi/rum`).
