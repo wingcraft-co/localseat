@@ -222,6 +222,28 @@ function main() {
         Object.values(p.ops.schedule).some((s) => s.length),
     );
   }
+  // Dish photos (Commons) and Google place IDs: every key must be a known place.
+  const ids = new Set(places.map((p) => p.id));
+  const dish = load("dish-photos.json");
+  const LICENSE =
+    /^(?:CC0|Public domain|CC BY(?:-SA)? (?:2\.0|2\.5|3\.0|4\.0))$/;
+  for (const [key, ph] of Object.entries(dish.photos)) {
+    assert(/^[a-z0-9-]+$/.test(key), `${key}: bad photo key`);
+    assert.equal(ph.file, `/photos/dishes/${key}.webp`, `${key}: file path`);
+    assert(readdirSync("public/photos/dishes").includes(`${key}.webp`), `${key}: missing file`);
+    assert(LICENSE.test(ph.license), `${key}: license ${ph.license}`);
+    assert(ph.license.startsWith("CC BY") ? /^https:\/\/creativecommons\.org\//.test(ph.licenseUrl ?? "") : true, `${key}: license URL`);
+    assert(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(ph.source), `${key}: source`);
+    assert(ph.author && ph.author.length <= 120 && ph.alt?.ko && ph.alt?.en, `${key}: credit`);
+  }
+  assert.deepEqual(new Set(Object.keys(dish.places)), ids, "dish photo for every place");
+  for (const [id, key] of Object.entries(dish.places))
+    assert(dish.photos[key], `${id}: unknown photo ${key}`);
+  assert.equal(readdirSync("public/photos/dishes").length, Object.keys(dish.photos).length, "unused dish photo files");
+  const gp = load("google-places.chiangmai.json").places;
+  for (const [id, pid] of Object.entries(gp))
+    assert(ids.has(id) && /^[A-Za-z0-9_-]{10,128}$/.test(pid), `${id}: bad Google place ID`);
+  assert.equal(new Set(Object.values(gp)).size, Object.keys(gp).length, "duplicate Google place ID");
   const issues = curationIssues(raw);
   if (issues.length) throw Error(issues.join("\n"));
   console.log(

@@ -1,5 +1,5 @@
 ---
-import {getPlaceArtUrl} from '../lib/place-art';
+import {getPlaceArtUrl,getPlacePhoto,getGooglePlaceId} from '../lib/place-art';
 import {city} from '../lib/catalog';
 import {formatDetailSpend} from '../lib/curation';
 import {buildMapsUrl,buildGoogleReviewsUrl,buildNaverVerifyUrl} from '../lib/deeplink';
@@ -17,11 +17,12 @@ const amenities=attrs ? ([['ac',t('에어컨','AC')],['wifi','Wi-Fi'],['outlets'
 if(attrs && attrs.waiting!=='unknown') amenities.push(t('웨이팅 ','Wait: ')+{low:t('짧음','short'),moderate:t('보통','moderate'),high:t('김','long')}[attrs.waiting]);
 const category=city.dishes.find(d=>d.id===p.primaryDishId)?.name[lang];
 const other=lang==='ko'?'en':'ko';
+const photo=getPlacePhoto(p),googleId=getGooglePlaceId(p);
 ---
 <article class="record" data-record={p.id}>
   <div class="record-body">
     <header class="detail-hero">
-      <div class="media"><img src={getPlaceArtUrl(p)} width="600" height="450" alt=""/><span class="photo-note">{t('사진 준비 중, 일러스트','Illustration, photo pending')}</span></div>
+      <div class="media" data-gphoto={googleId ?? undefined}><img src={photo?.file ?? getPlaceArtUrl(p)} width="800" height="600" alt={photo?photo.alt[lang]:''}/><span class="photo-note">{photo?<>{t('대표 요리 예시','Typical dish')}: <a href={photo.source} target="_blank" rel="noreferrer">{photo.author}</a>, {photo.licenseUrl?<a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a>:photo.license}</>:t('사진 준비 중, 일러스트','Illustration, photo pending')}</span></div>
       <div class="identity">
         <div><Title class="detail-title">{p.name[lang]}</Title><p class="meta" lang={other}>{p.name[other]}</p><p lang="th">{p.name.th}</p></div>
         <button data-save={p.id} aria-label={`${t('저장','Save')} ${p.name[lang]}`} aria-pressed="false"><Icon name="save"/></button>
@@ -46,7 +47,7 @@ const other=lang==='ko'?'en':'ko';
       <h3>{t('방문 전 최신 후기 확인','Check recent reviews')}</h3>
       {!p.ops.hoursConfirmed&&<p class="meta hours-note">{t('영업시간은 방문 전 구글맵에서 확인하세요.','Check current hours on Google Maps before visiting.')}</p>}
       <nav class="verify-links" aria-label={t('외부 후기 확인','Check recent feedback')}>
-        <a class="secondary" href={buildGoogleReviewsUrl(p)} rel="noreferrer" target="_blank">{t('구글맵 최신 리뷰 보기','Check Google Maps reviews')} ↗</a>
+        <a class="secondary" href={buildGoogleReviewsUrl(p,googleId)} rel="noreferrer" target="_blank">{t('구글맵 최신 리뷰 보기','Check Google Maps reviews')} ↗</a>
         <a class="secondary" href={buildNaverVerifyUrl(p,lang)} rel="noreferrer" target="_blank">{t('네이버 실후기 검색','Search r/chiangmai')} ↗</a>
       </nav>
     </section>

@@ -12,6 +12,9 @@ const catalog = JSON.parse(
 const stays = JSON.parse(
   await readFile("src/data/stays.chiangmai.json", "utf8"),
 );
+const googleIds = JSON.parse(
+  await readFile("src/data/google-places.chiangmai.json", "utf8"),
+).places;
 const nearest = (point) =>
   catalog.reduce((a, b) =>
     haversineKm(a.geo, point) <= haversineKm(b.geo, point) ? a : b,
@@ -41,6 +44,7 @@ const server = createServer(async (req, res) => {
         {
           ".js": "text/javascript",
           ".svg": "image/svg+xml",
+          ".webp": "image/webp",
           ".css": "text/css",
           ".html": "text/html; charset=utf-8",
         }[extname(file)] || "text/plain",
@@ -85,6 +89,7 @@ try {
       let cspTileBlocks = 0;
       const calls = [];
       let tileRequests = 0;
+      const photoCalls = [];
       await ctx.route(/^https?:/, (r) => {
         const u = new URL(r.request().url());
         if (
@@ -110,6 +115,26 @@ try {
                 : { ok: false, fallback: true },
           });
         }
+        if (u.origin === origin && u.pathname === "/api/place-photo") {
+          photoCalls.push(u.searchParams.get("id"));
+          return r.fulfill({
+            json: {
+              ok: true,
+              uri: "https://lh3.googleusercontent.com/p/test_photo=w800",
+              attributions: [
+                { name: "Test Author", uri: "https://maps.google.com/maps/contrib/1" },
+              ],
+            },
+          });
+        }
+        if (u.href === "https://lh3.googleusercontent.com/p/test_photo=w800")
+          return r.fulfill({
+            contentType: "image/png",
+            body: Buffer.from(
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP49OUbAAW4At3ZZl5OAAAAAElFTkSuQmCC",
+              "base64",
+            ),
+          });
         if (u.origin === origin && u.pathname === "/api/map-tiles")
           return r.fulfill({
             json: {
@@ -413,7 +438,10 @@ try {
           smoothing: getComputedStyle(document.body).webkitFontSmoothing,
           art: [...document.querySelectorAll(".scan:not([hidden]) img")].every(
             (e) =>
-              e.naturalWidth &&
+              // Below-the-fold photos are lazy; everything on screen must be loaded.
+              (e.naturalWidth ||
+                (e.loading === "lazy" &&
+                  e.getBoundingClientRect().top > innerHeight)) &&
               Math.abs(e.clientWidth / e.clientHeight - 4 / 3) < 0.02,
           ),
         };
@@ -865,6 +893,27 @@ try {
       assert((await text("#detail .watch-outs")).length > 0);
       const verify = l("#detail .verify-links a");
       assert.equal(await verify.count(), 2);
+      const gid = googleIds[pinUnderTest];
+      assert.equal(
+        new URL(await verify.first().getAttribute("href")).searchParams.get(
+          "query_place_id",
+        ),
+        gid ?? null,
+      );
+      if (gid) {
+        await p.waitForFunction(
+          () =>
+            document.querySelector("#detail .media")?.dataset.photoSource ===
+            "google",
+        );
+        assert.equal(photoCalls.at(-1), gid);
+        const note = await text("#detail .photo-note");
+        assert(note.includes("Test Author") && note.includes("Google Maps"));
+        assert.equal(
+          await l("#detail .media img").getAttribute("src"),
+          "https://lh3.googleusercontent.com/p/test_photo=w800",
+        );
+      }
       for (let i = 0; i < 2; i++) {
         const a = verify.nth(i),
           u = new URL(await a.getAttribute("href"));
@@ -1099,6 +1148,7 @@ try {
         density,
         mode: blockedPolicy ? "blocked-policy" : "mock-tiles",
         tileRequests,
+        photoCalls: photoCalls.length,
         cspTileBlocks,
         filterMs,
         maxOverflow: Math.max(...measured.map((m) => m.overflow)),

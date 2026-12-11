@@ -22,6 +22,7 @@ import type { Place, Lang } from "../schemas/types";
 import { pointSchema } from "../schemas/stay.schema";
 import { displayText } from "./display-text";
 import { stayLookup } from "./stay-search-client";
+import { enhancePlacePhoto } from "./place-photo-client";
 export function mount() {
   const lang: Lang = document.documentElement.lang === "en" ? "en" : "ko",
     t = (ko: string, en: string) => (lang === "ko" ? ko : en),
@@ -40,6 +41,7 @@ export function mount() {
     cards = all(".scan");
   const origin = createStayOrigin(),
     picksPage = q(".app").dataset.kind === "picks",
+    placePage = q(".app").dataset.kind === "place",
     shared = picksPage
       ? parseShared(location.search.slice(0, 2048), known)
       : [];
@@ -55,6 +57,7 @@ export function mount() {
     draftOpen = false,
     expanded = false,
     revision = 0;
+  if (placePage) enhancePlacePhoto(document, lang);
   const messages = (s: string) => {
     q("#notice").textContent = s;
   };
@@ -123,6 +126,7 @@ export function mount() {
     );
     if (!tpl) return;
     q("#detail-content").replaceChildren(tpl.content.cloneNode(true));
+    enhancePlacePhoto(q("#detail-content"), lang);
     facts();
     saveButtons();
     show("detail", from);

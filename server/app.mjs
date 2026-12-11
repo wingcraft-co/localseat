@@ -7,6 +7,7 @@ import { pipeline } from "node:stream/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createLookup, makeBudget } from "./stay-proxy.mjs";
 import { createTileSessions } from "./map-tiles.mjs";
+import { createPhotoLookup } from "./place-photo.mjs";
 
 const types = {
   ".html": "text/html; charset=utf-8",
@@ -40,6 +41,7 @@ export function createAppHandler({
   gitSha = "",
   lookup,
   tiles = async () => ({ ok: false }),
+  photo = async () => ({ ok: false }),
 }) {
   const root = realpathSync(distDir);
   return async function handle(req, res) {
@@ -94,6 +96,19 @@ export function createAppHandler({
           });
         } catch {
           result = fallback;
+        }
+        return json(result);
+      }
+      if (path === "/api/place-photo") {
+        const q = new URLSearchParams(req.url.slice(raw.length + 1));
+        let result;
+        try {
+          result =
+            q.size === 1 && q.has("id")
+              ? await photo({ id: q.get("id"), ip: clientIP(req) })
+              : { ok: false };
+        } catch {
+          result = { ok: false };
         }
         return json(result);
       }
@@ -159,8 +174,7 @@ export function createAppHandler({
 
 // A writable image layer is not persistent storage. Never bill against it even
 // if the operator accidentally omits both the bind mount and --read-only.
-function runtimeBudget() {
-  const dir = resolve(process.env.STAY_BUDGET_DIR || "/app/data/stay-budget");
+function runtimeBudget(dir, cap) {
   if (dir === "/app/data" || dir.startsWith("/app/data/")) {
     try {
       if (
@@ -173,7 +187,16 @@ function runtimeBudget() {
       return () => false;
     }
   }
-  return makeBudget(dir, process.env.STAY_SEARCH_MONTHLY_CAP);
+  return makeBudget(dir, cap);
+}
+const dataDir = (env, name) => resolve(process.env[env] || "/app/data/" + name);
+function knownPlaceIds() {
+  try {
+    const file = new URL("../src/data/google-places.chiangmai.json", import.meta.url);
+    return new Set(Object.values(JSON.parse(readFileSync(file, "utf8")).places));
+  } catch {
+    return new Set();
+  }
 }
 if (
   process.argv[1] &&
@@ -184,7 +207,18 @@ if (
     gitSha: process.env.LOCALSEAT_GIT_SHA || "",
     lookup: createLookup({
       key: process.env.GOOGLE_MAPS_API_KEY,
-      reserve: runtimeBudget(),
+      reserve: runtimeBudget(
+        dataDir("STAY_BUDGET_DIR", "stay-budget"),
+        process.env.STAY_SEARCH_MONTHLY_CAP,
+      ),
+    }),
+    photo: createPhotoLookup({
+      key: process.env.GOOGLE_MAPS_API_KEY,
+      known: knownPlaceIds(),
+      reserve: runtimeBudget(
+        dataDir("PHOTO_BUDGET_DIR", "photo-budget"),
+        process.env.PLACE_PHOTO_MONTHLY_CAP ?? "900",
+      ),
     }),
     tiles: createTileSessions({ key: process.env.GOOGLE_MAP_TILES_KEY }),
   });

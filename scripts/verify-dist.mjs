@@ -1,4 +1,4 @@
-import { getPlaceArtUrl } from "../src/lib/place-art.ts";
+import { getPlaceArtUrl, allDishPhotos } from "../src/lib/place-art.ts";
 import { readdirSync, readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { scan } from "./guards.mjs";
@@ -26,6 +26,7 @@ const required = new Set([
   "leaflet-map.js",
   ...places.map((p) => getPlaceArtUrl(p).slice(1)),
   ...city.dishes.map((d) => `art/dishes/${d.id}.svg`),
+  ...allDishPhotos().map((ph) => ph.file.slice(1)),
   "sitemap.xml",
   "robots.txt",
   "llms.txt",
@@ -48,6 +49,18 @@ function walk(dir = "") {
       (!required.has(f) && !/^_astro\/[\w.-]+\.(?:js|css)$/.test(f))
     )
       throw Error("File outside dist allowlist");
+    if (f.startsWith("photos/")) {
+      const b = readFileSync("dist/" + f);
+      assert(
+        /^photos\/dishes\/[a-z0-9-]+\.webp$/.test(f) &&
+          b.toString("latin1", 0, 4) === "RIFF" &&
+          b.toString("latin1", 8, 12) === "WEBP" &&
+          b.length < 160_000,
+        `${f}: dish photos must be small WebP files`,
+      );
+      required.delete(f);
+      continue;
+    }
     const raw = readFileSync("dist/" + f, "utf8");
     scan(raw, f);
     if (f.startsWith("art/"))

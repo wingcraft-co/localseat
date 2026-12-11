@@ -1,7 +1,7 @@
 ---
 import {brand,pageMeta,jsonLD} from './seo';
-interface Props { title:string; description?:string; graph?:object[]; noindex?:boolean; allowMapTiles?:boolean }
-const {title,description,graph=[],noindex,allowMapTiles}=Astro.props;
+interface Props { title:string; description?:string; graph?:object[]; noindex?:boolean; allowMapTiles?:boolean; allowPlacePhotos?:boolean }
+const {title,description,graph=[],noindex,allowMapTiles,allowPlacePhotos}=Astro.props;
 const {canonical,alternates}=pageMeta(Astro.url.pathname,Astro.site!);
 function optional(name:string,format:RegExp){const value=process.env[name];if(value&&!format.test(value)) throw Error('Invalid public setting: '+name);return value||undefined;}
 const ga=noindex?undefined:optional('GA4_MEASUREMENT_ID',/^G-[A-Z0-9]+$/);
@@ -16,9 +16,11 @@ const cfBeacon=' https://static.cloudflareinsights.com/beacon.min.js/';
 // Google Map Tiles API: 2D tiles as images, viewport attribution via fetch.
 const mapTiles=allowMapTiles?' https://tile.googleapis.com/v1/2dtiles/':'';
 const mapAttribution=allowMapTiles?' https://tile.googleapis.com/tile/v1/viewport':'';
+// Place Photos: the server hands out a short-lived photoUri on Google's image CDN.
+const placePhotos=allowPlacePhotos?' https://*.googleusercontent.com':'';
 const csp=["default-src 'self'", "base-uri 'none'", "object-src 'none'", "frame-src 'none'", "form-action 'self'",
   `style-src 'self' 'unsafe-inline' ${fontRoot}pretendardvariable-dynamic-subset.min.css`,
-  `font-src 'self' ${new URL('../../../packages/pretendard/dist/web/variable/woff2-dynamic-subset/',fontRoot).href}`, `img-src 'self' data:${mapTiles}${gaCollect}${replay}`,
+  `font-src 'self' ${new URL('../../../packages/pretendard/dist/web/variable/woff2-dynamic-subset/',fontRoot).href}`, `img-src 'self' data:${mapTiles}${placePhotos}${gaCollect}${replay}`,
   `connect-src 'self' https://cdn.jsdelivr.net${mapAttribution}${gaCollect}${replay}`,
   `script-src 'self' 'unsafe-inline'${cfBeacon}${ga?' https://www.googletagmanager.com/gtag/js':''}${clarity?' https://www.clarity.ms/tag/ https://scripts.clarity.ms/':''}`].join('; ');
 

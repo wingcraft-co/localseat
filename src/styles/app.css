@@ -1104,3 +1104,16 @@ footer a {
 .map:has(.map-pick-bar:not([hidden])) .camera {
   cursor: crosshair;
 }
+
+.photo-note a {
+  color: inherit;
+  text-decoration: underline;
+}
+.photo-credits {
+  margin-top: var(--le-space-2);
+  font: var(--le-font-tab);
+}
+.photo-credits ul {
+  margin: var(--le-space-1) 0 0;
+  padding-left: var(--le-space-4);
+}
