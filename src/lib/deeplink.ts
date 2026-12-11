@@ -9,8 +9,19 @@ export function buildMapsUrl(place: Pick<Place, "name" | "geo">, walk = false) {
 }
 
 // Search rather than storing provider reviews or assuming a stable review URL.
-export const buildGoogleReviewsUrl = (p: Pick<Place, "name" | "geo">) =>
-  buildMapsUrl(p);
+// With a matched place ID, Google Maps opens exactly that listing (photos, reviews).
+export function buildGoogleReviewsUrl(
+  p: Pick<Place, "name" | "geo">,
+  placeId?: string | null,
+) {
+  if (!placeId || !/^[A-Za-z0-9_-]{10,128}$/.test(placeId)) return buildMapsUrl(p);
+  const params = new URLSearchParams({
+    api: "1",
+    query: `${p.name.th} ${p.name.en}`,
+    query_place_id: placeId,
+  });
+  return `https://www.google.com/maps/search/?${params}`;
+}
 export function buildNaverVerifyUrl(
   p: Pick<Place, "name">,
   lang: "ko" | "en" = "ko",

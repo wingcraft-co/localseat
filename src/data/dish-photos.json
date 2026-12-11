@@ -1,0 +1,695 @@
+{
+  "_note": "Dish photos from Wikimedia Commons (CC0, public domain, CC BY, CC BY-SA), cropped to 4:3 and resized to 800x600 WebP. Credits appear in the detail view and the page footer.",
+  "photos": {
+    "khao-soi-a": {
+      "file": "/photos/dishes/khao-soi-a.webp",
+      "alt": {
+        "ko": "카오소이",
+        "en": "Khao soi"
+      },
+      "author": "Chainwit.",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chiang_Mai_-_Khao_Soi_Khun_Yai_-_%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%8B%E0%B8%AD%E0%B8%A2%E0%B8%84%E0%B8%B8%E0%B8%93%E0%B8%A2%E0%B8%B2%E0%B8%A2_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88_(2026)_-_IMG_03.jpg"
+    },
+    "khao-soi-b": {
+      "file": "/photos/dishes/khao-soi-b.webp",
+      "alt": {
+        "ko": "카오소이",
+        "en": "Khao soi"
+      },
+      "author": "Chainwit.",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Khao_Soi_Northern_Thai_food_%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%8B%E0%B8%AD%E0%B8%A2_%E0%B8%9C%E0%B8%B1%E0%B8%81%E0%B8%94%E0%B8%AD%E0%B8%87.jpg"
+    },
+    "khao-soi-c": {
+      "file": "/photos/dishes/khao-soi-c.webp",
+      "alt": {
+        "ko": "카오소이",
+        "en": "Khao soi"
+      },
+      "author": "Douglas Perkins",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Khao_Soi_02.jpg"
+    },
+    "khao-man-gai": {
+      "file": "/photos/dishes/khao-man-gai.webp",
+      "alt": {
+        "ko": "카오만까이",
+        "en": "Chicken rice"
+      },
+      "author": "Misaochan",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hainanese_chicken_rice.jpg"
+    },
+    "jok": {
+      "file": "/photos/dishes/jok.webp",
+      "alt": {
+        "ko": "쪽(태국식 죽)",
+        "en": "Rice porridge"
+      },
+      "author": "Mr.choppers",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Congee_1a.jpg"
+    },
+    "khao-tom": {
+      "file": "/photos/dishes/khao-tom.webp",
+      "alt": {
+        "ko": "카오똠",
+        "en": "Rice soup"
+      },
+      "author": "Takeaway",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Khao_tom_pla.jpg"
+    },
+    "khao-kha-mu": {
+      "file": "/photos/dishes/khao-kha-mu.webp",
+      "alt": {
+        "ko": "카오카무",
+        "en": "Braised pork leg rice"
+      },
+      "author": "Amin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Khao_kha_moo_thailand.jpg"
+    },
+    "roti": {
+      "file": "/photos/dishes/roti.webp",
+      "alt": {
+        "ko": "로띠",
+        "en": "Roti"
+      },
+      "author": "Takeaway",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Roti_kluai_khai_chiang_mai_04.jpg"
+    },
+    "luk-chin-noodle": {
+      "file": "/photos/dishes/luk-chin-noodle.webp",
+      "alt": {
+        "ko": "완자 국수",
+        "en": "Meatball noodle soup"
+      },
+      "author": "Xufanc",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Namtok-noodles102.jpg"
+    },
+    "yentafo": {
+      "file": "/photos/dishes/yentafo.webp",
+      "alt": {
+        "ko": "옌따포",
+        "en": "Yentafo noodles"
+      },
+      "author": "Takeaway",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2019_01_Yen_tafo.jpg"
+    },
+    "noodle-soup": {
+      "file": "/photos/dishes/noodle-soup.webp",
+      "alt": {
+        "ko": "꾸어이띠어우",
+        "en": "Noodle soup"
+      },
+      "author": "chomjong",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kuai_tiao_nuea.jpg"
+    },
+    "noodle-soup-b": {
+      "file": "/photos/dishes/noodle-soup-b.webp",
+      "alt": {
+        "ko": "꾸어이띠어우",
+        "en": "Noodle soup"
+      },
+      "author": "Takeaway",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kuaitiao_nuea_pueay.JPG"
+    },
+    "tom-yum-noodle": {
+      "file": "/photos/dishes/tom-yum-noodle.webp",
+      "alt": {
+        "ko": "똠얌 국수",
+        "en": "Tom yum noodles"
+      },
+      "author": "lazy fri13th",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kuai_tiao_tom_yam_1.jpg"
+    },
+    "beef-noodle": {
+      "file": "/photos/dishes/beef-noodle.webp",
+      "alt": {
+        "ko": "소고기 국수",
+        "en": "Beef noodle soup"
+      },
+      "author": "lazy fri13th",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kuai_tiao_nuea_pueai.jpg"
+    },
+    "beef-noodle-b": {
+      "file": "/photos/dishes/beef-noodle-b.webp",
+      "alt": {
+        "ko": "소고기 국수",
+        "en": "Beef noodle soup"
+      },
+      "author": "chomjong",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kuai_tiao_nuea_1.jpg"
+    },
+    "nam-ngiao": {
+      "file": "/photos/dishes/nam-ngiao.webp",
+      "alt": {
+        "ko": "카놈찐 남응이아우",
+        "en": "Khanom chin nam ngiao"
+      },
+      "author": "Takeaway",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Khanom_chin_nam_ngiao.jpg"
+    },
+    "khanom-jeen-curry": {
+      "file": "/photos/dishes/khanom-jeen-curry.webp",
+      "alt": {
+        "ko": "카놈찐 커리",
+        "en": "Khanom chin with curry"
+      },
+      "author": "Takeaway",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Khanom_chin_kaeng_kiao_wan_kai.jpg"
+    },
+    "ramen": {
+      "file": "/photos/dishes/ramen.webp",
+      "alt": {
+        "ko": "라멘",
+        "en": "Ramen"
+      },
+      "author": "Alasdair at en.wikipedia",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:BBQ_Pork_Ramen.jpg"
+    },
+    "kua-gai": {
+      "file": "/photos/dishes/kua-gai.webp",
+      "alt": {
+        "ko": "볶음 쌀국수",
+        "en": "Stir-fried rice noodles"
+      },
+      "author": "Elliot from Castro Valley, California, USA",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Drunkennoodles.jpg"
+    },
+    "stir-fried-noodles": {
+      "file": "/photos/dishes/stir-fried-noodles.webp",
+      "alt": {
+        "ko": "볶음 국수",
+        "en": "Stir-fried noodles"
+      },
+      "author": "avlxyz",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tomyum_Vegetarian_Fried_Noodles_-_Mint_Thai_AUD9.jpg"
+    },
+    "som-tam": {
+      "file": "/photos/dishes/som-tam.webp",
+      "alt": {
+        "ko": "쏨땀",
+        "en": "Som tam"
+      },
+      "author": "T.Tseng",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Som_Tum_%E0%B8%AA%E0%B9%89%E0%B8%A1%E0%B8%95%E0%B8%B3%E0%B9%84%E0%B8%97%E0%B8%A2-_mortar_pounded_green_papaya_salad_with_palm_sugar,_lime_juice,_bird_eye_chile,_peanuts.jpg"
+    },
+    "gai-yang": {
+      "file": "/photos/dishes/gai-yang.webp",
+      "alt": {
+        "ko": "까이양과 쏨땀",
+        "en": "Grilled chicken with som tam"
+      },
+      "author": "Takeaway",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Somtam_kaiyang_khaoniaow.jpg"
+    },
+    "gai-yang-b": {
+      "file": "/photos/dishes/gai-yang-b.webp",
+      "alt": {
+        "ko": "까이양",
+        "en": "Grilled chicken"
+      },
+      "author": "Togsvfx",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chicken_BBQ_tumtaad.jpg"
+    },
+    "larb": {
+      "file": "/photos/dishes/larb.webp",
+      "alt": {
+        "ko": "랍",
+        "en": "Larb"
+      },
+      "author": "Haydn Blackey from Cardiff, Wales",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Larb_Moo_-_Siam_Thai_Restaurant_-_Regina_(30194553768).jpg"
+    },
+    "moo-kratha": {
+      "file": "/photos/dishes/moo-kratha.webp",
+      "alt": {
+        "ko": "무까타",
+        "en": "Mu kratha barbecue"
+      },
+      "author": "Anton10",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bo_Put,_Ko_Samui_District,_Surat_Thani,_Thailand_-_panoramio_(4).jpg"
+    },
+    "kai-tod": {
+      "file": "/photos/dishes/kai-tod.webp",
+      "alt": {
+        "ko": "까이텃",
+        "en": "Fried chicken"
+      },
+      "author": "Takeaway",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kai_thot_takhrai.jpg"
+    },
+    "nam-prik-ong": {
+      "file": "/photos/dishes/nam-prik-ong.webp",
+      "alt": {
+        "ko": "남프릭옹",
+        "en": "Nam phrik ong"
+      },
+      "author": "Takeaway",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Nam_phrik_ong_02.jpg"
+    },
+    "northern-b": {
+      "file": "/photos/dishes/northern-b.webp",
+      "alt": {
+        "ko": "남프릭옹과 채소",
+        "en": "Nam phrik ong with vegetables"
+      },
+      "author": "Takeaway",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Nam_phrik_ong.jpg"
+    },
+    "gaeng-hang-lay": {
+      "file": "/photos/dishes/gaeng-hang-lay.webp",
+      "alt": {
+        "ko": "깽항레",
+        "en": "Hang lay curry"
+      },
+      "author": "Chainwit.",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%B9%81%E0%B8%81%E0%B8%87%E0%B8%AE%E0%B8%B1%E0%B8%87%E0%B9%80%E0%B8%A5_%E0%B8%97%E0%B8%B5%E0%B9%88_%E0%B8%AB%E0%B8%A5%E0%B8%B9%E0%B9%89%E0%B8%A5%E0%B8%B3.jpg"
+    },
+    "tom-yum": {
+      "file": "/photos/dishes/tom-yum.webp",
+      "alt": {
+        "ko": "똠얌꿍",
+        "en": "Tom yum goong"
+      },
+      "author": "Andy Li",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Tom_Yum_Goong_Noodle_Soup_-_Nok_Nok_Kitchen_at_The_Cow_2024-03-28.jpg"
+    },
+    "pad-thai": {
+      "file": "/photos/dishes/pad-thai.webp",
+      "alt": {
+        "ko": "팟타이",
+        "en": "Pad thai"
+      },
+      "author": "Takeaway",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Phat_Thai_kung_Chang_Khien_street_stall.jpg"
+    },
+    "kra-pao": {
+      "file": "/photos/dishes/kra-pao.webp",
+      "alt": {
+        "ko": "팟끄라파오",
+        "en": "Holy basil stir-fry with rice"
+      },
+      "author": "Bitterschoko",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Ka-phrao_that_(basil_fried_pork_served_on_tray),_Bangkok,_2018-08-07_(2).jpg"
+    },
+    "sushi": {
+      "file": "/photos/dishes/sushi.webp",
+      "alt": {
+        "ko": "초밥",
+        "en": "Sushi"
+      },
+      "author": "User:BryanDavis",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Uramaki_and_nigiri_plate.jpeg"
+    },
+    "sakoo-sai-moo": {
+      "file": "/photos/dishes/sakoo-sai-moo.webp",
+      "alt": {
+        "ko": "사꾸 사이무",
+        "en": "Tapioca pork dumplings"
+      },
+      "author": "Takeaway",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sakhu_Sai_Mu_and_Khao_Kriap_Pak_Mo.jpg"
+    },
+    "burger": {
+      "file": "/photos/dishes/burger.webp",
+      "alt": {
+        "ko": "버거와 감자튀김",
+        "en": "Burger and fries"
+      },
+      "author": "Daderot",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Cheeseburger_with_fries_-_Massachusetts.jpg"
+    },
+    "salad": {
+      "file": "/photos/dishes/salad.webp",
+      "alt": {
+        "ko": "채소 볶음",
+        "en": "Stir-fried greens"
+      },
+      "author": "Leugen9001",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Stir_Fried_Watercress.jpg"
+    },
+    "latte": {
+      "file": "/photos/dishes/latte.webp",
+      "alt": {
+        "ko": "라테",
+        "en": "Latte"
+      },
+      "author": "Mortefot from Flickr",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Latte_art.jpg"
+    },
+    "latte-b": {
+      "file": "/photos/dishes/latte-b.webp",
+      "alt": {
+        "ko": "라테",
+        "en": "Latte"
+      },
+      "author": "Linda N. from Chicago, USA",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Latte_art_at_Balzac%27s.jpg"
+    },
+    "latte-c": {
+      "file": "/photos/dishes/latte-c.webp",
+      "alt": {
+        "ko": "라테",
+        "en": "Latte"
+      },
+      "author": "Kim Sanso",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Latte_art_3.jpg"
+    },
+    "iced-coffee": {
+      "file": "/photos/dishes/iced-coffee.webp",
+      "alt": {
+        "ko": "아이스 라테",
+        "en": "Iced latte"
+      },
+      "author": "Bahnfrend",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Iced_latte,_Camel%27s_Joint_@Fort,_Mombasa,_2025_(01).jpg"
+    },
+    "iced-coffee-b": {
+      "file": "/photos/dishes/iced-coffee-b.webp",
+      "alt": {
+        "ko": "아이스 커피",
+        "en": "Iced coffee"
+      },
+      "author": "Tony Webster",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Iced_Coffee_in_Glass_-_Sunshine_Coffee_-_Laramie_Cafe_(53838344552).jpg"
+    },
+    "black-coffee": {
+      "file": "/photos/dishes/black-coffee.webp",
+      "alt": {
+        "ko": "커피",
+        "en": "Coffee"
+      },
+      "author": "Melsj",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_coado.jpg"
+    },
+    "pour-over": {
+      "file": "/photos/dishes/pour-over.webp",
+      "alt": {
+        "ko": "드립 커피",
+        "en": "Filter coffee"
+      },
+      "author": "Misaochan",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cold_drip_coffee_2.jpg"
+    },
+    "matcha": {
+      "file": "/photos/dishes/matcha.webp",
+      "alt": {
+        "ko": "말차 라테",
+        "en": "Matcha latte"
+      },
+      "author": "Derjochenmeyer",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Matcha_latte_in_Totaro_caf%C3%A9_Kyoto_Japan.jpg"
+    },
+    "tea": {
+      "file": "/photos/dishes/tea.webp",
+      "alt": {
+        "ko": "차",
+        "en": "Tea"
+      },
+      "author": "Vanderdecken",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Nice_Cup_of_Tea.jpg"
+    },
+    "cake": {
+      "file": "/photos/dishes/cake.webp",
+      "alt": {
+        "ko": "케이크",
+        "en": "Cake"
+      },
+      "author": "Andy Li",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Lemon_raspberry_rose_cake_-_Cafe_Coho_2025-08-18.jpg"
+    },
+    "cake-b": {
+      "file": "/photos/dishes/cake-b.webp",
+      "alt": {
+        "ko": "케이크",
+        "en": "Cake"
+      },
+      "author": "Andy Li",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Pistachio_cake_-_Garden_Caf%C3%A9_Brighton_2023-12-30.jpg"
+    },
+    "dessert-toast": {
+      "file": "/photos/dishes/dessert-toast.webp",
+      "alt": {
+        "ko": "디저트 토스트",
+        "en": "Dessert toast"
+      },
+      "author": "PattayaPatrol",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:DFC_4062_Decadent_fruit-topped_brioche_thick_honeyed_toast_with_whipped_cream_berries_orange_slices_and_strawberry_sauce.jpg"
+    },
+    "donut": {
+      "file": "/photos/dishes/donut.webp",
+      "alt": {
+        "ko": "도넛",
+        "en": "Doughnuts"
+      },
+      "author": "Angeldm",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Doughnut.jpg"
+    },
+    "pancakes": {
+      "file": "/photos/dishes/pancakes.webp",
+      "alt": {
+        "ko": "팬케이크",
+        "en": "Pancakes"
+      },
+      "author": "Anna31415",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pancakes_with_Walnuts.png"
+    },
+    "patongko": {
+      "file": "/photos/dishes/patongko.webp",
+      "alt": {
+        "ko": "빠텅꼬",
+        "en": "Fried dough sticks"
+      },
+      "author": "KQuhen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Doujiang_and_youtiao_Taipei.jpg"
+    },
+    "fine-dining": {
+      "file": "/photos/dishes/fine-dining.webp",
+      "alt": {
+        "ko": "코스 요리",
+        "en": "Tasting menu dish"
+      },
+      "author": "Wiki.cullin",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Pan_seared_scallops_with_grilled_asparagus_fine_dining_appetizer.jpg"
+    },
+    "chinese-stirfry": {
+      "file": "/photos/dishes/chinese-stirfry.webp",
+      "alt": {
+        "ko": "중식 볶음",
+        "en": "Chinese stir-fry"
+      },
+      "author": "Naotake Murayama from Los Altos, CA, USA",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Abalone_%26_Asparagus,_Stir-Fried_with_Black_Bean_Sauce_(207804042).jpg"
+    },
+    "yunnan": {
+      "file": "/photos/dishes/yunnan.webp",
+      "alt": {
+        "ko": "토마토 달걀 볶음",
+        "en": "Tomato and egg stir-fry"
+      },
+      "author": "Huangdan2060",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hunan_cuisine,_stir-fried_tomato_with_eggs.jpg"
+    }
+  },
+  "places": {
+    "kiat-o-cha": "khao-man-gai",
+    "blackitch": "fine-dining",
+    "khao-soi-mae-sai": "khao-soi-a",
+    "suki-koka-chang-phuak": "stir-fried-noodles",
+    "kiti-panit": "nam-prik-ong",
+    "han-teung-chiangmai": "northern-b",
+    "khao-soi-islam": "khao-soi-b",
+    "khao-soi-fueng-fah": "khao-soi-c",
+    "roti-pa-day": "roti",
+    "ong-thipparot": "luk-chin-noodle",
+    "huen-phen": "gaeng-hang-lay",
+    "akha-ama-la-fattoria": "pour-over",
+    "khao-kha-mu-chang-phueak": "khao-kha-mu",
+    "jok-sompet": "jok",
+    "khao-soi-khun-yai": "khao-soi-a",
+    "tong-tem-toh": "nam-prik-ong",
+    "som-tam-udon": "som-tam",
+    "anchan-noodle": "noodle-soup",
+    "kua-kai-nimman": "kua-gai",
+    "khao-soi-nimman": "khao-soi-b",
+    "huen-muan-jai": "northern-b",
+    "aunt-aoy-kitchen": "kra-pao",
+    "jok-ton-payom": "jok",
+    "galae-restaurant": "nam-prik-ong",
+    "the-volcano": "dessert-toast",
+    "khanom-chin-lom-kao": "nam-ngiao",
+    "laab-lung-noi": "larb",
+    "isan-lan-percent": "som-tam",
+    "khao-tom-yong": "khao-tom",
+    "jae-daeng-yentafo": "yentafo",
+    "khanom-chin-pa-pom": "nam-ngiao",
+    "chang-moi-kafae": "beef-noodle",
+    "go-puek-go-dum": "patongko",
+    "kai-tod-sapan": "kai-tod",
+    "chang-phueak-mu-kratha": "moo-kratha",
+    "vieng-joom-on-teahouse": "tea",
+    "thana-ocha": "yentafo",
+    "thamel-coffee": "latte-b",
+    "early-owls": "cake",
+    "sp-chicken": "gai-yang-b",
+    "fern-forest-cafe": "cake-b",
+    "sanpakoi-kanomjeen": "khanom-jeen-curry",
+    "yok-fa-pochana": "beef-noodle-b",
+    "tai-tun-ban": "khao-tom",
+    "kuaitiao-kao-sadao": "tom-yum-noodle",
+    "sushi-jiro": "sushi",
+    "huen-huai-kaeo": "northern-b",
+    "the-baristro-asian-style": "matcha",
+    "no-39-cafe": "latte-c",
+    "brewginning": "black-coffee",
+    "the-story-106": "latte",
+    "wake-up-nimman": "latte-b",
+    "ss1254372-cafe": "pancakes",
+    "mont-nomsod-nimman": "dessert-toast",
+    "ristr8to": "latte",
+    "gateway-roasters": "pour-over",
+    "barisotel": "iced-coffee-b",
+    "asama-roastery": "iced-coffee",
+    "jia-thong-heng-sridonchai": "chinese-stirfry",
+    "lung-khajohn-wat-ket": "sakoo-sai-moo",
+    "transit-number-8": "cake",
+    "bob-coffee": "iced-coffee",
+    "flips-and-flips": "donut",
+    "krisp-cafe": "cake-b",
+    "mit-mai": "yunnan",
+    "lamduan-fa-ham": "khao-soi-c",
+    "samer-jai-fa-ham": "khao-soi-a",
+    "baristro-ping-river": "latte-c",
+    "akha-ama-santitham": "black-coffee",
+    "birds-nest-singharat": "salad",
+    "aroon-rai": "gaeng-hang-lay",
+    "blue-noodle": "beef-noodle",
+    "little-cook": "burger",
+    "dash-moon-muang": "tom-yum",
+    "into-the-woods": "cake",
+    "graph-old-city": "latte-b",
+    "good-morning-old-city": "latte",
+    "bear-hug-cafe": "pancakes",
+    "gravity-samlan": "latte-c",
+    "ging-grai": "khanom-jeen-curry",
+    "khun-mor-nimman": "khao-soi-b",
+    "roxpresso-soi17": "black-coffee",
+    "yelloo-nimman": "iced-coffee-b",
+    "taste-cafe-chiang-rai-road": "iced-coffee-b",
+    "house-by-ginger": "tom-yum",
+    "my-secret-in-town": "latte",
+    "nice-kitchen": "pancakes",
+    "ninja-ramen": "ramen",
+    "tamlueng-nimman": "noodle-soup-b",
+    "ginger-farm-one-nimman": "pad-thai",
+    "forest-bake-wat-ket": "cake-b",
+    "wichian-nimman-soi11": "gai-yang",
+    "cherng-doi-roast-chicken": "gai-yang-b",
+    "sushi-umai": "sushi"
+  }
+}

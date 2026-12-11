@@ -20,6 +20,8 @@ ENV LOCALSEAT_GIT_SHA=${GIT_SHA} TZ=Asia/Seoul APP_PORT=8000 NODE_ENV=production
 WORKDIR /app
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/server ./server
+# Allowlist for /api/place-photo: only catalog place IDs are proxied.
+COPY --from=builder /app/src/data/google-places.chiangmai.json ./src/data/
 RUN mkdir -p /app/data && chown -R 1000:1000 /app
 USER 1000:1000
 EXPOSE 8000

@@ -55,7 +55,7 @@
 
 | 종류 | 예 | 넣는 곳 | 반영 시점 |
 |---|---|---|---|
-| 런타임 비밀 값 | `GOOGLE_MAPS_API_KEY`, `STAY_SEARCH_MONTHLY_CAP`, `GOOGLE_MAP_TILES_KEY` | 서버 `/srv/users/hyojin/localseat/.env` | 컨테이너 재시작 |
+| 런타임 비밀 값 | `GOOGLE_MAPS_API_KEY`, `STAY_SEARCH_MONTHLY_CAP`, `PLACE_PHOTO_MONTHLY_CAP`, `GOOGLE_MAP_TILES_KEY` | 서버 `/srv/users/hyojin/localseat/.env` | 컨테이너 재시작 |
 | 공개 빌드 설정 | `PUBLIC_BASE_URL`, `GA4_MEASUREMENT_ID`, `CLARITY_PROJECT_ID`, `NAVER_SITE_VERIFICATION` | GitHub 저장소 Settings → Secrets and variables → Actions → **Variables** | 다음 main 머지(이미지 재빌드) |
 
 공개 빌드 설정은 HTML에 그대로 박히는 값이라 비밀이 아닙니다. 서버 `.env`에 넣어도 적용되지 않습니다.
@@ -122,6 +122,17 @@ Cloudflare Tunnel(`home-server`) → Public Hostname `localseat.wingcraft.co` �
 `/api/map-tiles`로 내려 주고, 브라우저가 타일을 받습니다. 이 키는 브라우저에 보이므로 Places 키와 **따로** 만들고
 API 제한을 Map Tiles API 하나로, Google Cloud 할당량 `2D tile requests per day`를 3,000으로 걸어 둡니다(월 무료 10만 장 이내).
 한도를 넘거나 키가 없으면 배경만 비고 핀은 그대로 동작합니다.
+
+### 사진
+
+- **목록 카드**: 가게의 대표 요리 실사진(Wikimedia Commons, CC0·CC BY·CC BY-SA). `public/photos/dishes/*.webp`(800×600)에 직접 두고,
+  작성자·라이선스·원본 링크는 `src/data/dish-photos.json`에 있습니다. 상세 화면과 페이지 하단 "요리 사진 출처"에 표시됩니다.
+  가게별 사진 지정은 같은 파일의 `places`에서 바꿉니다(`npm run validate`가 파일·라이선스·누락을 검사).
+- **상세 화면**: 열 때만 `/api/place-photo?id=`로 그 가게의 Google 사진 1장을 받습니다. 사진 목록은 Place Details(`photos` 필드만,
+  과금 없음), 사진 주소는 Place Photos 1건(과금)이며 `PLACE_PHOTO_MONTHLY_CAP`(기본 900, 무료 1,000 이내)으로 막습니다.
+  카탈로그에 매칭된 place ID(`src/data/google-places.chiangmai.json`)만 받고, Google 정책대로 사진 이름은 저장하지 않으며
+  작성자 표기를 함께 보여 줍니다. 한도·실패 시 요리 사진이 그대로 남습니다.
+- **"구글맵 최신 리뷰 보기"**: place ID가 있으면 `query_place_id`로 정확히 그 가게를 엽니다.
 
 Cloudflare Web Analytics 비콘(`static.cloudflareinsights.com/beacon.min.js`)이 HTML에 자동 주입되므로
 `src/lib/SeoHead.astro`의 CSP `script-src`에서 허용합니다(수집은 같은 도메인 `/cdn-cgi/rum`).

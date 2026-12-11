@@ -14,6 +14,9 @@
 !public/art/dishes/*.svg
 !public/art/places/
 !public/art/places/*.svg
+!public/photos/
+!public/photos/dishes/
+!public/photos/dishes/*.webp
 !scripts/
 !scripts/**
 !server/

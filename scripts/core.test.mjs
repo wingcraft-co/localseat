@@ -20,7 +20,7 @@ import {
   distanceZone,
 } from "../src/lib/geo.ts";
 import { hoursStatus } from "../src/lib/hours.ts";
-import { buildMapsUrl } from "../src/lib/deeplink.ts";
+import { buildMapsUrl, buildGoogleReviewsUrl } from "../src/lib/deeplink.ts";
 import {
   parseShared,
   picksPath,
@@ -154,6 +154,11 @@ test("public maps destination only; no user origin", () => {
   assert(
     new URL(buildMapsUrl(p)).searchParams.get("query").includes(p.name.th),
   );
+  const exact = new URL(buildGoogleReviewsUrl(p, "ChIJ_test_place_0001"));
+  assert.equal(exact.searchParams.get("query_place_id"), "ChIJ_test_place_0001");
+  assert(exact.searchParams.get("query").includes(p.name.th));
+  for (const bad of [null, "", "x", "ChIJ bad/../id"])
+    assert.equal(buildGoogleReviewsUrl(p, bad), buildMapsUrl(p));
 });
 test("sharing canonical URL caps five and ignores duplicates, invalid or unknown ids", () => {
   const input = [ids[0], "BAD", "not-known", ...ids];
@@ -588,6 +593,7 @@ test("single-server contract before the Astro build", async (t) => {
         return offline(args);
       },
       tiles: async (lang) => ({ ok: true, lang }),
+      photo: async ({ id, ip }) => ({ ok: true, id, local: ip === "127.0.0.1" }),
     }),
   );
   await new Promise((ok, fail) =>
@@ -631,6 +637,10 @@ test("single-server contract before the Astro build", async (t) => {
     ["/api/map-tiles?lang=th", { ok: false }],
     ["/api/map-tiles?lang=ko&x=1", { ok: false }],
     ["/api/map-tiles", { ok: false }],
+    ["/api/place-photo?id=ChIJabcdefghij", { ok: true, id: "ChIJabcdefghij", local: true }],
+    ["/api/place-photo?id=a&id=b", { ok: false }],
+    ["/api/place-photo?id=ChIJabcdefghij&w=1", { ok: false }],
+    ["/api/place-photo", { ok: false }],
   ]) {
     const r = await send(path);
     assert.equal(r.status, 200);
@@ -750,4 +760,79 @@ test("map tile sessions: disabled without key, one shared request, early renewal
   t += 300001;
   fail = false;
   assert.equal((await tiles("ko")).ok, true);
+});
+
+import { createPhotoLookup } from "../server/place-photo.mjs";
+test("place photo: catalog IDs only, free details then one capped photo call, safe output", async () => {
+  const id = "ChIJ_test_place_0001",
+    key = "test_server_key_123",
+    ip = "203.0.113.9";
+  const calls = [];
+  let reserved = 0,
+    allow = true,
+    photos = [
+      {
+        name: `places/${id}/photos/AbCdEf_123-xyz`,
+        authorAttributions: [
+          { displayName: " Jane <b> ", uri: "https://maps.google.com/maps/contrib/1" },
+          { displayName: "Evil", uri: "javascript:alert(1)" },
+        ],
+      },
+    ],
+    photoUri = "https://lh3.googleusercontent.com/p/abc=w800";
+  const upstream = async (url, opts) => {
+    calls.push({ url, mask: opts.headers["X-Goog-FieldMask"] });
+    assert.equal(opts.headers["X-Goog-Api-Key"], key);
+    assert.equal(opts.redirect, "error");
+    if (url.endsWith("/media?maxWidthPx=800&skipHttpRedirect=true"))
+      return { ok: true, json: async () => ({ photoUri }) };
+    return { ok: true, json: async () => ({ photos }) };
+  };
+  const look = createPhotoLookup({
+    key,
+    known: new Set([id]),
+    reserve: () => (allow ? (reserved++, true) : false),
+    upstream,
+  });
+  assert.deepEqual(await createPhotoLookup()({ id, ip }), { ok: false });
+  for (const bad of [
+    { id: "ChIJ_not_in_catalog", ip },
+    { id: "../../etc", ip },
+    { id, ip: "unknown" },
+  ])
+    assert.deepEqual(await look(bad), { ok: false });
+  assert.equal(calls.length, 0);
+  const r = await look({ id, ip });
+  assert.deepEqual(r, {
+    ok: true,
+    uri: photoUri,
+    attributions: [
+      { name: "Jane <b>", uri: "https://maps.google.com/maps/contrib/1" },
+      { name: "Evil", uri: "" },
+    ],
+  });
+  assert.deepEqual(calls[0], {
+    url: `https://places.googleapis.com/v1/places/${id}`,
+    mask: "photos",
+  });
+  assert.equal(calls[1].url, `https://places.googleapis.com/v1/places/${id}/photos/AbCdEf_123-xyz/media?maxWidthPx=800&skipHttpRedirect=true`);
+  assert.equal(calls[1].mask, undefined);
+  assert.equal(reserved, 1);
+  // Budget exhausted: no billed media call.
+  allow = false;
+  calls.length = 0;
+  assert.deepEqual(await look({ id, ip: "203.0.113.10" }), { ok: false });
+  assert.equal(calls.length, 1);
+  allow = true;
+  // A photo name for another place, or a non-Google image host, is refused.
+  photos = [{ name: "places/ChIJ_other_place_01/photos/AbCdEf_123" }];
+  assert.deepEqual(await look({ id, ip: "203.0.113.11" }), { ok: false });
+  photos = [{ name: `places/${id}/photos/AbCdEf_123-xyz` }];
+  photoUri = "https://evil.example/x.jpg";
+  assert.deepEqual(await look({ id, ip: "203.0.113.12" }), { ok: false });
+  // Per-IP rate limit: 20 a minute.
+  photoUri = "https://lh3.googleusercontent.com/p/abc=w800";
+  let okCount = 0;
+  for (let i = 0; i < 25; i++) if ((await look({ id, ip: "198.51.100.1" })).ok) okCount++;
+  assert.equal(okCount, 20);
 });
