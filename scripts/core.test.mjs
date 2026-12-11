@@ -587,6 +587,7 @@ test("single-server contract before the Astro build", async (t) => {
         calls.push(args);
         return offline(args);
       },
+      tiles: async (lang) => ({ ok: true, lang }),
     }),
   );
   await new Promise((ok, fail) =>
@@ -624,6 +625,18 @@ test("single-server contract before the Astro build", async (t) => {
     service: "localseat",
     version: "local-test",
   });
+  for (const [path, body] of [
+    ["/api/map-tiles?lang=ko", { ok: true, lang: "ko" }],
+    ["/api/map-tiles?lang=en", { ok: true, lang: "en" }],
+    ["/api/map-tiles?lang=th", { ok: false }],
+    ["/api/map-tiles?lang=ko&x=1", { ok: false }],
+    ["/api/map-tiles", { ok: false }],
+  ]) {
+    const r = await send(path);
+    assert.equal(r.status, 200);
+    assert.equal(r.h["cache-control"], "no-store");
+    assert.deepEqual(JSON.parse(r.body), body);
+  }
   const head = await send("/api/health", "HEAD");
   assert.equal(head.status, 200);
   assert.equal(head.body, "");
@@ -671,4 +684,70 @@ test("single-server contract before the Astro build", async (t) => {
     });
   }
   assert.equal((await send("/api/health", "POST")).status, 405);
+});
+
+import { createTileSessions, STYLES } from "../server/map-tiles.mjs";
+test("map tile sessions: disabled without key, one shared request, early renewal, failure backoff", async () => {
+  const key = "test_browser_key_123";
+  assert.deepEqual(await createTileSessions()("ko"), { ok: false });
+  let t = Date.UTC(2026, 11, 10),
+    n = 0,
+    fail = false;
+  const requests = [];
+  const tiles = createTileSessions({
+    key,
+    now: () => t,
+    upstream: async (u, o) => {
+      requests.push({ u, o, body: JSON.parse(o.body) });
+      await new Promise((r) => setTimeout(r, 5));
+      if (fail) return new Response("{}", { status: 429 });
+      return Response.json({
+        session: `session_token_${++n}`,
+        expiry: String(t / 1000 + 14 * 86400),
+      });
+    },
+  });
+  assert.deepEqual(await tiles("th"), { ok: false });
+  const [a, b] = await Promise.all([tiles("ko"), tiles("ko")]);
+  assert.deepEqual(a, b);
+  assert.equal(requests.length, 1);
+  assert.equal(a.ok, true);
+  assert.equal(a.session, "session_token_1");
+  assert.equal(a.key, key);
+  const r = requests[0];
+  assert.equal(r.u, "https://tile.googleapis.com/v1/createSession");
+  assert.equal(r.o.method, "POST");
+  assert.equal(r.o.headers["X-Goog-Api-Key"], key);
+  assert.deepEqual(r.body, {
+    mapType: "roadmap",
+    language: "ko-KR",
+    region: "KR",
+    scale: "scaleFactor2x",
+    highDpi: true,
+    styles: STYLES,
+  });
+  assert.equal((await tiles("en")).session, "session_token_2");
+  t += 12 * 86400000;
+  assert.equal((await tiles("ko")).session, "session_token_1");
+  // Inside the last day: answer with the valid token, renew in the background.
+  t += 86400000 + 1;
+  assert.equal((await tiles("ko")).session, "session_token_1");
+  await new Promise((r) => setTimeout(r, 20));
+  assert.equal((await tiles("ko")).session, "session_token_3");
+  // A failed renewal keeps the still-valid token and waits before retrying.
+  t += 13 * 86400000;
+  fail = true;
+  const before = requests.length;
+  assert.equal((await tiles("ko")).session, "session_token_3");
+  await new Promise((r) => setTimeout(r, 20));
+  assert.equal((await tiles("ko")).session, "session_token_3");
+  assert.equal(requests.length, before + 1);
+  // Expired and Google still failing: no token, one attempt per backoff window.
+  t += 86400000;
+  assert.deepEqual(await tiles("ko"), { ok: false });
+  assert.deepEqual(await tiles("ko"), { ok: false });
+  assert.equal(requests.length, before + 2);
+  t += 300001;
+  fail = false;
+  assert.equal((await tiles("ko")).ok, true);
 });

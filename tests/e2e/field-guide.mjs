@@ -110,8 +110,21 @@ try {
                 : { ok: false, fallback: true },
           });
         }
+        if (u.origin === origin && u.pathname === "/api/map-tiles")
+          return r.fulfill({
+            json: {
+              ok: true,
+              session: "test_session_token",
+              key: "test_browser_key",
+              expiry: 1900000000,
+            },
+          });
         if (
-          /^https:\/\/[abcd]\.basemaps\.cartocdn\.com\/rastertiles\/voyager\/\d+\/\d+\/\d+(?:@2x)?\.png$/.test(
+          u.href.startsWith("https://tile.googleapis.com/tile/v1/viewport?")
+        )
+          return r.fulfill({ json: { copyright: "Map data test" } });
+        if (
+          /^https:\/\/tile\.googleapis\.com\/v1\/2dtiles\/\d+\/\d+\/\d+\?session=test_session_token&key=test_browser_key$/.test(
             r.request().url(),
           )
         ) {
@@ -139,7 +152,7 @@ try {
         if (m.type() !== "error") return;
         if (
           blockedPolicy &&
-          /https:\/\/[abcd]\.basemaps\.cartocdn\.com\/rastertiles\/voyager\//.test(
+          /https:\/\/tile\.googleapis\.com\//.test(
             m.text(),
           ) &&
           m.text().includes("Content Security Policy")
