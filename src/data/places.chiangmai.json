@@ -9949,5 +9949,3416 @@
       "cafeTotal": 23,
       "webTotal": 43
     }
+  },
+  {
+    "id": "ombra-rachaphruek",
+    "cityId": "chiangmai",
+    "areaId": "santitham",
+    "primaryDishId": "local-coffee-sweets",
+    "dishIds": [
+      "local-coffee-sweets"
+    ],
+    "name": {
+      "ko": "옴브라 카페 랏차프륵",
+      "en": "Ombra Caffe Ratchaphruek",
+      "th": "ออมบรา คาเฟ่ ราชพฤกษ์"
+    },
+    "headline": {
+      "ko": "랏차프륵 골목에서 커피를 마시며 노트북을 펼칠 수 있습니다.",
+      "en": "Settle in with a coffee and your laptop on Ratchaphruek Alley."
+    },
+    "geo": {
+      "lat": 18.7990458,
+      "lng": 98.9742433,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/4505551231"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 1,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/10-free-wifi-coffee-shop/"
+        },
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/travel-santitham/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": false,
+      "schedule": {
+        "Sun": [],
+        "Mon": [],
+        "Tue": [],
+        "Wed": [],
+        "Thu": [],
+        "Fri": [],
+        "Sat": []
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 267,
+      "cafeTotal": 19,
+      "webTotal": 29
+    },
+    "venueType": "cafe",
+    "attributes": {
+      "ac": "yes",
+      "wifi": "yes",
+      "outlets": "yes",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "nomad-work",
+      "clean-comfy",
+      "vibe-space"
+    ],
+    "whyRecommended": {
+      "ko": "실내에는 에어컨과 콘센트가 있고 와이파이를 쓸 수 있습니다.",
+      "en": "The indoor work area has air conditioning, power outlets and Wi-Fi."
+    },
+    "watchOuts": [
+      {
+        "ko": "님만 지점과 다릅니다. 일요일에는 식사 메뉴도 주문할 수 있는지 확인하세요.",
+        "en": "This is not the Nimman branch. Check whether the kitchen serves food on Sundays."
+      }
+    ],
+    "primarySignal": "nomad"
+  },
+  {
+    "id": "nana-bakery-santitham",
+    "cityId": "chiangmai",
+    "areaId": "santitham",
+    "primaryDishId": "local-coffee-sweets",
+    "dishIds": [
+      "local-coffee-sweets"
+    ],
+    "name": {
+      "ko": "나나 베이커리 산티탐",
+      "en": "Nana Bakery Santitham",
+      "th": "นานาเบเกอรี่ สันติธรรม"
+    },
+    "headline": {
+      "ko": "산티탐에서 아침에 들르기 좋은 동네 빵집입니다.",
+      "en": "Pick up breakfast at this neighborhood bakery in Santitham."
+    },
+    "geo": {
+      "lat": 18.8040817,
+      "lng": 98.9790419,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/2104376722"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 2,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/7-bread-shop/"
+        },
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.chiangmainews.co.th/eattravelrest/1517365/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": true,
+      "schedule": {
+        "Sun": [
+          {
+            "open": "06:30",
+            "close": "17:00"
+          }
+        ],
+        "Mon": [
+          {
+            "open": "06:30",
+            "close": "17:00"
+          }
+        ],
+        "Tue": [
+          {
+            "open": "06:30",
+            "close": "17:00"
+          }
+        ],
+        "Wed": [
+          {
+            "open": "06:30",
+            "close": "17:00"
+          }
+        ],
+        "Thu": [
+          {
+            "open": "06:30",
+            "close": "17:00"
+          }
+        ],
+        "Fri": [
+          {
+            "open": "06:30",
+            "close": "17:00"
+          }
+        ],
+        "Sat": [
+          {
+            "open": "06:30",
+            "close": "17:00"
+          }
+        ]
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 1851,
+      "cafeTotal": 269,
+      "webTotal": 628
+    },
+    "venueType": "cafe",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "unknown",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "dessert-bakery"
+    ],
+    "whyRecommended": {
+      "ko": "겹겹이 구운 크루아상과 바게트가 인기입니다. 아몬드 크루아상 한 개는 25바트로 소개됐습니다.",
+      "en": "Look for flaky croissants and baguettes. A visitor paid 25 baht for an almond croissant."
+    },
+    "watchOuts": [
+      {
+        "ko": "토요일 나나 정글 장터와는 다른 매장입니다. 오후에는 빵 종류가 줄어듭니다.",
+        "en": "This is not the Saturday Nana Jungle market. The bread selection thins out in the afternoon."
+      }
+    ],
+    "primarySignal": "vibe",
+    "typicalSpend": {
+      "amount": 25,
+      "currency": "THB",
+      "unit": "per_person"
+    }
+  },
+  {
+    "id": "pa-phin-santitham",
+    "cityId": "chiangmai",
+    "areaId": "santitham",
+    "primaryDishId": "noodle-soup",
+    "dishIds": [
+      "noodle-soup"
+    ],
+    "name": {
+      "ko": "빠핀 카놈찐",
+      "en": "Pa Phin Khanom Chin",
+      "th": "ขนมจีนป้าพินธุ์ สันติธรรม"
+    },
+    "headline": {
+      "ko": "산티탐 교차로 안쪽 모퉁이에서 밤늦게까지 카놈찐을 팝니다.",
+      "en": "This corner shop near the Santitham junction serves rice noodles late into the night."
+    },
+    "geo": {
+      "lat": 18.8003823,
+      "lng": 98.9801417,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/3289565896"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 2,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/travel-santitham/"
+        },
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.chiangmainews.co.th/eattravelrest/1534880/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": true,
+      "schedule": {
+        "Sun": [
+          {
+            "open": "12:00",
+            "close": "02:00"
+          }
+        ],
+        "Mon": [
+          {
+            "open": "12:00",
+            "close": "02:00"
+          }
+        ],
+        "Tue": [
+          {
+            "open": "12:00",
+            "close": "02:00"
+          }
+        ],
+        "Wed": [
+          {
+            "open": "12:00",
+            "close": "02:00"
+          }
+        ],
+        "Thu": [
+          {
+            "open": "12:00",
+            "close": "02:00"
+          }
+        ],
+        "Fri": [
+          {
+            "open": "12:00",
+            "close": "02:00"
+          }
+        ],
+        "Sat": [
+          {
+            "open": "12:00",
+            "close": "02:00"
+          }
+        ]
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 0,
+      "cafeTotal": 0,
+      "webTotal": 0
+    },
+    "venueType": "restaurant",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "unknown",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "best-value",
+      "morning-late",
+      "local-regulars"
+    ],
+    "whyRecommended": {
+      "ko": "쌀국수에 남응이아오나 치킨 커리를 곁들일 수 있습니다. 현지 기사에 실린 치킨 커리는 25바트입니다.",
+      "en": "Choose nam ngiao or chicken curry over rice noodles. A local guide listed the chicken curry at 25 baht."
+    },
+    "watchOuts": [
+      {
+        "ko": "남응이아오에는 다진 돼지고기와 선지가 들어갑니다. 주문 전에 국물을 고르세요.",
+        "en": "The nam ngiao contains minced pork and blood curd. Choose your sauce before ordering."
+      }
+    ],
+    "primarySignal": "value",
+    "typicalSpend": {
+      "amount": 25,
+      "currency": "THB",
+      "unit": "per_person"
+    }
+  },
+  {
+    "id": "chiangmai-horumon",
+    "cityId": "chiangmai",
+    "areaId": "santitham",
+    "primaryDishId": "isaan-grilled",
+    "dishIds": [
+      "isaan-grilled"
+    ],
+    "name": {
+      "ko": "치앙마이 호르몬",
+      "en": "Chiangmai Horumon",
+      "th": "เชียงใหม่ ฮอร์โมน"
+    },
+    "headline": {
+      "ko": "산티탐에서 저녁에 문을 여는 일본식 고기구이집입니다.",
+      "en": "This Santitham yakiniku restaurant opens for dinner."
+    },
+    "geo": {
+      "lat": 18.8052663,
+      "lng": 98.9814898,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/2783314232"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 1,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.chiangmainews.co.th/eattravelrest/1517365/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": true,
+      "schedule": {
+        "Sun": [
+          {
+            "open": "18:00",
+            "close": "22:30"
+          }
+        ],
+        "Mon": [
+          {
+            "open": "18:00",
+            "close": "22:30"
+          }
+        ],
+        "Tue": [
+          {
+            "open": "18:00",
+            "close": "22:30"
+          }
+        ],
+        "Wed": [
+          {
+            "open": "18:00",
+            "close": "22:30"
+          }
+        ],
+        "Thu": [
+          {
+            "open": "18:00",
+            "close": "22:30"
+          }
+        ],
+        "Fri": [
+          {
+            "open": "18:00",
+            "close": "22:30"
+          }
+        ],
+        "Sat": [
+          {
+            "open": "18:00",
+            "close": "22:30"
+          }
+        ]
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 229,
+      "cafeTotal": 22,
+      "webTotal": 45
+    },
+    "venueType": "restaurant",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "unknown",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "local-regulars"
+    ],
+    "whyRecommended": {
+      "ko": "갈비와 안창살, 두툼한 우설을 부위별로 골라 구울 수 있습니다.",
+      "en": "Order short rib, skirt steak or thick slices of beef tongue for the grill."
+    },
+    "watchOuts": [
+      {
+        "ko": "고기는 부위별 접시로 주문합니다. 여러 접시를 고르기 전에 양을 확인하세요.",
+        "en": "Meat comes by the plate. Check portion sizes before ordering several cuts."
+      }
+    ],
+    "primarySignal": "local"
+  },
+  {
+    "id": "khoei-santitham",
+    "cityId": "chiangmai",
+    "areaId": "santitham",
+    "primaryDishId": "northern-lanna",
+    "dishIds": [
+      "northern-lanna"
+    ],
+    "name": {
+      "ko": "커이 치앙마이",
+      "en": "Khoei Chiang Mai",
+      "th": "เขยเชียงใหม่ สันติธรรม"
+    },
+    "headline": {
+      "ko": "산티탐 로드에서 북부식 커리와 볶은 랍을 한 상에 맛볼 수 있습니다.",
+      "en": "Try northern curry and cooked larb on Santitham Road."
+    },
+    "geo": {
+      "lat": 18.8004753,
+      "lng": 98.9782898,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/13466570896"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 1,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/13-northern-food-restaurant/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": true,
+      "schedule": {
+        "Sun": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "Mon": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "Tue": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "Wed": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "Thu": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "Fri": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ],
+        "Sat": [
+          {
+            "open": "11:00",
+            "close": "22:00"
+          }
+        ]
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 48,
+      "cafeTotal": 4,
+      "webTotal": 64
+    },
+    "venueType": "restaurant",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "unknown",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "local-regulars"
+    ],
+    "whyRecommended": {
+      "ko": "여럿이라면 돼지고기 커리 깽항레와 다진 돼지고기를 볶은 랍무쿠아를 나눠 보세요.",
+      "en": "For a shared meal, pair hang lay pork curry with stir-fried minced pork larb."
+    },
+    "watchOuts": [
+      {
+        "ko": "두 메뉴 모두 돼지고기 요리입니다. 돼지고기를 피한다면 다른 메뉴의 재료도 확인하세요.",
+        "en": "Both dishes contain pork. Ask about ingredients in the other dishes if you avoid it."
+      }
+    ],
+    "primarySignal": "local"
+  },
+  {
+    "id": "tora-bake",
+    "cityId": "chiangmai",
+    "areaId": "santitham",
+    "primaryDishId": "local-coffee-sweets",
+    "dishIds": [
+      "local-coffee-sweets"
+    ],
+    "name": {
+      "ko": "토라 베이크",
+      "en": "Tora Bake",
+      "th": "โทระ เบค เชียงใหม่"
+    },
+    "headline": {
+      "ko": "타닌 시장 근처에서 빵과 커피를 함께 고를 수 있는 카페입니다.",
+      "en": "Stop for bakes and coffee near Thanin Market."
+    },
+    "geo": {
+      "lat": 18.8026555,
+      "lng": 98.982772,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/8525228454"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 1,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.chiangmainews.co.th/eattravelrest/2940373/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": true,
+      "schedule": {
+        "Sun": [
+          {
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ],
+        "Mon": [
+          {
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ],
+        "Tue": [
+          {
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ],
+        "Wed": [
+          {
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ],
+        "Thu": [
+          {
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ],
+        "Fri": [
+          {
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ],
+        "Sat": [
+          {
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 29,
+      "cafeTotal": 1,
+      "webTotal": 29
+    },
+    "venueType": "cafe",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "yes",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "dessert-bakery",
+      "vibe-space"
+    ],
+    "whyRecommended": {
+      "ko": "나무가 있는 카페를 소개한 현지 가이드에 실린 작은 베이커리입니다.",
+      "en": "A local guide to leafy cafés features this small bakery."
+    },
+    "watchOuts": [
+      {
+        "ko": "와이파이는 안내돼 있지만 좌석마다 콘센트가 있는지는 확인되지 않았습니다.",
+        "en": "Wi-Fi is listed, but power outlets at the tables are not confirmed."
+      }
+    ],
+    "primarySignal": "vibe"
+  },
+  {
+    "id": "tasty24-photaram",
+    "cityId": "chiangmai",
+    "areaId": "santitham",
+    "primaryDishId": "rice-one-plate",
+    "dishIds": [
+      "rice-one-plate"
+    ],
+    "name": {
+      "ko": "테이스티24 포타람",
+      "en": "Tasty 24 Photaram",
+      "th": "เทสตี้ 24 โพธาราม"
+    },
+    "headline": {
+      "ko": "산티탐 북쪽 포타람 골목의 한국식 분식집입니다.",
+      "en": "Find Korean street food on Photaram Road north of Santitham."
+    },
+    "geo": {
+      "lat": 18.8104418,
+      "lng": 98.9737474,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/12712285265"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 2,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.chiangmainews.co.th/news/1863096/"
+        },
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/%e0%b8%a3%e0%b9%89%e0%b8%b2%e0%b8%99%e0%b9%80%e0%b8%94%e0%b9%87%e0%b8%94%e0%b9%80%e0%b8%88%e0%b9%87%e0%b8%94%e0%b8%a2%e0%b8%ad%e0%b8%94/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": false,
+      "schedule": {
+        "Sun": [],
+        "Mon": [],
+        "Tue": [],
+        "Wed": [],
+        "Thu": [],
+        "Fri": [],
+        "Sat": []
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 58,
+      "cafeTotal": 7,
+      "webTotal": 700
+    },
+    "venueType": "restaurant",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "yes",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "best-value"
+    ],
+    "whyRecommended": {
+      "ko": "김밥과 떡볶이, 순살 양념치킨 소자를 각각 95바트에 주문할 수 있습니다.",
+      "en": "The menu lists gimbap, tteokbokki and a small boneless chicken portion at 95 baht each."
+    },
+    "watchOuts": [
+      {
+        "ko": "예전 기사와 지점의 저녁 영업 안내가 다릅니다. 일요일은 특히 일찍 마치는지 확인하세요.",
+        "en": "Dinner hours differ across listings. Check for an early close on Sundays."
+      }
+    ],
+    "primarySignal": "value",
+    "typicalSpend": {
+      "amount": 95,
+      "currency": "THB",
+      "unit": "per_person"
+    }
+  },
+  {
+    "id": "lamduan-khuang-sing",
+    "cityId": "chiangmai",
+    "areaId": "santitham",
+    "primaryDishId": "khao-soi",
+    "dishIds": [
+      "khao-soi"
+    ],
+    "name": {
+      "ko": "람두안 카오소이 2호점",
+      "en": "Lamduan Khuang Sing",
+      "th": "ข้าวซอยลำดวน ฟ้าฮ่าม สาขา 2 ข่วงสิงห์"
+    },
+    "headline": {
+      "ko": "산티탐 북쪽 쿠앙싱 교차로에 있는 람두안 카오소이 2호점입니다.",
+      "en": "This is the second Lamduan khao soi shop, near Khuang Sing junction north of Santitham."
+    },
+    "geo": {
+      "lat": 18.8114983,
+      "lng": 98.9788655,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/way/525727358"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 1,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/khao-soi-lam-duan/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": true,
+      "schedule": {
+        "Sun": [
+          {
+            "open": "08:30",
+            "close": "15:30"
+          }
+        ],
+        "Mon": [
+          {
+            "open": "08:30",
+            "close": "15:30"
+          }
+        ],
+        "Tue": [
+          {
+            "open": "08:30",
+            "close": "15:30"
+          }
+        ],
+        "Wed": [
+          {
+            "open": "08:30",
+            "close": "15:30"
+          }
+        ],
+        "Thu": [
+          {
+            "open": "08:30",
+            "close": "15:30"
+          }
+        ],
+        "Fri": [
+          {
+            "open": "08:30",
+            "close": "15:30"
+          }
+        ],
+        "Sat": [
+          {
+            "open": "08:30",
+            "close": "15:30"
+          }
+        ]
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 1081,
+      "cafeTotal": 486,
+      "webTotal": 8438
+    },
+    "venueType": "restaurant",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "unknown",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "best-value",
+      "local-regulars"
+    ],
+    "whyRecommended": {
+      "ko": "토핑을 섞어 먹고 싶다면 메뉴에 85바트로 적힌 카오소이 루암을 고르세요.",
+      "en": "For mixed toppings, look for khao soi ruam, listed at 85 baht."
+    },
+    "watchOuts": [
+      {
+        "ko": "핑강 쪽 파함 본점과 다릅니다. 이 지점은 오후 일찍 문을 닫습니다.",
+        "en": "This is not the original Fa Ham shop by the Ping. This branch closes early in the afternoon."
+      }
+    ],
+    "primarySignal": "value",
+    "typicalSpend": {
+      "amount": 85,
+      "currency": "THB",
+      "unit": "per_person"
+    }
+  },
+  {
+    "id": "sun-tori-chang-phuak",
+    "cityId": "chiangmai",
+    "areaId": "chang-phuak",
+    "primaryDishId": "rice-one-plate",
+    "dishIds": [
+      "rice-one-plate"
+    ],
+    "name": {
+      "ko": "썬토리 창프악",
+      "en": "Sun Tori",
+      "th": "ซันโทริ ช้างเผือก"
+    },
+    "headline": {
+      "ko": "왓 록몰리에서 창프악 문 쪽으로 가면 나오는 작은 일식집입니다.",
+      "en": "Look for this Japanese restaurant on the north moat between Wat Lok Moli and Chang Phuak Gate."
+    },
+    "geo": {
+      "lat": 18.7961593,
+      "lng": 98.9839437,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/3317919571"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 1,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/suntori-chiangmai/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": false,
+      "schedule": {
+        "Sun": [],
+        "Mon": [],
+        "Tue": [],
+        "Wed": [],
+        "Thu": [],
+        "Fri": [],
+        "Sat": []
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 30,
+      "cafeTotal": 1,
+      "webTotal": 1
+    },
+    "venueType": "restaurant",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "yes",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "local-regulars"
+    ],
+    "whyRecommended": {
+      "ko": "현지 기사에서 초밥 세트와 사시미 세트를 각각 130바트로 소개했습니다.",
+      "en": "A local feature lists a sushi set and a sashimi set at 130 baht each."
+    },
+    "watchOuts": [
+      {
+        "ko": "방문 전 현재 가격과 점심 마감 시각을 확인하세요. 화요일 저녁에는 쉬는 것으로 안내됩니다.",
+        "en": "Check current prices and lunch closing times. The branch lists no dinner service on Tuesdays."
+      }
+    ],
+    "primarySignal": "local",
+    "typicalSpend": {
+      "amount": 130,
+      "currency": "THB",
+      "unit": "per_person"
+    }
+  },
+  {
+    "id": "cat-brothers-si-phum",
+    "cityId": "chiangmai",
+    "areaId": "chang-phuak",
+    "primaryDishId": "local-coffee-sweets",
+    "dishIds": [
+      "local-coffee-sweets"
+    ],
+    "name": {
+      "ko": "캣 브라더스 카페",
+      "en": "Cat Brothers Cafe",
+      "th": "แคท บราเธอร์ส คาเฟ่"
+    },
+    "headline": {
+      "ko": "북쪽 해자 시품 모퉁이 근처에서 고양이를 만날 수 있는 카페입니다.",
+      "en": "Meet the resident cats near Si Phum Corner on the north moat."
+    },
+    "geo": {
+      "lat": 18.7951141,
+      "lng": 98.9913369,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/6226411085"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 1,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/cat-cafe-chiangmai/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": false,
+      "schedule": {
+        "Sun": [],
+        "Mon": [],
+        "Tue": [],
+        "Wed": [],
+        "Thu": [],
+        "Fri": [],
+        "Sat": []
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 28,
+      "cafeTotal": 19,
+      "webTotal": 165
+    },
+    "venueType": "cafe",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "yes",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "vibe-space"
+    ],
+    "whyRecommended": {
+      "ko": "음식과 음료를 즐기는 자리와 고양이가 지내는 공간을 나눠 두었습니다.",
+      "en": "Food and drinks are served in a separate area from the cats."
+    },
+    "watchOuts": [
+      {
+        "ko": "지점 시간표에 목요일이 빠져 있습니다. 목요일 방문 전 운영 여부를 확인하세요.",
+        "en": "Thursday is missing from the branch timetable. Check before visiting that day."
+      }
+    ],
+    "primarySignal": "vibe"
+  },
+  {
+    "id": "mae-manee-superhighway",
+    "cityId": "chiangmai",
+    "areaId": "chang-phuak",
+    "primaryDishId": "khao-soi",
+    "dishIds": [
+      "khao-soi"
+    ],
+    "name": {
+      "ko": "매마니 카오소이 2호점",
+      "en": "Khao Soi Mae Manee 2",
+      "th": "ข้าวซอยแม่มณี 2"
+    },
+    "headline": {
+      "ko": "슈퍼하이웨이 옆 매마니 2호점에서 닭고기 카오소이를 맛보세요.",
+      "en": "Try chicken khao soi at Mae Manee’s second shop by the Superhighway."
+    },
+    "geo": {
+      "lat": 18.8124886,
+      "lng": 98.9870934,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/11287853539"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 1,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/mae-mani-khao-soi/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": false,
+      "schedule": {
+        "Sun": [],
+        "Mon": [],
+        "Tue": [],
+        "Wed": [],
+        "Thu": [],
+        "Fri": [],
+        "Sat": []
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 330,
+      "cafeTotal": 85,
+      "webTotal": 989
+    },
+    "venueType": "restaurant",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "unknown",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "best-value"
+    ],
+    "whyRecommended": {
+      "ko": "닭가슴살과 닭다리는 각각 79바트, 소고기는 95바트로 안내됩니다.",
+      "en": "The menu lists breast or drumstick bowls at 79 baht and beef at 95 baht."
+    },
+    "watchOuts": [
+      {
+        "ko": "골목 본점과 다른 곳입니다. 불교 기념일 휴무가 이 지점에도 적용되는지 미리 확인하세요.",
+        "en": "This is not the original shop down the lane. Check whether Buddhist observance days affect this branch."
+      }
+    ],
+    "primarySignal": "value",
+    "typicalSpend": {
+      "amount": 79,
+      "currency": "THB",
+      "unit": "per_person"
+    }
+  },
+  {
+    "id": "baristro-jing-jai",
+    "cityId": "chiangmai",
+    "areaId": "chang-phuak",
+    "primaryDishId": "local-coffee-sweets",
+    "dishIds": [
+      "local-coffee-sweets"
+    ],
+    "name": {
+      "ko": "바리스트로 징짜이",
+      "en": "The Baristro at Jing Jai Market",
+      "th": "เดอะ บาริสโทร จริงใจมาร์เก็ต"
+    },
+    "headline": {
+      "ko": "징짜이 마켓을 둘러보다 아이스 아메리카노를 마시기 좋은 지점입니다.",
+      "en": "Take a break from browsing Jing Jai Market with an iced Americano."
+    },
+    "geo": {
+      "lat": 18.8078556,
+      "lng": 98.994937,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/3195504333"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 1,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.chiangmainews.co.th/eattravelrest/1857460/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": true,
+      "schedule": {
+        "Sun": [
+          {
+            "open": "07:00",
+            "close": "18:00"
+          }
+        ],
+        "Mon": [
+          {
+            "open": "07:00",
+            "close": "18:00"
+          }
+        ],
+        "Tue": [
+          {
+            "open": "07:00",
+            "close": "18:00"
+          }
+        ],
+        "Wed": [
+          {
+            "open": "07:00",
+            "close": "18:00"
+          }
+        ],
+        "Thu": [
+          {
+            "open": "07:00",
+            "close": "18:00"
+          }
+        ],
+        "Fri": [
+          {
+            "open": "07:00",
+            "close": "18:00"
+          }
+        ],
+        "Sat": [
+          {
+            "open": "07:00",
+            "close": "18:00"
+          }
+        ]
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 67,
+      "cafeTotal": 0,
+      "webTotal": 20359
+    },
+    "venueType": "cafe",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "yes",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "serious-coffee",
+      "vibe-space"
+    ],
+    "whyRecommended": {
+      "ko": "아이스 아메리카노는 85바트입니다. 코코넛을 곁들인 블랙 코코넛도 있습니다.",
+      "en": "An iced Americano is listed at 85 baht. Black Coconut is another option."
+    },
+    "watchOuts": [
+      {
+        "ko": "핑강변 매장이 아닙니다. 카페 영업일과 장터가 서는 날은 다를 수 있습니다.",
+        "en": "This is not the riverside branch. Market stalls and the café may keep different days."
+      }
+    ],
+    "primarySignal": "coffee",
+    "typicalSpend": {
+      "amount": 85,
+      "currency": "THB",
+      "unit": "drink"
+    }
+  },
+  {
+    "id": "saiyut-pa-tan",
+    "cityId": "chiangmai",
+    "areaId": "chang-phuak",
+    "primaryDishId": "rice-one-plate",
+    "dishIds": [
+      "rice-one-plate"
+    ],
+    "name": {
+      "ko": "사이윳 앤 닥터 사이",
+      "en": "Saiyut and Doctor Sai Kitchen",
+      "th": "ครัวอาจารย์สายหยุดและหมอทราย"
+    },
+    "headline": {
+      "ko": "빠딴의 초따나 소이 12에서 새우 팟타이를 한 접시씩 볶아 냅니다.",
+      "en": "On Chotana Soi 12 in Pa Tan, the kitchen cooks prawn pad thai one plate at a time."
+    },
+    "geo": {
+      "lat": 18.8219657,
+      "lng": 98.9870605,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/3262811709"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 1,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/saiyud-southern-thai-food/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": true,
+      "schedule": {
+        "Sun": [
+          {
+            "open": "10:00",
+            "close": "21:00"
+          }
+        ],
+        "Mon": [
+          {
+            "open": "10:00",
+            "close": "21:00"
+          }
+        ],
+        "Tue": [
+          {
+            "open": "10:00",
+            "close": "21:00"
+          }
+        ],
+        "Wed": [],
+        "Thu": [
+          {
+            "open": "10:00",
+            "close": "21:00"
+          }
+        ],
+        "Fri": [
+          {
+            "open": "10:00",
+            "close": "21:00"
+          }
+        ],
+        "Sat": [
+          {
+            "open": "10:00",
+            "close": "21:00"
+          }
+        ]
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 124,
+      "cafeTotal": 118,
+      "webTotal": 272
+    },
+    "venueType": "restaurant",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "unknown",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "best-value",
+      "local-regulars"
+    ],
+    "whyRecommended": {
+      "ko": "채소를 조각해 곁들이는 새우 팟타이가 대표 메뉴입니다. 지점 메뉴에는 85바트로 나옵니다.",
+      "en": "The signature prawn pad thai comes with carved vegetables and is listed at 85 baht."
+    },
+    "watchOuts": [
+      {
+        "ko": "싼깜팽 매장이 아닙니다. 빠딴 지점은 수요일에 쉽니다.",
+        "en": "This is not the San Kamphaeng location. The Pa Tan kitchen closes on Wednesdays."
+      }
+    ],
+    "primarySignal": "value",
+    "typicalSpend": {
+      "amount": 85,
+      "currency": "THB",
+      "unit": "per_person"
+    }
+  },
+  {
+    "id": "thajene-photaram",
+    "cityId": "chiangmai",
+    "areaId": "chang-phuak",
+    "primaryDishId": "isaan-grilled",
+    "dishIds": [
+      "isaan-grilled"
+    ],
+    "name": {
+      "ko": "타찐 촘찬",
+      "en": "Thajene Chomchan",
+      "th": "ท่าจีนชมจันทร์"
+    },
+    "headline": {
+      "ko": "포타람 로드 안쪽에서 저녁에 새우구이를 나눠 먹을 수 있습니다.",
+      "en": "Share grilled prawns for dinner off Photaram Road."
+    },
+    "geo": {
+      "lat": 18.8119537,
+      "lng": 98.9719647,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/2059304356"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 2,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/tha-jeen-chom-chan/"
+        },
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.chiangmainews.co.th/eattravelrest/2866500/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": true,
+      "schedule": {
+        "Sun": [
+          {
+            "open": "17:00",
+            "close": "23:30"
+          }
+        ],
+        "Mon": [
+          {
+            "open": "17:00",
+            "close": "23:30"
+          }
+        ],
+        "Tue": [
+          {
+            "open": "17:00",
+            "close": "23:30"
+          }
+        ],
+        "Wed": [
+          {
+            "open": "17:00",
+            "close": "23:30"
+          }
+        ],
+        "Thu": [
+          {
+            "open": "17:00",
+            "close": "23:30"
+          }
+        ],
+        "Fri": [
+          {
+            "open": "17:00",
+            "close": "23:30"
+          }
+        ],
+        "Sat": [
+          {
+            "open": "17:00",
+            "close": "23:30"
+          }
+        ]
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 2,
+      "cafeTotal": 0,
+      "webTotal": 0
+    },
+    "venueType": "restaurant",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "unknown",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "morning-late",
+      "local-regulars"
+    ],
+    "whyRecommended": {
+      "ko": "현지 가이드에 따르면 새우를 무게로 팔고 반 킬로그램도 주문할 수 있습니다.",
+      "en": "A local guide reports that prawns are sold by weight, with half-kilo orders available."
+    },
+    "watchOuts": [
+      {
+        "ko": "새우 크기와 무게에 따라 금액이 달라집니다. 주문 전에 킬로그램당 가격을 확인하세요.",
+        "en": "Prices vary by size and weight. Ask for the current price per kilo before ordering."
+      }
+    ],
+    "primarySignal": "night"
+  },
+  {
+    "id": "maled-old-airport",
+    "cityId": "chiangmai",
+    "areaId": "suthep-cmu",
+    "primaryDishId": "local-coffee-sweets",
+    "dishIds": [
+      "local-coffee-sweets"
+    ],
+    "name": {
+      "ko": "말렛 커피 로스터스",
+      "en": "Maled Coffee Roasters",
+      "th": "โรงคั่วเมล็ด"
+    },
+    "headline": {
+      "ko": "옛 공항로에 자리한 커피 로스터리입니다.",
+      "en": "Visit a coffee roaster on Old Airport Road."
+    },
+    "geo": {
+      "lat": 18.7897393,
+      "lng": 98.9623796,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/5933370532"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 1,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.chiangmainews.co.th/eattravelrest/3416078/"
+        },
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.chiangmainews.co.th/eattravelrest/3572645/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": true,
+      "schedule": {
+        "Sun": [
+          {
+            "open": "07:00",
+            "close": "17:00"
+          }
+        ],
+        "Mon": [
+          {
+            "open": "07:00",
+            "close": "17:00"
+          }
+        ],
+        "Tue": [
+          {
+            "open": "07:00",
+            "close": "17:00"
+          }
+        ],
+        "Wed": [
+          {
+            "open": "07:00",
+            "close": "17:00"
+          }
+        ],
+        "Thu": [
+          {
+            "open": "07:00",
+            "close": "17:00"
+          }
+        ],
+        "Fri": [
+          {
+            "open": "07:00",
+            "close": "17:00"
+          }
+        ],
+        "Sat": [
+          {
+            "open": "07:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 30,
+      "cafeTotal": 4,
+      "webTotal": 8
+    },
+    "venueType": "cafe",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "unknown",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "serious-coffee"
+    ],
+    "whyRecommended": {
+      "ko": "오전 일찍 커피를 마시거나 로스터리에서 머핀을 곁들일 수 있습니다.",
+      "en": "Stop in early for coffee and check the bakery counter for muffins."
+    },
+    "watchOuts": [
+      {
+        "ko": "17시에 닫습니다. 늦은 오후에 들른다면 마지막 주문 시간을 먼저 확인하세요.",
+        "en": "The shop closes at 17:00. Check last orders before a late afternoon visit."
+      }
+    ],
+    "primarySignal": "coffee"
+  },
+  {
+    "id": "obchoei-baan-kang-wat",
+    "cityId": "chiangmai",
+    "areaId": "suthep-cmu",
+    "primaryDishId": "local-coffee-sweets",
+    "dishIds": [
+      "local-coffee-sweets"
+    ],
+    "name": {
+      "ko": "옵처이 반캉왓",
+      "en": "Obchoei Original Homemade",
+      "th": "อบเชย บ้านข้างวัด"
+    },
+    "headline": {
+      "ko": "반캉왓 공방 마을 안에서 홈베이킹 디저트를 만날 수 있습니다.",
+      "en": "Find homemade bakes inside the Baan Kang Wat craft village."
+    },
+    "geo": {
+      "lat": 18.7767962,
+      "lng": 98.9484117,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/6176059286"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 1,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.chiangmainews.co.th/news/1855436/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": true,
+      "schedule": {
+        "Sun": [
+          {
+            "open": "10:00",
+            "close": "18:00"
+          }
+        ],
+        "Mon": [],
+        "Tue": [
+          {
+            "open": "10:00",
+            "close": "18:00"
+          }
+        ],
+        "Wed": [
+          {
+            "open": "10:00",
+            "close": "18:00"
+          }
+        ],
+        "Thu": [
+          {
+            "open": "10:00",
+            "close": "18:00"
+          }
+        ],
+        "Fri": [
+          {
+            "open": "10:00",
+            "close": "18:00"
+          }
+        ],
+        "Sat": [
+          {
+            "open": "10:00",
+            "close": "18:00"
+          }
+        ]
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 243,
+      "cafeTotal": 9,
+      "webTotal": 19
+    },
+    "venueType": "cafe",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "no",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "dessert-bakery",
+      "vibe-space"
+    ],
+    "whyRecommended": {
+      "ko": "공방을 둘러보는 사이에 들르기 좋은 베이커리로 현지 빵집 가이드에 실렸습니다.",
+      "en": "A local bakery guide highlights this stop between craft workshops."
+    },
+    "watchOuts": [
+      {
+        "ko": "월요일은 쉽니다. 지점 안내에는 손님용 와이파이가 없다고 나옵니다.",
+        "en": "Closed Mondays. The branch listing says there is no guest Wi-Fi."
+      }
+    ],
+    "primarySignal": "vibe"
+  },
+  {
+    "id": "landin-suthep",
+    "cityId": "chiangmai",
+    "areaId": "suthep-cmu",
+    "primaryDishId": "local-coffee-sweets",
+    "dishIds": [
+      "local-coffee-sweets"
+    ],
+    "name": {
+      "ko": "란딘 카페",
+      "en": "Landin Cafe",
+      "th": "ลานดิน คาเฟ่"
+    },
+    "headline": {
+      "ko": "수텝의 큰 나무 아래 공방과 식당이 모인 란딘 안에 있는 카페입니다.",
+      "en": "This café sits among workshops and restaurants under the trees at Landin in Suthep."
+    },
+    "geo": {
+      "lat": 18.7744806,
+      "lng": 98.9468102,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/7062688688"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 2,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.chiangmainews.co.th/eattravelrest/1937524/"
+        },
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/gin-rahm-perng/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": false,
+      "schedule": {
+        "Sun": [],
+        "Mon": [],
+        "Tue": [],
+        "Wed": [],
+        "Thu": [],
+        "Fri": [],
+        "Sat": []
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 144,
+      "cafeTotal": 24,
+      "webTotal": 301
+    },
+    "venueType": "cafe",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "yes",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "vibe-space"
+    ],
+    "whyRecommended": {
+      "ko": "커피를 마신 뒤 공예품을 둘러보며 산책하기 좋은 곳입니다.",
+      "en": "Walk around the craft courtyard after your coffee."
+    },
+    "watchOuts": [
+      {
+        "ko": "카페와 단지의 마감 안내가 18시와 20시로 다릅니다. 늦게 가면 커피 주문 시간을 확인하세요.",
+        "en": "The café and complex list different closing times, 18:00 and 20:00. Check last orders for coffee."
+      }
+    ],
+    "primarySignal": "vibe"
+  },
+  {
+    "id": "suki-chang-phuak-cmu",
+    "cityId": "chiangmai",
+    "areaId": "suthep-cmu",
+    "primaryDishId": "night-street-suki",
+    "dishIds": [
+      "night-street-suki"
+    ],
+    "name": {
+      "ko": "수끼 창프악 치앙마이대 후문점",
+      "en": "Suki Chang Phuak Behind CMU",
+      "th": "สุกี้ช้างเผือก หลัง มช."
+    },
+    "headline": {
+      "ko": "치앙마이대 후문 볼케이노 앞에서 볶음 수끼를 팝니다.",
+      "en": "Find stir-fried suki across from The Volcano behind Chiang Mai University."
+    },
+    "geo": {
+      "lat": 18.7924921,
+      "lng": 98.9560861,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/7128567392"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 1,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/%e0%b8%9e%e0%b8%b4%e0%b8%81%e0%b8%b1%e0%b8%94%e0%b8%a3%e0%b9%89%e0%b8%b2%e0%b8%99%e0%b9%80%e0%b8%94%e0%b9%87%e0%b8%94%e0%b8%ab%e0%b8%a5%e0%b8%b1%e0%b8%87%e0%b8%a1%e0%b8%8a/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": true,
+      "schedule": {
+        "Sun": [
+          {
+            "open": "09:00",
+            "close": "23:00"
+          }
+        ],
+        "Mon": [
+          {
+            "open": "09:00",
+            "close": "23:00"
+          }
+        ],
+        "Tue": [
+          {
+            "open": "09:00",
+            "close": "23:00"
+          }
+        ],
+        "Wed": [
+          {
+            "open": "09:00",
+            "close": "23:00"
+          }
+        ],
+        "Thu": [
+          {
+            "open": "09:00",
+            "close": "23:00"
+          }
+        ],
+        "Fri": [
+          {
+            "open": "09:00",
+            "close": "23:00"
+          }
+        ],
+        "Sat": [
+          {
+            "open": "09:00",
+            "close": "23:00"
+          }
+        ]
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 63,
+      "cafeTotal": 3,
+      "webTotal": 0
+    },
+    "venueType": "restaurant",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "no",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "morning-late",
+      "local-regulars"
+    ],
+    "whyRecommended": {
+      "ko": "당면을 채소와 볶아 내는 수끼행과 국물 수끼 중 고를 수 있습니다. 소스는 더 요청할 수 있습니다.",
+      "en": "Choose dry suki with stir-fried glass noodles and vegetables or a soup version. Ask for extra sauce if needed."
+    },
+    "watchOuts": [
+      {
+        "ko": "창프악 문 야시장 노점과 영업시간이 다릅니다. 이 지점은 대학 후문 쪽입니다.",
+        "en": "Hours differ from the Chang Phuak Gate night stall. This shop is by the university’s rear gate."
+      }
+    ],
+    "primarySignal": "night"
+  },
+  {
+    "id": "hoshi-cake-cmu",
+    "cityId": "chiangmai",
+    "areaId": "suthep-cmu",
+    "primaryDishId": "local-coffee-sweets",
+    "dishIds": [
+      "local-coffee-sweets"
+    ],
+    "name": {
+      "ko": "호시 케이크",
+      "en": "Hoshi Cake",
+      "th": "โฮชิ เค้ก หลัง มช."
+    },
+    "headline": {
+      "ko": "치앙마이대 후문에서 케이크를 찾을 때 들를 수 있는 가게입니다.",
+      "en": "Stop for cake near the rear gate of Chiang Mai University."
+    },
+    "geo": {
+      "lat": 18.7932624,
+      "lng": 98.9530318,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/7128510485"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 1,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/%e0%b8%a3%e0%b9%89%e0%b8%b2%e0%b8%99%e0%b8%81%e0%b8%b1%e0%b8%8d%e0%b8%8a%e0%b8%b2%e0%b9%80%e0%b8%8a%e0%b8%b5%e0%b8%a2%e0%b8%87%e0%b9%83%e0%b8%ab%e0%b8%a1%e0%b9%88/"
+        },
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/%e0%b9%80%e0%b8%84%e0%b9%89%e0%b8%81-%e0%b8%a1%e0%b8%b4%e0%b8%99%e0%b8%b4%e0%b8%a1%e0%b8%ad%e0%b8%a5/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": false,
+      "schedule": {
+        "Sun": [],
+        "Mon": [],
+        "Tue": [],
+        "Wed": [],
+        "Thu": [],
+        "Fri": [],
+        "Sat": []
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 158,
+      "cafeTotal": 10,
+      "webTotal": 309
+    },
+    "venueType": "cafe",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "unknown",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "dessert-bakery"
+    ],
+    "whyRecommended": {
+      "ko": "현지 베이커리 가이드에 소개된 케이크와 차를 함께 고를 수 있습니다.",
+      "en": "A local bakery guide features the shop’s cakes, with tea available alongside."
+    },
+    "watchOuts": [
+      {
+        "ko": "과거 일부 차에 대마 성분이 들어간다고 소개됐습니다. 음료 주문 전에 원재료를 확인하세요.",
+        "en": "A past guide listed cannabis in some teas. Confirm ingredients before ordering a drink."
+      }
+    ],
+    "primarySignal": "vibe"
+  },
+  {
+    "id": "khao-so-i-fa-ham",
+    "cityId": "chiangmai",
+    "areaId": "chang-moi-warorot",
+    "primaryDishId": "khao-soi",
+    "dishIds": [
+      "khao-soi"
+    ],
+    "name": {
+      "ko": "카오소이 파함점",
+      "en": "Khao-Sō-i Fa Ham",
+      "th": "ข้าวโซอิ ฟ้าฮ่าม"
+    },
+    "headline": {
+      "ko": "파함에서 소고기 토핑을 얹은 카오소이를 맛볼 수 있습니다.",
+      "en": "Try khao soi with beef toppings in Fa Ham."
+    },
+    "geo": {
+      "lat": 18.8091521,
+      "lng": 99.0047472,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/9848101517"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 1,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/khao-so-i/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": false,
+      "schedule": {
+        "Sun": [],
+        "Mon": [],
+        "Tue": [],
+        "Wed": [],
+        "Thu": [],
+        "Fri": [],
+        "Sat": []
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 152,
+      "cafeTotal": 27,
+      "webTotal": 2645
+    },
+    "venueType": "restaurant",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "unknown",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "local-regulars"
+    ],
+    "whyRecommended": {
+      "ko": "오래 끓인 소고기 사태를 면에 얹어 먹고 싶을 때 찾아보세요.",
+      "en": "Look for slow-braised beef shank as a topping for the curry noodles."
+    },
+    "watchOuts": [
+      {
+        "ko": "마감 안내가 18시와 21시로 다릅니다. 저녁에 가면 마지막 주문 시간을 확인하세요.",
+        "en": "Listings differ between 18:00 and 21:00. Check the last order time before a dinner trip."
+      }
+    ],
+    "primarySignal": "local"
+  },
+  {
+    "id": "mitte-mitte-chang-moi",
+    "cityId": "chiangmai",
+    "areaId": "chang-moi-warorot",
+    "primaryDishId": "local-coffee-sweets",
+    "dishIds": [
+      "local-coffee-sweets"
+    ],
+    "name": {
+      "ko": "미떼 미떼",
+      "en": "Mitte Mitte",
+      "th": "มิทเทอ มิทเทอ ช้างม่อย"
+    },
+    "headline": {
+      "ko": "창모이 싯티웡 거리에서 베이글과 커피로 브런치를 즐길 수 있습니다.",
+      "en": "Pair a bagel and coffee on Sitthiwong Road in Chang Moi."
+    },
+    "geo": {
+      "lat": 18.7923122,
+      "lng": 98.9959044,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/9932938517"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 2,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/brunch/"
+        },
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.chiangmainews.co.th/eattravelrest/2940373/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": false,
+      "schedule": {
+        "Sun": [],
+        "Mon": [],
+        "Tue": [],
+        "Wed": [],
+        "Thu": [],
+        "Fri": [],
+        "Sat": []
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 127,
+      "cafeTotal": 6,
+      "webTotal": 2
+    },
+    "venueType": "cafe",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "yes",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "vibe-space"
+    ],
+    "whyRecommended": {
+      "ko": "달콤한 베이글과 짭짤한 베이글을 모두 팝니다. 더티 커피 한 잔은 85바트입니다.",
+      "en": "Choose a sweet or savory bagel. A Dirty coffee is listed at 85 baht."
+    },
+    "watchOuts": [
+      {
+        "ko": "화요일 영업 안내가 엇갈립니다. 비프 웰링턴을 원한다면 하루 전 예약이 필요한지 물어보세요.",
+        "en": "Tuesday hours conflict. For beef Wellington, ask whether you need to order a day ahead."
+      }
+    ],
+    "primarySignal": "vibe",
+    "typicalSpend": {
+      "amount": 85,
+      "currency": "THB",
+      "unit": "drink"
+    }
+  },
+  {
+    "id": "rasik-sridonchai",
+    "cityId": "chiangmai",
+    "areaId": "chang-moi-warorot",
+    "primaryDishId": "rice-one-plate",
+    "dishIds": [
+      "rice-one-plate"
+    ],
+    "name": {
+      "ko": "라식 로컬 키친",
+      "en": "Rasik Local Kitchen",
+      "th": "รสิก โลคอล คิทเช่น"
+    },
+    "headline": {
+      "ko": "시돈차이 거리에서 태국 식재료로 만든 저녁 요리를 냅니다.",
+      "en": "This dinner spot on Si Don Chai Road focuses on ingredients from Thailand."
+    },
+    "geo": {
+      "lat": 18.7810196,
+      "lng": 98.995714,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/13580247001"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 2,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/rasik-local-kitchen/"
+        },
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.chiangmainews.co.th/eattravelrest/3167593/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": true,
+      "schedule": {
+        "Sun": [
+          {
+            "open": "17:00",
+            "close": "22:00"
+          }
+        ],
+        "Mon": [
+          {
+            "open": "17:00",
+            "close": "22:00"
+          }
+        ],
+        "Tue": [],
+        "Wed": [
+          {
+            "open": "17:00",
+            "close": "22:00"
+          }
+        ],
+        "Thu": [
+          {
+            "open": "17:00",
+            "close": "22:00"
+          }
+        ],
+        "Fri": [
+          {
+            "open": "17:00",
+            "close": "22:00"
+          }
+        ],
+        "Sat": [
+          {
+            "open": "17:00",
+            "close": "22:00"
+          }
+        ]
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 22,
+      "cafeTotal": 1,
+      "webTotal": 1579
+    },
+    "venueType": "restaurant",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "unknown",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "michelin-heritage"
+    ],
+    "whyRecommended": {
+      "ko": "미쉐린 가이드에 소개된 식당입니다. 돼지기름에 부친 태국식 달걀부침은 120바트입니다.",
+      "en": "This Michelin-listed kitchen offers a Thai omelet fried in lard for 120 baht."
+    },
+    "watchOuts": [
+      {
+        "ko": "화요일은 쉽니다. 돼지고기를 피한다면 달걀 요리도 어떤 기름에 조리하는지 확인하세요.",
+        "en": "Closed Tuesdays. If you avoid pork, check the cooking fat even for egg dishes."
+      }
+    ],
+    "primarySignal": "michelin",
+    "typicalSpend": {
+      "amount": 120,
+      "currency": "THB",
+      "unit": "per_person"
+    }
+  },
+  {
+    "id": "khagee-nawarat",
+    "cityId": "chiangmai",
+    "areaId": "chang-moi-warorot",
+    "primaryDishId": "local-coffee-sweets",
+    "dishIds": [
+      "local-coffee-sweets"
+    ],
+    "name": {
+      "ko": "카지 나와랏",
+      "en": "Khagee",
+      "th": "ขจี เชิงสะพานนวรัฐ"
+    },
+    "headline": {
+      "ko": "나와랏 다리 동쪽에서 커피와 빵을 함께 파는 작은 카페입니다.",
+      "en": "Find coffee and baked goods just east of Nawarat Bridge."
+    },
+    "geo": {
+      "lat": 18.786215,
+      "lng": 99.0052745,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/way/582865691"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 1,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/10-coffee-shop-character/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": true,
+      "schedule": {
+        "Sun": [
+          {
+            "open": "09:00",
+            "close": "17:00"
+          }
+        ],
+        "Mon": [],
+        "Tue": [],
+        "Wed": [
+          {
+            "open": "09:00",
+            "close": "17:00"
+          }
+        ],
+        "Thu": [
+          {
+            "open": "09:00",
+            "close": "17:00"
+          }
+        ],
+        "Fri": [
+          {
+            "open": "10:00",
+            "close": "17:00"
+          }
+        ],
+        "Sat": [
+          {
+            "open": "09:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 720,
+      "cafeTotal": 103,
+      "webTotal": 1192
+    },
+    "venueType": "cafe",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "yes",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "dessert-bakery",
+      "vibe-space"
+    ],
+    "whyRecommended": {
+      "ko": "라테는 90바트입니다. 커스터드 크림빵과 당근 케이크도 메뉴에 있습니다.",
+      "en": "A latte is listed at 90 baht. Look for custard buns and carrot cake as well."
+    },
+    "watchOuts": [
+      {
+        "ko": "월요일과 화요일은 쉽니다. 금요일은 다른 영업일보다 한 시간 늦게 엽니다.",
+        "en": "Closed Mondays and Tuesdays. Friday service starts an hour later than the other open days."
+      }
+    ],
+    "primarySignal": "vibe",
+    "typicalSpend": {
+      "amount": 90,
+      "currency": "THB",
+      "unit": "drink"
+    }
+  },
+  {
+    "id": "a-day-rakaeng",
+    "cityId": "chiangmai",
+    "areaId": "chang-moi-warorot",
+    "primaryDishId": "local-coffee-sweets",
+    "dishIds": [
+      "local-coffee-sweets"
+    ],
+    "name": {
+      "ko": "어 데이 인 치앙마이",
+      "en": "A Day in Chiang Mai Roasting Club",
+      "th": "อะเดย์ อิน เชียงใหม่ ถนนระแกง"
+    },
+    "headline": {
+      "ko": "라깽 거리에서 원두 산지를 고를 수 있는 로스터리입니다.",
+      "en": "Choose coffee by origin at this roaster on Rakaeng Road."
+    },
+    "geo": {
+      "lat": 18.7768184,
+      "lng": 98.9960684,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/5941633292"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 2,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.chiangmainews.co.th/eattravelrest/2940373/"
+        },
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/cafe-has-air-purifier-chiang-mai/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": true,
+      "schedule": {
+        "Sun": [
+          {
+            "open": "09:00",
+            "close": "16:30"
+          }
+        ],
+        "Mon": [
+          {
+            "open": "09:00",
+            "close": "16:30"
+          }
+        ],
+        "Tue": [
+          {
+            "open": "09:00",
+            "close": "16:30"
+          }
+        ],
+        "Wed": [
+          {
+            "open": "09:00",
+            "close": "16:30"
+          }
+        ],
+        "Thu": [
+          {
+            "open": "09:00",
+            "close": "16:30"
+          }
+        ],
+        "Fri": [
+          {
+            "open": "09:00",
+            "close": "16:30"
+          }
+        ],
+        "Sat": [
+          {
+            "open": "09:00",
+            "close": "16:30"
+          }
+        ]
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 27,
+      "cafeTotal": 1,
+      "webTotal": 0
+    },
+    "venueType": "cafe",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "yes",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "serious-coffee"
+    ],
+    "whyRecommended": {
+      "ko": "태국과 브라질, 에티오피아 원두가 소개됐습니다. 콜드 데이 한 잔은 80바트입니다.",
+      "en": "The café has featured Thai, Brazilian and Ethiopian beans. Cold Day is listed at 80 baht."
+    },
+    "watchOuts": [
+      {
+        "ko": "원두 선택지는 달라질 수 있으니 원하는 산지가 있다면 주문 전에 물어보세요.",
+        "en": "Bean selections can change. Ask which origins are available before ordering."
+      }
+    ],
+    "primarySignal": "coffee",
+    "typicalSpend": {
+      "amount": 80,
+      "currency": "THB",
+      "unit": "drink"
+    }
+  },
+  {
+    "id": "good-view-rimping",
+    "cityId": "chiangmai",
+    "areaId": "chang-moi-warorot",
+    "primaryDishId": "northern-lanna",
+    "dishIds": [
+      "northern-lanna"
+    ],
+    "name": {
+      "ko": "굿뷰 림핑",
+      "en": "The Good View Rimping",
+      "th": "เดอะกู๊ดวิว ริมปิง"
+    },
+    "headline": {
+      "ko": "핑강변에서 북부식 남프릭옹을 나눠 먹기 좋은 식당입니다.",
+      "en": "Share northern nam phrik ong by the Ping River."
+    },
+    "geo": {
+      "lat": 18.7903045,
+      "lng": 99.0037489,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/1618122055"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 1,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/the-good-view-%e0%b8%ad%e0%b8%b2%e0%b8%ab%e0%b8%b2%e0%b8%a3%e0%b9%80%e0%b8%ab%e0%b8%99%e0%b8%b7%e0%b8%ad/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": false,
+      "schedule": {
+        "Sun": [],
+        "Mon": [],
+        "Tue": [],
+        "Wed": [],
+        "Thu": [],
+        "Fri": [],
+        "Sat": []
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 8143,
+      "cafeTotal": 1574,
+      "webTotal": 15142
+    },
+    "venueType": "restaurant",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "unknown",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "local-regulars"
+    ],
+    "whyRecommended": {
+      "ko": "토마토와 다진 돼지고기를 넣은 딥인 남프릭옹 한 접시는 140바트입니다.",
+      "en": "The menu lists nam phrik ong, a tomato and minced pork dip, at 140 baht per plate."
+    },
+    "watchOuts": [
+      {
+        "ko": "굿뷰 빌리지와 다른 지점입니다. 강변 매장도 구역별 주문 시간이 다를 수 있습니다.",
+        "en": "This is not Good View Village. Service hours may differ between sections of the riverside venue."
+      }
+    ],
+    "primarySignal": "local"
+  },
+  {
+    "id": "samsen-villa-ping",
+    "cityId": "chiangmai",
+    "areaId": "chang-moi-warorot",
+    "primaryDishId": "rice-one-plate",
+    "dishIds": [
+      "rice-one-plate"
+    ],
+    "name": {
+      "ko": "삼센 빌라 림핑",
+      "en": "Samsen Villa Ping River",
+      "th": "สามเสนวิลล่า ริมปิง"
+    },
+    "headline": {
+      "ko": "므앙마이 시장 맞은편 핑강변에서 새우 똠얌을 팝니다.",
+      "en": "Order prawn tom yum on the Ping River opposite Muang Mai Market."
+    },
+    "geo": {
+      "lat": 18.7940078,
+      "lng": 99.0005665,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/way/488648194"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 2,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/chill-by-river/"
+        },
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.chiangmainews.co.th/news/2999208/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": true,
+      "schedule": {
+        "Sun": [
+          {
+            "open": "11:00",
+            "close": "23:00"
+          }
+        ],
+        "Mon": [
+          {
+            "open": "11:00",
+            "close": "23:00"
+          }
+        ],
+        "Tue": [
+          {
+            "open": "11:00",
+            "close": "23:00"
+          }
+        ],
+        "Wed": [
+          {
+            "open": "11:00",
+            "close": "23:00"
+          }
+        ],
+        "Thu": [
+          {
+            "open": "11:00",
+            "close": "23:00"
+          }
+        ],
+        "Fri": [
+          {
+            "open": "11:00",
+            "close": "23:00"
+          }
+        ],
+        "Sat": [
+          {
+            "open": "11:00",
+            "close": "23:00"
+          }
+        ]
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 75,
+      "cafeTotal": 36,
+      "webTotal": 168
+    },
+    "venueType": "restaurant",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "yes",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "morning-late"
+    ],
+    "whyRecommended": {
+      "ko": "림핑 콘도 근처에서 여럿이 나누기 좋은 새우 똠얌 한 그릇은 240바트입니다.",
+      "en": "Near Rimping Condo, a bowl of prawn tom yum to share is listed at 240 baht."
+    },
+    "watchOuts": [
+      {
+        "ko": "가격은 한 그릇 기준입니다. 러이끄라통 기간에는 강변 자리를 미리 예약하세요.",
+        "en": "The price is per bowl. Book riverside seating ahead during Loy Krathong."
+      }
+    ],
+    "primarySignal": "night"
+  },
+  {
+    "id": "love-at-first-bite",
+    "cityId": "chiangmai",
+    "areaId": "chang-moi-warorot",
+    "primaryDishId": "local-coffee-sweets",
+    "dishIds": [
+      "local-coffee-sweets"
+    ],
+    "name": {
+      "ko": "러브 앳 퍼스트 바이트",
+      "en": "Love at First Bite",
+      "th": "เลิฟ แอท เฟิร์ส ไบท์"
+    },
+    "headline": {
+      "ko": "나와랏 다리를 건너 왓껫 골목에서 케이크와 파이를 팝니다.",
+      "en": "Find cakes and pies down a Wat Ket lane across Nawarat Bridge."
+    },
+    "geo": {
+      "lat": 18.786176,
+      "lng": 99.0066911,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/3395080852"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 2,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/16-cake-bakery-shop/"
+        },
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.chiangmainews.co.th/news/1910721/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": false,
+      "schedule": {
+        "Sun": [],
+        "Mon": [],
+        "Tue": [],
+        "Wed": [],
+        "Thu": [],
+        "Fri": [],
+        "Sat": []
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 16,
+      "cafeTotal": 4,
+      "webTotal": 6808
+    },
+    "venueType": "cafe",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "yes",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "dessert-bakery",
+      "vibe-space"
+    ],
+    "whyRecommended": {
+      "ko": "케이크뿐 아니라 민트 파이로도 알려져 있어 디저트를 나눠 먹기 좋습니다.",
+      "en": "Alongside the cakes, look for the mint pie if you are sharing desserts."
+    },
+    "watchOuts": [
+      {
+        "ko": "월요일 휴무는 일치하지만 개점 시각은 8시 30분과 10시 30분으로 다릅니다.",
+        "en": "Listings agree on Monday closure but give opening times of 08:30 and 10:30."
+      }
+    ],
+    "primarySignal": "vibe"
+  },
+  {
+    "id": "pacamara-klang-wieng",
+    "cityId": "chiangmai",
+    "areaId": "old-city",
+    "primaryDishId": "local-coffee-sweets",
+    "dishIds": [
+      "local-coffee-sweets"
+    ],
+    "name": {
+      "ko": "파카마라 클랑위앙",
+      "en": "Pacamara Klang Wieng",
+      "th": "พาคามาร่า กลางเวียง"
+    },
+    "headline": {
+      "ko": "랏차담넌 거리에서 뜨거운 라테를 마실 수 있는 파카마라 지점입니다.",
+      "en": "Stop for a hot latte at the Pacamara branch on Ratchadamnoen Road."
+    },
+    "geo": {
+      "lat": 18.7883537,
+      "lng": 98.9866577,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/2442812998"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 1,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/old-city-travel/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": false,
+      "schedule": {
+        "Sun": [],
+        "Mon": [],
+        "Tue": [],
+        "Wed": [],
+        "Thu": [],
+        "Fri": [],
+        "Sat": []
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 88,
+      "cafeTotal": 16,
+      "webTotal": 335
+    },
+    "venueType": "cafe",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "unknown",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "serious-coffee"
+    ],
+    "whyRecommended": {
+      "ko": "로스팅한 커피 외에도 아이스크림에 에스프레소를 더한 아포가토가 소개됐습니다.",
+      "en": "A local guide recommends the hot latte and affogato, espresso poured over ice cream."
+    },
+    "watchOuts": [
+      {
+        "ko": "다른 지점과 혼동하지 않도록 유 치앙마이 호텔 옆 클랑위앙점을 확인하세요.",
+        "en": "Look for the Klang Wieng branch near U Chiang Mai hotel rather than another outlet."
+      }
+    ],
+    "primarySignal": "coffee"
+  },
+  {
+    "id": "goodsouls-singharat",
+    "cityId": "chiangmai",
+    "areaId": "old-city",
+    "primaryDishId": "rice-one-plate",
+    "dishIds": [
+      "rice-one-plate"
+    ],
+    "name": {
+      "ko": "굿소울스 싱하랏",
+      "en": "Goodsouls Kitchen Singharat",
+      "th": "กู๊ดโซลส์ คิทเช่น สิงหราช"
+    },
+    "headline": {
+      "ko": "싱하랏 소이 3에서 팬케이크로 아침을 시작할 수 있습니다.",
+      "en": "Start the morning with pancakes on Singharat Soi 3."
+    },
+    "geo": {
+      "lat": 18.7932604,
+      "lng": 98.9820904,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/way/623140246"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 1,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.chiangmainews.co.th/eattravelrest/3457271/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": true,
+      "schedule": {
+        "Sun": [
+          {
+            "open": "08:00",
+            "close": "21:30"
+          }
+        ],
+        "Mon": [
+          {
+            "open": "08:00",
+            "close": "21:00"
+          }
+        ],
+        "Tue": [
+          {
+            "open": "08:00",
+            "close": "21:30"
+          }
+        ],
+        "Wed": [
+          {
+            "open": "08:00",
+            "close": "21:30"
+          }
+        ],
+        "Thu": [
+          {
+            "open": "08:00",
+            "close": "21:30"
+          }
+        ],
+        "Fri": [
+          {
+            "open": "08:00",
+            "close": "21:30"
+          }
+        ],
+        "Sat": [
+          {
+            "open": "08:00",
+            "close": "21:30"
+          }
+        ]
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 88,
+      "cafeTotal": 12,
+      "webTotal": 786
+    },
+    "venueType": "restaurant",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "yes",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "morning-late"
+    ],
+    "whyRecommended": {
+      "ko": "딸기잼을 곁들인 흑임자 팬케이크는 195바트입니다. 버섯 버거도 있습니다.",
+      "en": "Black sesame pancakes with strawberry jam are listed at 195 baht. A mushroom burger is another option."
+    },
+    "watchOuts": [
+      {
+        "ko": "창모이 매장이 아닙니다. 월요일은 다른 날보다 30분 일찍 닫습니다.",
+        "en": "This is not the Chang Moi branch. Monday service ends half an hour earlier."
+      }
+    ],
+    "primarySignal": "night",
+    "typicalSpend": {
+      "amount": 195,
+      "currency": "THB",
+      "unit": "per_person"
+    }
+  },
+  {
+    "id": "ponganes-ratchaphakhinai",
+    "cityId": "chiangmai",
+    "areaId": "old-city",
+    "primaryDishId": "local-coffee-sweets",
+    "dishIds": [
+      "local-coffee-sweets"
+    ],
+    "name": {
+      "ko": "퐁가네스 커피",
+      "en": "Ponganes Coffee Roasters",
+      "th": "พงษ์กาเนส ถนนราชภาคินัย"
+    },
+    "headline": {
+      "ko": "왓 빤삥 맞은편에서 아이스 라테를 주문할 수 있는 로스터리입니다.",
+      "en": "Order an iced latte at this coffee roaster opposite Wat Pan Ping."
+    },
+    "geo": {
+      "lat": 18.7906661,
+      "lng": 98.984241,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/4655307491"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 1,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/10-coffee-shop-character/"
+        },
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/old-city-travel/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": false,
+      "schedule": {
+        "Sun": [],
+        "Mon": [],
+        "Tue": [],
+        "Wed": [],
+        "Thu": [],
+        "Fri": [],
+        "Sat": []
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 67,
+      "cafeTotal": 8,
+      "webTotal": 107
+    },
+    "venueType": "cafe",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "no",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "serious-coffee"
+    ],
+    "whyRecommended": {
+      "ko": "지점 메뉴에는 아이스 아메리카노가 110바트, 아이스 라테가 115바트로 나옵니다.",
+      "en": "The menu lists an iced Americano at 110 baht and an iced latte at 115 baht."
+    },
+    "watchOuts": [
+      {
+        "ko": "지점 시간표에는 월요일부터 수요일까지 영업이 표시되지 않습니다. 평일 방문 전 확인하세요.",
+        "en": "The branch timetable shows no service Monday through Wednesday. Check before a weekday visit."
+      }
+    ],
+    "primarySignal": "coffee",
+    "typicalSpend": {
+      "amount": 115,
+      "currency": "THB",
+      "unit": "drink"
+    }
+  },
+  {
+    "id": "salad-concept-nimman",
+    "cityId": "chiangmai",
+    "areaId": "nimman",
+    "primaryDishId": "rice-one-plate",
+    "dishIds": [
+      "rice-one-plate"
+    ],
+    "name": {
+      "ko": "더 샐러드 컨셉 님만",
+      "en": "The Salad Concept Nimman",
+      "th": "เดอะ สลัด คอนเซ็ปต์ นิมมาน"
+    },
+    "headline": {
+      "ko": "님만 소이 13 입구에서 샐러드 한 접시로 식사할 수 있습니다.",
+      "en": "Make a meal of a salad at the entrance to Nimman Soi 13."
+    },
+    "geo": {
+      "lat": 18.7968044,
+      "lng": 98.9663098,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/1797053421"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 2,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.chiangmainews.co.th/news/1937630/"
+        },
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/nimman-sirimangalacharn/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": false,
+      "schedule": {
+        "Sun": [],
+        "Mon": [],
+        "Tue": [],
+        "Wed": [],
+        "Thu": [],
+        "Fri": [],
+        "Sat": []
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 2294,
+      "cafeTotal": 306,
+      "webTotal": 1606
+    },
+    "venueType": "restaurant",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "unknown",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "local-regulars"
+    ],
+    "whyRecommended": {
+      "ko": "치킨과 피타빵을 곁들인 샐러드는 175바트입니다. 참치 샐러드와 샐러드 랩도 있습니다.",
+      "en": "The chicken salad with pita is listed at 175 baht. Tuna salad and salad wraps are also available."
+    },
+    "watchOuts": [
+      {
+        "ko": "예전 지점 소개에는 오전 9시와 11시 개점이 모두 나옵니다. 이른 식사라면 먼저 확인하세요.",
+        "en": "Published opening times range from 09:00 to 11:00. Check before an early meal."
+      }
+    ],
+    "primarySignal": "local",
+    "typicalSpend": {
+      "amount": 175,
+      "currency": "THB",
+      "unit": "per_person"
+    }
+  },
+  {
+    "id": "roast8ry-lab",
+    "cityId": "chiangmai",
+    "areaId": "nimman",
+    "primaryDishId": "local-coffee-sweets",
+    "dishIds": [
+      "local-coffee-sweets"
+    ],
+    "name": {
+      "ko": "로스트에잇트리 랩",
+      "en": "Roast8ry Lab",
+      "th": "โรสต์เอทรี แล็บ นิมมาน ซอย 3"
+    },
+    "headline": {
+      "ko": "님만 소이 3에서 라테 아트를 가까이 볼 수 있는 커피 바입니다.",
+      "en": "Watch latte art take shape at this coffee bar on Nimman Soi 3."
+    },
+    "geo": {
+      "lat": 18.798829,
+      "lng": 98.9686322,
+      "coordSource": "osm",
+      "referenceUrl": "https://www.openstreetmap.org/node/4438545289"
+    },
+    "localEvidence": {
+      "distinctSourceCount": 1,
+      "signals": [
+        {
+          "platform": "thai_local_media",
+          "referenceUrl": "https://www.reviewchiangmai.com/famous-shop-nimman/"
+        }
+      ]
+    },
+    "ops": {
+      "hoursConfirmed": false,
+      "schedule": {
+        "Sun": [],
+        "Mon": [],
+        "Tue": [],
+        "Wed": [],
+        "Thu": [],
+        "Fri": [],
+        "Sat": []
+      },
+      "payment": {
+        "cash": "unknown",
+        "promptPay": "unknown",
+        "card": "unknown",
+        "paymentNote": {
+          "ko": "일반 외국인은 보통 태국 계좌가 필요합니다. 한국 GLN, 트래블월렛은 앱과 가맹 QR 지원 여부에 따라 다르므로 현금을 지참하세요.",
+          "en": "Visitors generally need a Thai bank account. Korean GLN or Travel Wallet support depends on the app and merchant QR; bring cash."
+        }
+      },
+      "verifiedAt": "2026-12-12",
+      "fieldVerifiedAt": null
+    },
+    "naverSignals": {
+      "checkedAt": "2026-12-12",
+      "blogTotal": 1544,
+      "cafeTotal": 106,
+      "webTotal": 135
+    },
+    "venueType": "cafe",
+    "attributes": {
+      "ac": "unknown",
+      "wifi": "yes",
+      "outlets": "unknown",
+      "waiting": "unknown",
+      "localRatio": "unknown"
+    },
+    "curationTags": [
+      "serious-coffee"
+    ],
+    "whyRecommended": {
+      "ko": "라테 아트 대회 우승으로 알려진 곳입니다. 지점 메뉴의 사탄 라테는 98바트입니다.",
+      "en": "Known for championship latte art, the Lab lists its Satan Latte at 98 baht."
+    },
+    "watchOuts": [
+      {
+        "ko": "플래그십과 다른 지점입니다. 마감 안내가 17시와 19시로 달라 늦게 가면 확인하세요.",
+        "en": "The Lab is separate from the Flagship. Check before a late visit as closing times range from 17:00 to 19:00."
+      }
+    ],
+    "primarySignal": "coffee",
+    "typicalSpend": {
+      "amount": 98,
+      "currency": "THB",
+      "unit": "drink"
+    }
   }
 ]
