@@ -92,8 +92,7 @@ export function curationIssues(rows, distributions = true) {
     )
       errors.push("fewer than 50% confirmed weekly schedules");
     if (
-      rows.length < 88 ||
-      rows.length > 96 ||
+      rows.length !== 120 ||
       c < 20 ||
       c > 55 ||
       r < 40 ||
@@ -102,28 +101,27 @@ export function curationIssues(rows, distributions = true) {
       errors.push(
         `venue balance: ${rows.length} total, ${r} restaurants, ${c} cafes`,
       );
-    const targets = {
-      "clean-comfy": 12,
-      "nomad-work": 9,
-      "serious-coffee": 9,
-      "dessert-bakery": 11,
-    };
+    const targets = { "clean-comfy": 12, "dessert-bakery": 11 };
     for (const [t, n] of tally) {
-      const min = targets[t] ?? 5;
+      const min = targets[t] ?? 10;
       if (n < min) errors.push(`${t}: ${n}/${min}`);
     }
-    for (const [id, minR, minC] of [
-      ["old-city", 14, 7],
-      ["nimman", 13, 7],
+    // Batch 2: keep the existing restaurant and cafe floors where stricter.
+    for (const [id, min, max, minR, minC] of [
+      ["old-city", 24, 28, 14, 8],
+      ["nimman", 24, 28, 13, 7],
+      ["santitham", 16, 20, 0, 5],
+      ["chang-phuak", 14, 17, 0, 0],
+      ["chang-moi-warorot", 22, 26, 0, 0],
+      ["suthep-cmu", 15, 18, 0, 0],
     ]) {
       const area = rows.filter((p) => p.areaId === id);
-      if (
-        area.length < 22 ||
-        area.length > 25 ||
-        area.filter((p) => p.venueType === "restaurant").length < minR ||
-        area.filter((p) => p.venueType === "cafe").length < minC
-      )
-        errors.push(`${id}: batch distribution below target or exceeds 25`);
+      const restaurants = area.filter((p) => p.venueType === "restaurant").length;
+      const cafes = area.filter((p) => p.venueType === "cafe").length;
+      if (area.length < min || area.length > max || restaurants < minR || cafes < minC)
+        errors.push(
+          `${id}: ${area.length} venues (${restaurants}R/${cafes}C), expected ${min}-${max} with at least ${minR}R/${minC}C`,
+        );
     }
   }
   return errors;
@@ -243,7 +241,7 @@ function main() {
   const gp = load("google-places.chiangmai.json").places;
   assert.deepEqual(new Set(Object.keys(gp)), ids, "Google place ID for every place");
   for (const [id, pid] of Object.entries(gp))
-    assert(ids.has(id) && /^[A-Za-z0-9_-]{10,128}$/.test(pid), `${id}: bad Google place ID`);
+    assert(typeof pid === "string" && /^ChIJ[A-Za-z0-9_-]{23}$/.test(pid), `${id}: bad Google place ID`);
   assert.equal(new Set(Object.values(gp)).size, Object.keys(gp).length, "duplicate Google place ID");
   const issues = curationIssues(raw);
   if (issues.length) throw Error(issues.join("\n"));
