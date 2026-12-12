@@ -133,17 +133,6 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Kuaitiao_nuea_pueay.JPG"
     },
-    "tom-yum-noodle": {
-      "file": "/photos/dishes/tom-yum-noodle.webp",
-      "alt": {
-        "ko": "똠얌 국수",
-        "en": "Tom yum noodles"
-      },
-      "author": "lazy fri13th",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Kuai_tiao_tom_yam_1.jpg"
-    },
     "beef-noodle": {
       "file": "/photos/dishes/beef-noodle.webp",
       "alt": {
@@ -624,7 +613,6 @@
     "the-volcano": "dessert-toast",
     "khanom-chin-lom-kao": "nam-ngiao",
     "laab-lung-noi": "larb",
-    "isan-lan-percent": "som-tam",
     "khao-tom-yong": "khao-tom",
     "jae-daeng-yentafo": "yentafo",
     "khanom-chin-pa-pom": "nam-ngiao",
@@ -641,14 +629,12 @@
     "sanpakoi-kanomjeen": "khanom-jeen-curry",
     "yok-fa-pochana": "beef-noodle-b",
     "tai-tun-ban": "khao-tom",
-    "kuaitiao-kao-sadao": "tom-yum-noodle",
     "sushi-jiro": "sushi",
     "huen-huai-kaeo": "northern-b",
     "the-baristro-asian-style": "matcha",
     "no-39-cafe": "latte-c",
     "brewginning": "black-coffee",
     "the-story-106": "latte",
-    "wake-up-nimman": "latte-b",
     "ss1254372-cafe": "pancakes",
     "mont-nomsod-nimman": "dessert-toast",
     "ristr8to": "latte",
@@ -665,7 +651,6 @@
     "lamduan-fa-ham": "khao-soi-c",
     "samer-jai-fa-ham": "khao-soi-a",
     "baristro-ping-river": "latte-c",
-    "akha-ama-santitham": "black-coffee",
     "birds-nest-singharat": "salad",
     "aroon-rai": "gaeng-hang-lay",
     "blue-noodle": "beef-noodle",
@@ -673,12 +658,10 @@
     "dash-moon-muang": "tom-yum",
     "into-the-woods": "cake",
     "graph-old-city": "latte-b",
-    "good-morning-old-city": "latte",
     "bear-hug-cafe": "pancakes",
     "gravity-samlan": "latte-c",
     "ging-grai": "khanom-jeen-curry",
     "khun-mor-nimman": "khao-soi-b",
-    "roxpresso-soi17": "black-coffee",
     "yelloo-nimman": "iced-coffee-b",
     "taste-cafe-chiang-rai-road": "iced-coffee-b",
     "house-by-ginger": "tom-yum",
