@@ -583,6 +583,61 @@
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Hunan_cuisine,_stir-fried_tomato_with_eggs.jpg"
+    },
+    "croissant": {
+      "file": "/photos/dishes/croissant.webp",
+      "alt": {
+        "ko": "크루아상",
+        "en": "Croissant"
+      },
+      "author": "SKopp",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Croissant,_whole.jpg"
+    },
+    "yakiniku": {
+      "file": "/photos/dishes/yakiniku.webp",
+      "alt": {
+        "ko": "석쇠에 굽는 소고기",
+        "en": "Beef on a yakiniku grill"
+      },
+      "author": "Syced",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Ichibo_beef_cut_on_a_yakiniku_grill_in_Shinjuku,_Tokyo.jpg"
+    },
+    "fresh-salad": {
+      "file": "/photos/dishes/fresh-salad.webp",
+      "alt": {
+        "ko": "치킨 샐러드",
+        "en": "Chicken salad"
+      },
+      "author": "Daderot",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Caesar_salad_with_iceberg_lettuce,_chicken,_broiled_eel,_cheddar_cheese,_and_black_pepper_-_Massachusetts.jpg"
+    },
+    "omelet": {
+      "file": "/photos/dishes/omelet.webp",
+      "alt": {
+        "ko": "태국식 달걀부침과 밥",
+        "en": "Thai omelet with rice"
+      },
+      "author": "Takeaway",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Khao_khai_chiao_songkhrueng.jpg"
+    },
+    "prawns": {
+      "file": "/photos/dishes/prawns.webp",
+      "alt": {
+        "ko": "새우구이",
+        "en": "Grilled prawns"
+      },
+      "author": "Takeaway",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kung_yang.JPG"
     }
   },
   "places": {
@@ -673,6 +728,38 @@
     "forest-bake-wat-ket": "cake-b",
     "wichian-nimman-soi11": "gai-yang",
     "cherng-doi-roast-chicken": "gai-yang-b",
-    "sushi-umai": "sushi"
+    "sushi-umai": "sushi",
+    "ombra-rachaphruek": "latte",
+    "nana-bakery-santitham": "croissant",
+    "pa-phin-santitham": "khanom-jeen-curry",
+    "chiangmai-horumon": "yakiniku",
+    "khoei-santitham": "gaeng-hang-lay",
+    "tora-bake": "cake",
+    "tasty24-photaram": "kai-tod",
+    "lamduan-khuang-sing": "khao-soi-b",
+    "sun-tori-chang-phuak": "sushi",
+    "cat-brothers-si-phum": "iced-coffee",
+    "mae-manee-superhighway": "khao-soi-c",
+    "baristro-jing-jai": "iced-coffee-b",
+    "saiyut-pa-tan": "pad-thai",
+    "thajene-photaram": "prawns",
+    "maled-old-airport": "black-coffee",
+    "obchoei-baan-kang-wat": "cake-b",
+    "landin-suthep": "black-coffee",
+    "suki-chang-phuak-cmu": "stir-fried-noodles",
+    "hoshi-cake-cmu": "cake",
+    "khao-so-i-fa-ham": "khao-soi-a",
+    "mitte-mitte-chang-moi": "iced-coffee",
+    "rasik-sridonchai": "omelet",
+    "khagee-nawarat": "latte-b",
+    "a-day-rakaeng": "black-coffee",
+    "good-view-rimping": "nam-prik-ong",
+    "samsen-villa-ping": "tom-yum",
+    "love-at-first-bite": "cake-b",
+    "pacamara-klang-wieng": "latte-c",
+    "goodsouls-singharat": "pancakes",
+    "ponganes-ratchaphakhinai": "iced-coffee",
+    "salad-concept-nimman": "fresh-salad",
+    "roast8ry-lab": "latte"
   }
 }

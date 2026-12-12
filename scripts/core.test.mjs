@@ -409,7 +409,7 @@ test("curation gate rejects sparse legacy records and invented tag combinations"
     { venueType: "cafe", curationTags: ["nomad-work"] },
   ])
     assert(curationIssues([{ ...record, ...changed }], false).length > 0);
-  assert(curationIssues([record]).some((s) => s.includes("vibe-space: 0/5")));
+  assert(curationIssues([record]).some((s) => s.includes("vibe-space: 0/10")));
 });
 
 import { createLookup, makeBudget } from "../server/stay-proxy.mjs";
