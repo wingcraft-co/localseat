@@ -894,26 +894,25 @@ try {
       const verify = l("#detail .verify-links a");
       assert.equal(await verify.count(), 2);
       const gid = googleIds[pinUnderTest];
+      assert.ok(gid, `${pinUnderTest}: missing Google place ID`);
       assert.equal(
         new URL(await verify.first().getAttribute("href")).searchParams.get(
           "query_place_id",
         ),
-        gid ?? null,
+        gid,
       );
-      if (gid) {
-        await p.waitForFunction(
-          () =>
-            document.querySelector("#detail .media")?.dataset.photoSource ===
-            "google",
-        );
-        assert.equal(photoCalls.at(-1), gid);
-        const note = await text("#detail .photo-note");
-        assert(note.includes("Test Author") && note.includes("Google Maps"));
-        assert.equal(
-          await l("#detail .media img").getAttribute("src"),
-          "https://lh3.googleusercontent.com/p/test_photo=w800",
-        );
-      }
+      await p.waitForFunction(
+        () =>
+          document.querySelector("#detail .media")?.dataset.photoSource ===
+          "google",
+      );
+      assert.equal(photoCalls.at(-1), gid);
+      const photoNote = await text("#detail .photo-note");
+      assert(photoNote.includes("Test Author") && photoNote.includes("Google Maps"));
+      assert.equal(
+        await l("#detail .media img").getAttribute("src"),
+        "https://lh3.googleusercontent.com/p/test_photo=w800",
+      );
       for (let i = 0; i < 2; i++) {
         const a = verify.nth(i),
           u = new URL(await a.getAttribute("href"));

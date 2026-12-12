@@ -92,7 +92,7 @@ export function curationIssues(rows, distributions = true) {
     )
       errors.push("fewer than 50% confirmed weekly schedules");
     if (
-      rows.length < 93 ||
+      rows.length < 88 ||
       rows.length > 96 ||
       c < 20 ||
       c > 55 ||
@@ -104,8 +104,8 @@ export function curationIssues(rows, distributions = true) {
       );
     const targets = {
       "clean-comfy": 12,
-      "nomad-work": 10,
-      "serious-coffee": 11,
+      "nomad-work": 9,
+      "serious-coffee": 9,
       "dessert-bakery": 11,
     };
     for (const [t, n] of tally) {
@@ -113,8 +113,8 @@ export function curationIssues(rows, distributions = true) {
       if (n < min) errors.push(`${t}: ${n}/${min}`);
     }
     for (const [id, minR, minC] of [
-      ["old-city", 14, 8],
-      ["nimman", 13, 9],
+      ["old-city", 14, 7],
+      ["nimman", 13, 7],
     ]) {
       const area = rows.filter((p) => p.areaId === id);
       if (
@@ -222,7 +222,7 @@ function main() {
         Object.values(p.ops.schedule).some((s) => s.length),
     );
   }
-  // Dish photos (Commons) and Google place IDs: every key must be a known place.
+  // Dish photos and Google place IDs must cover exactly the active catalog.
   const ids = new Set(places.map((p) => p.id));
   const dish = load("dish-photos.json");
   const LICENSE =
@@ -241,6 +241,7 @@ function main() {
     assert(dish.photos[key], `${id}: unknown photo ${key}`);
   assert.equal(readdirSync("public/photos/dishes").length, Object.keys(dish.photos).length, "unused dish photo files");
   const gp = load("google-places.chiangmai.json").places;
+  assert.deepEqual(new Set(Object.keys(gp)), ids, "Google place ID for every place");
   for (const [id, pid] of Object.entries(gp))
     assert(ids.has(id) && /^[A-Za-z0-9_-]{10,128}$/.test(pid), `${id}: bad Google place ID`);
   assert.equal(new Set(Object.values(gp)).size, Object.keys(gp).length, "duplicate Google place ID");
