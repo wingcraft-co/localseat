@@ -434,7 +434,9 @@ try {
           railGap: getComputedStyle(q(".rail")).columnGap,
           save: rect(".save").width,
           grip: rect("#grip").height,
-          summaryGap: rect(".grid").top - rect(".summary h1").bottom,
+          summaryGap: rect(".place-search").top - rect(".summary h1").bottom,
+          queryHeight: rect("#place-query").height,
+          queryGap: rect(".grid").top - rect(".place-search").bottom,
           smoothing: getComputedStyle(document.body).webkitFontSmoothing,
           art: [...document.querySelectorAll(".scan:not([hidden]) img")].every(
             (e) =>
@@ -461,6 +463,8 @@ try {
         save: 32,
         grip: 22,
         summaryGap: 14,
+        queryHeight: 42,
+        queryGap: 12,
         smoothing: "antialiased",
         art: true,
       });
@@ -518,6 +522,65 @@ try {
       }
       await tap("[data-venue=restaurant]");
       const filterMs = Date.now() - started;
+      // The dot promotion double-tap can also zoom the map. Test search at the initial viewport.
+      await go(url);
+      await l('.camera[data-zoom="13"]').waitFor();
+      const visibleIds = () =>
+        l(".scan:visible").evaluateAll((nodes) =>
+          nodes.map((n) => n.dataset.id),
+        );
+      const recommended = await visibleIds();
+      const query = l(".results #place-query");
+      assert.equal(await query.getAttribute("data-clarity-mask"), "true");
+      assert.equal(await l("#place-query-clear").isVisible(), false);
+      if (width === 360) await p.screenshot({path:`${dest}/${lang}-360-place-search.png`});
+      await query.fill("블루누들");
+      assert.deepEqual(await visibleIds(), ["blue-noodle"]);
+      assert.equal(parseInt(await text("#count")), 1);
+      assert.equal(await l(".pin:visible").count(), 1);
+      assert(await l("[data-pin=blue-noodle]").isVisible());
+      await audit("place-search", true);
+      await tap("[data-group=restaurant][data-tag=best-value]");
+      await query.fill("no39");
+      assert.equal(parseInt(await text("#count")), 0);
+      assert.equal(await l(".pin:visible").count(), 0);
+      assert.equal(
+        await text("#switch-venue"),
+        lang === "ko" ? "카페 결과 보기" : "Switch to Cafes",
+      );
+      await audit("search-hint", true);
+      await tap("#switch-venue");
+      assert.equal(await query.inputValue(), "no39");
+      assert.deepEqual(await visibleIds(), ["no-39-cafe"]);
+      assert.equal(
+        await l("[data-venue=cafe]").getAttribute("aria-pressed"),
+        "true",
+      );
+      assert(await l("[data-pin=no-39-cafe]").isVisible());
+      await tap("#place-query-clear");
+      const cafes = await visibleIds();
+      assert.equal(cafes.length, catalog.length - restaurants);
+      for (const id of [
+        "ristr8to",
+        "no-39-cafe",
+        "graph-old-city",
+        "fern-forest-cafe",
+      ])
+        assert(cafes.slice(0, 10).includes(id));
+      assert.notEqual(cafes[0], "bob-coffee");
+      await audit("cafe-ranking", true);
+      await query.fill("ก๋วยเตี๋ยวเนื้อสีฟ้า");
+      assert.equal(
+        await text("#switch-venue"),
+        lang === "ko" ? "식당 결과 보기" : "Switch to Restaurants",
+      );
+      await tap("#switch-venue");
+      assert.deepEqual(await visibleIds(), ["blue-noodle"]);
+      await query.fill("unmatchedxyz");
+      assert(!(await l(".search-hint").isVisible()));
+      await tap("#clear-empty-query");
+      assert.deepEqual(await visibleIds(), recommended);
+      assert.equal(calls.length, 0);
       const cdp = await ctx.newCDPSession(p);
       await cdp.send("DOM.enable");
       await cdp.send("CSS.enable");
@@ -611,6 +674,19 @@ try {
           .source,
         "url",
       );
+      assert.notDeepEqual(await visibleIds(), recommended);
+      await query.fill("blue noodle");
+      assert.equal(await text("[data-radius=all] span"), "1");
+      assert.equal(await text("[data-radius=walk] span"), "1");
+      await tap("#place-query-clear");
+      await tap(".origin");
+      await tap("#clear-stay");
+      assert.equal(
+        await text("#sort"),
+        lang === "ko" ? "추천순" : "Recommended",
+      );
+      assert.deepEqual(await visibleIds(), recommended);
+      assert.equal(await l(".radius-bar").isVisible(), false);
       const prev = await l(".home-pin").locator("..").getAttribute("style");
       await tap(".origin");
       await l("#stay-query").fill(lang === "ko" ? "님만 마이" : "Nimman Mai");
@@ -1129,6 +1205,7 @@ try {
         await go(url + path);
         await l(".camera[data-zoom]").waitFor();
         await audit(path);
+        assert(await query.isVisible());
         assert.equal(await l(".pin").count(), await l(".scan").count());
       }
       if (blockedPolicy) {
