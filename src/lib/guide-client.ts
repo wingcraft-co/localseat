@@ -8,6 +8,7 @@ import {
 import { mountMap } from "../components/LeafletMap";
 import { locate, tripEstimate, radiusKm, type Radius } from "./geo";
 import { haversineKm } from "./score";
+import { placeCorpus, matchesPlaceQuery } from "./place-search";
 import { hoursStatus } from "./hours";
 import {
   readPicks,
@@ -38,7 +39,12 @@ export function mount() {
   };
   const byId = new Map(places.map((p) => [p.id, p])),
     known = new Set(byId.keys()),
-    cards = all(".scan");
+    cards = all(".scan"),
+    ranked = cards.map((card, rank) => {
+      const p = byId.get(card.dataset.id!)!;
+      return { card, p, rank, corpus: placeCorpus(p, city) };
+    });
+  const placeQuery = q<HTMLInputElement>("#place-query");
   const origin = createStayOrigin(),
     picksPage = q(".app").dataset.kind === "picks",
     placePage = q(".app").dataset.kind === "place",
@@ -250,7 +256,7 @@ export function mount() {
   if (q(".camera"))
     void mountMap(
       q(".camera"),
-      cards.map((c) => byId.get(c.dataset.id!)!),
+      ranked.map(({ p }) => p),
       lang,
       () => {
         const o = origin.state();
@@ -348,18 +354,24 @@ export function mount() {
     if (!local) radius = "all";
     q(".radius-bar").hidden = !local;
     const counts = { all: 0, walk: 0, grab: 0 };
-    const rows = cards.map((card) => {
-      const p = byId.get(card.dataset.id!)!;
-      return { card, p, km: distance(p) ?? 0 };
-    });
-    if (local) rows.sort((a, b) => a.km - b.km);
-    let count = 0;
-    for (const { card, p, km } of rows) {
-      const match =
-        card.dataset.venueType === venue &&
-        (!tag || card.dataset.tags?.split(" ").includes(tag)) &&
+    const query = placeQuery.value.trim();
+    q("#place-query-clear").hidden = !placeQuery.value;
+    const rows = ranked.map((row) => ({ ...row, km: distance(row.p) ?? 0 }));
+    rows.sort((a, b) => (local ? a.km - b.km : 0) || a.rank - b.rank);
+    let count = 0,
+      otherCount = 0;
+    for (const { card, p, km, corpus } of rows) {
+      const sameVenue = card.dataset.venueType === venue;
+      const eligible =
+        (!query || matchesPlaceQuery(corpus, query)) &&
         (!food || p.dishIds.includes(food)) &&
         (!openOnly || hoursStatus(p.ops) === "open_est");
+      if (query && !sameVenue && eligible && km <= radiusKm[radius])
+        otherCount++;
+      const match =
+        sameVenue &&
+        eligible &&
+        (!tag || card.dataset.tags?.split(" ").includes(tag));
       if (match) {
         counts.all++;
         if (km <= radiusKm.walk) counts.walk++;
@@ -377,7 +389,21 @@ export function mount() {
     if (rows.some(({ card: c }, i) => q(".grid").children[i] !== c))
       q(".grid").append(...rows.map((r) => r.card));
     q("#count").textContent = t(`${count}곳`, String(count));
-    q("#empty").hidden = count > 0;
+    const hint = q(".search-hint");
+    hint.hidden = count > 0 || otherCount === 0;
+    if (!hint.hidden) {
+      const cafes = venue === "restaurant";
+      hint.querySelector("span")!.textContent = t(
+        `${cafes ? "카페" : "식당"} 탭에 ${otherCount}곳이 있습니다`,
+        `${otherCount} ${otherCount === 1 ? "match" : "matches"} in ${cafes ? "Cafes" : "Restaurants"}`,
+      );
+      q("#switch-venue").textContent = cafes
+        ? t("카페 결과 보기", "Switch to Cafes")
+        : t("식당 결과 보기", "Switch to Restaurants");
+    }
+    q("#empty").hidden = count > 0 || !hint.hidden;
+    q("#clear-empty-query").hidden = !query;
+    q("#empty a").hidden = !!query;
     for (const b of all("[data-venue]"))
       b.setAttribute("aria-pressed", String(b.dataset.venue === venue));
     for (const b of all("[data-tag]")) {
@@ -386,6 +412,25 @@ export function mount() {
     }
     camera(fit ? "fit" : false);
     mini();
+  }
+  function switchVenue(next: string) {
+    venue = next;
+    tag = "";
+    selected = "";
+    q(".rail").scrollLeft = 0;
+    render();
+  }
+  if (placeQuery) {
+    placeQuery.oninput = () => render();
+    q("#place-query-clear").onclick = q("#clear-empty-query").onclick = () => {
+      placeQuery.value = "";
+      render();
+      placeQuery.focus({ preventScroll: true });
+    };
+    q("#switch-venue").onclick = () => {
+      switchVenue(venue === "restaurant" ? "cafe" : "restaurant");
+      q("#place-query-clear").focus({ preventScroll: true });
+    };
   }
   function expand(on: boolean) {
     expanded = on;
@@ -622,12 +667,8 @@ export function mount() {
       radius = d.radius as Radius;
       render(true);
     } else if (d.venue) {
-      venue = d.venue;
-      tag = "";
       food = "";
-      selected = "";
-      q(".rail").scrollLeft = 0;
-      render();
+      switchVenue(d.venue);
     } else if ("tag" in d) {
       tag = d.tag!;
       render();

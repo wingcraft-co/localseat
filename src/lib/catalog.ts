@@ -2,7 +2,7 @@ import { localizedCopy } from "./display-text";
 import cities from "../data/cities.json";
 import raw from "../data/places.chiangmai.json";
 import { placeSchema } from "../schemas/place.schema";
-import { score } from "./score";
+import { recommendationScore } from "./score";
 export const city = localizedCopy(cities[0]);
 export const langs = ["ko", "en"] as const;
 export const places = placeSchema
@@ -10,8 +10,7 @@ export const places = placeSchema
   .parse(localizedCopy(raw))
   .sort(
     (a, b) =>
-      score(b.localEvidence.distinctSourceCount, !!b.ops.fieldVerifiedAt) -
-        score(a.localEvidence.distinctSourceCount, !!a.ops.fieldVerifiedAt) ||
+      recommendationScore(b) - recommendationScore(a) ||
       a.id.localeCompare(b.id),
   );
 export const routePaths = () => [

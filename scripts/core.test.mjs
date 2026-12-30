@@ -1,5 +1,6 @@
 import {
   badge,
+  venueFor,
   roundTo100Krw,
   formatDetailSpend,
 } from "../src/lib/curation.ts";
@@ -9,6 +10,7 @@ import { readFileSync } from "node:fs";
 import {
   haversineKm,
   score,
+  recommendationScore,
   walkMinutes,
   driveMinutes,
 } from "../src/lib/score.ts";
@@ -19,6 +21,11 @@ import {
   fromGPS,
   distanceZone,
 } from "../src/lib/geo.ts";
+import {
+  placeCorpus,
+  matchesPlaceQuery,
+  normalizeQuery,
+} from "../src/lib/place-search.ts";
 import { hoursStatus } from "../src/lib/hours.ts";
 import { buildMapsUrl, buildGoogleReviewsUrl } from "../src/lib/deeplink.ts";
 import {
@@ -67,6 +74,64 @@ test("badge shows localized prices and preserves source currency in its label", 
   assert.equal(badge({ ...place, typicalSpend: undefined }, "ko").text, "★");
 });
 const center = { lat: 18.7883, lng: 98.9853 };
+test("recommended cafes combine evidence with capped popularity", () => {
+  const cafes = places
+    .filter((p) => venueFor(p) === "cafe")
+    .sort(
+      (a, b) =>
+        recommendationScore(b) - recommendationScore(a) ||
+        a.id.localeCompare(b.id),
+    )
+    .map((p) => p.id);
+  for (const id of [
+    "ristr8to",
+    "no-39-cafe",
+    "graph-old-city",
+    "fern-forest-cafe",
+  ])
+    assert(cafes.slice(0, 10).includes(id), id);
+  assert(cafes.slice(0, 20).includes("roast8ry-lab"));
+  assert.notEqual(cafes[0], "bob-coffee");
+  const points = (blogTotal, michelin = false) =>
+    recommendationScore({
+      localEvidence: {
+        distinctSourceCount: 3,
+        signals: michelin ? [{ platform: "michelin_guide" }] : [],
+      },
+      naverSignals: { blogTotal, cafeTotal: 350 },
+      ops: { hoursConfirmed: true },
+    });
+  assert.equal(points(3500), points(25000));
+  assert.equal(points(25001), points(25000) - 0.18);
+  assert.equal(points(25001, true), points(3500, true));
+});
+
+test("quick place search handles scripts, punctuation, and unordered area and dish terms", () => {
+  const [city] = JSON.parse(readFileSync("src/data/cities.json", "utf8"));
+  const corpus = (id) =>
+    placeCorpus(
+      places.find((p) => p.id === id),
+      city,
+    );
+  assert.equal(normalizeQuery("  ＮＯ.３９   Cafe  "), "no.39 cafe");
+  for (const [id, terms] of [
+    ["ristr8to", ["리스트레토", "Ristr8to", "Nimman  RISTR8TO"]],
+    ["no-39-cafe", ["no39", "No.39 Cafe", "ＮＯ３９"]],
+    ["blue-noodle", ["블루누들", "ก๋วยเตี๋ยวเนื้อสีฟ้า", "old-city Blue"]],
+    ["cherng-doi-roast-chicken", ["청더이", "Cherng-Doi"]],
+  ])
+    for (const term of terms) assert(matchesPlaceQuery(corpus(id), term), term);
+  const blue = corpus("blue-noodle");
+  assert(matchesPlaceQuery(blue, "   "));
+  assert(
+    matchesPlaceQuery(
+      blue,
+      city.dishes.find((d) => d.id === "noodle-soup").name.ko,
+    ),
+  );
+  assert(!matchesPlaceQuery(blue, "Nimman blue"));
+});
+
 test("distance estimates and immutable evidence bands", () => {
   assert.equal(haversineKm(center, center), 0);
   assert(
